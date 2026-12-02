@@ -379,6 +379,11 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
   useEffect(() => {
     let loadedGn: any = null;
     if (activeGn) {
+      // Right after a village is picked, activeGn is still the previous village until the new one
+      // loads. The address is the person's choice then: putting the old address back would undo it.
+      // Read the browser address itself: the router can apply a navigation a render later.
+      const addressCode = decodeURIComponent(window.location.pathname.split('/')[3] || '');
+      if (addressCode && activeGn.CCODE !== addressCode && String(activeGn.id) !== addressCode) return;
       loadedGn = activeGn;
     } else if (selectedGN && gnData?.pDistrict?.gramaNiladharis) {
       loadedGn = gnData.pDistrict.gramaNiladharis.find((x: any) => x.id === selectedGN || x.CCODE === selectedGN);
