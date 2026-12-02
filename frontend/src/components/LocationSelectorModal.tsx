@@ -4,7 +4,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { Box, Typography, Button, FormControl, CircularProgress, Alert, Dialog, DialogContent, DialogActions, Autocomplete, TextField, Divider, useTheme } from '@mui/material';
 import { useQuery } from '@apollo/client';
 import { GET_GN_BY_COORDINATES } from '../graphql/queries';
-import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { locationHeaderSx, locationContinueSx, locationBodySx, locationPaperSx, plainBackdropSx, plainBodySx, plainContinueSx, plainHeaderSx, plainPaperSx, useFitToViewport } from './locationModalStyles';
 import { cleanMojibake } from '../utils/mojibake';
 
