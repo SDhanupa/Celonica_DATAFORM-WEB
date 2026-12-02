@@ -34,7 +34,10 @@ import VillageQuickStats from '../components/VillageQuickStats';
 import MobileDashboard from '../components/mobile/MobileDashboard';
 import ContributeBanner from '../components/contribute/ContributeBanner';
 import { useContributeCopy } from '../components/contribute/copy';
-import { saveVillage } from '../components/contribute/village';
+import { readSavedVillage, saveVillage, villageCode, villagePath } from '../components/contribute/village';
+
+// Once per full page load (e.g. coming back from the login page): reopen the remembered village on a bare /gnpage.
+let restoredVillageThisLoad = false;
 import { cleanMojibake } from '../utils/mojibake';
 import { filterLocationOptions } from '../utils/locationOptions';
 
@@ -196,6 +199,15 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
   };
 
   useEffect(() => {
+    if (!ccode && !restoredVillageThisLoad) {
+      restoredVillageThisLoad = true;
+      const saved = readSavedVillage();
+      if (saved && villageCode(saved) && saved.nameEn) {
+        navigate(villagePath(saved), { replace: true });
+        return;
+      }
+    }
+    restoredVillageThisLoad = true;
     if (!ccode) {
       setShowLocationModal(true);
       setShowManualForm(!window.matchMedia('(max-width: 600px)').matches);
@@ -1179,7 +1191,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   </>
                 ) : !isLoading ? (
                   <>
-                    <Button onClick={() => login(`${window.location.origin}/mydashboard`)} disableRipple sx={{ ...navPillSx, color: inkSoft }}>
+                    <Button onClick={() => login(window.location.href)} disableRipple sx={{ ...navPillSx, color: inkSoft }}>
                       Login
                     </Button>
                     <Button
@@ -1215,7 +1227,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                 isDarkMode={isDarkMode}
                 onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
                 isAuthenticated={isAuthenticated}
-                onLoginClick={() => (isAuthenticated ? navigate('/mydashboard') : login(`${window.location.origin}/mydashboard`))}
+                onLoginClick={() => (isAuthenticated ? navigate('/mydashboard') : login(window.location.href))}
                 onSelectCategory={openCategory}
               />
             </Box>
