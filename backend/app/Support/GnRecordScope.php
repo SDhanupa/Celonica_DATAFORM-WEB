@@ -38,7 +38,15 @@ class GnRecordScope
         $gnNames = $gn ? array_values(array_filter([$gn->name_en ?? null, $gn->name_si ?? null, $gn->name_ta ?? null])) : [];
         $has = fn (string $column) => self::hasColumn($table, $column);
 
-        $query->where(function ($q) use ($table, $gnCode, $forms, $gn, $gnNames, $has) {
+        // Rules 2 and 3 are fallbacks for rows with no GN id. A row that has one belongs to that GN only,
+        // even if its registration number starts with a code that now names a different village.
+        $unmapped = function ($w) use ($table, $has) {
+            if ($has('gn_id')) {
+                $w->where(fn ($u) => $u->whereNull($table . '.gn_id')->orWhere($table . '.gn_id', ''));
+            }
+        };
+
+        $query->where(function ($q) use ($table, $gnCode, $forms, $gn, $gnNames, $has, $unmapped) {
             $matchedAny = false;
 
             // 1. Mapped to this GN, by internal id or by code.
@@ -51,18 +59,22 @@ class GnRecordScope
             // 2. Unmapped, but carries a registration number issued for this GN.
             if ($has('reg_number')) {
                 // like, not ilike: VKcAA/… and VKCAA/… belong to different villages.
-                $q->orWhere(function ($r) use ($table, $forms) {
-                    foreach ($forms as $form) {
-                        $r->orWhere($table . '.reg_number', 'like', $form . '/%'); // GN codes are letters and digits only
-                    }
+                $q->orWhere(function ($r) use ($table, $forms, $unmapped) {
+                    $r->where(function ($any) use ($table, $forms) {
+                        foreach ($forms as $form) {
+                            $any->orWhere($table . '.reg_number', 'like', $form . '/%'); // GN codes are letters and digits only
+                        }
+                    });
+                    $unmapped($r);
                 });
                 $matchedAny = true;
             }
 
             // 3. Unmapped, but its raw location text names exactly this GN.
             if ($gn && $gnNames && $has('raw_gn')) {
-                $q->orWhere(function ($sub) use ($table, $gnNames, $gn, $has) {
+                $q->orWhere(function ($sub) use ($table, $gnNames, $gn, $has, $unmapped) {
                     $sub->whereIn($table . '.raw_gn', $gnNames);
+                    $unmapped($sub);
                     if (!empty($gn->ds_en) && $has('raw_ds')) {
                         $sub->where($table . '.raw_ds', $gn->ds_en);
                     }
