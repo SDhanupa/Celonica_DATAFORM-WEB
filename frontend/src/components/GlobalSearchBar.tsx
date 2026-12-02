@@ -60,8 +60,12 @@ const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({ isDarkMode = false, a
   const theme = useTheme();
   const { isAuthenticated, login, userInfo } = useAuth();
 
-  // Fetch all subcategories globally to search through them
-  useEffect(() => {
+  // The full category list (~11,000 entries) is only needed for searching, so it is fetched the
+  // first time someone focuses or types in the search box, not on every page load.
+  const categoriesRequested = useRef(false);
+  const loadCategories = React.useCallback(() => {
+    if (categoriesRequested.current) return;
+    categoriesRequested.current = true;
     fetch(`/api/all-categories`)
       .then(res => res.json())
       .then(data => {
@@ -69,7 +73,7 @@ const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({ isDarkMode = false, a
           setSubCatTables(data.tables);
         }
       })
-      .catch(console.error);
+      .catch(err => { categoriesRequested.current = false; console.error(err); });
   }, []);
 
   useEffect(() => {
@@ -78,13 +82,16 @@ const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({ isDarkMode = false, a
       setOpen(false);
       return;
     }
+    loadCategories();
 
     const timer = setTimeout(() => {
       performSearch(query);
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [query]);
+    // Searching again once the category list arrives, so the first search includes categories.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, subCatTables]);
 
   const performSearch = async (searchQuery: string) => {
     setLoading(true);
@@ -245,7 +252,7 @@ const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({ isDarkMode = false, a
             placeholder="Search GNs, Categories, Subcategories..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => { if (query.trim().length >= 2) setOpen(true); }}
+            onFocus={() => { loadCategories(); if (query.trim().length >= 2) setOpen(true); }}
             sx={{
               flex: 1,
               color: isDarkMode ? '#ffffff' : '#0f172a',

@@ -501,10 +501,12 @@ class CategoryDataUploadController extends Controller
             ];
         });
 
+        // Public and rarely changed: browsers may reuse it for 10 minutes. Sinhala and Tamil are sent
+        // as plain UTF-8 rather than escaped, which is about 2.5x smaller before compression.
         return response()->json([
             'success' => true,
             'tables' => $formattedCategories
-        ]);
+        ], 200, ['Cache-Control' => 'public, max-age=600'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     public function updateData(Request $request, $slug, $id)
