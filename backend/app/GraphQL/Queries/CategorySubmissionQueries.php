@@ -61,7 +61,7 @@ class CategorySubmissionQueries
 
         $gnNames = [];
         $gnInfo = null;
-        $gnCode = isset($filters['gn_code']) ? strtoupper($filters['gn_code']) : null;
+        $gnCode = isset($filters['gn_code']) ? \App\Support\GnCode::canonical($filters['gn_code']) : null; // case-sensitive GN codes
         
         if ($gnCode) {
             $gnQuery = \Illuminate\Support\Facades\DB::table('grama_niladharis')

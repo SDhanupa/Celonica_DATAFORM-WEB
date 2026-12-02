@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\Leaderboard\ContributionScoring;
 use App\Support\CategoryDataSchema;
+use App\Support\GnCode;
 use App\Support\GnRecordScope;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -40,11 +41,12 @@ class LeaderboardController extends Controller
         $ccode = null;
         $gn = null;
         if ($scope === 'village') {
-            $ccode = strtoupper($data['ccode']);
-            $gn = GnRecordScope::resolveGn($ccode);
+            // GN codes are case-sensitive (VKcAA ≠ VKCAA), so never upper-case them.
+            $gn = GnRecordScope::resolveGn($data['ccode']);
             if (!$gn) {
                 return response()->json(['success' => false, 'message' => 'Village not found.'], 404);
             }
+            $ccode = $gn->CCODE;
         }
 
         $since = $period === 'month' ? Carbon::now()->startOfMonth() : null;
@@ -153,7 +155,7 @@ class LeaderboardController extends Controller
 
         $surveys = DB::table('industry_surveys')->whereNotNull('user_id')->whereIn('status', ['submitted', 'approved']);
         if ($ccode) {
-            $surveys->where('ccode', $ccode);
+            $surveys->whereIn('ccode', GnCode::storedForms($ccode));
         }
         if ($since) {
             $surveys->where('created_at', '>=', $since);
@@ -168,7 +170,7 @@ class LeaderboardController extends Controller
             ->where('points', '>', 0)
             ->where(fn ($q) => $q->whereNull('status')->orWhere('status', '<>', 'rejected'));
         if ($ccode) {
-            $answers->where('ccode', $ccode);
+            $answers->whereIn('ccode', GnCode::storedForms($ccode));
         }
         if ($since) {
             $answers->where('created_at', '>=', $since);

@@ -493,7 +493,12 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
       }
 
       if (selectedGN) {
-        const g = gnData?.pDistrict?.gramaNiladharis?.find((x: any) => String(x.id) === String(selectedGN) || x.CCODE === selectedGN || x.ccode === selectedGN);
+        const option = gnData?.pDistrict?.gramaNiladharis?.find((x: any) => String(x.id) === String(selectedGN) || x.CCODE === selectedGN || x.ccode === selectedGN);
+        // The dropdown list only carries population; once the full record for the same GN has
+        // loaded (GET_GN_BY_CCODE, via the URL), use it so every census category shows at once.
+        const sameGn = option && activeGn && (String(activeGn.id) === String(option.id) || (activeGn.CCODE && activeGn.CCODE === option.CCODE));
+        const activeIsSelected = activeGn && (String(activeGn.id) === String(selectedGN) || activeGn.CCODE === selectedGN);
+        const g = sameGn ? { ...option, ...activeGn } : (option ?? (activeIsSelected ? activeGn : undefined));
         if (g) {
           displayGN = language === 'en' ? g.nameEn : language === 'si' ? g.nameSi : g.nameTa;
           displayCCODE = g.CCODE || g.code || g.ccode || selectedGN || '';
@@ -878,6 +883,12 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   value={filteredGNs?.find((gn: any) => String(gn.id) === String(selectedGN) || gn.CCODE === selectedGN || gn.ccode === selectedGN) || null}
                   onChange={(event, newValue) => {
                     setSelectedGN(newValue ? (newValue.CCODE || newValue.ccode || newValue.id) : '');
+                    // Open the picked GN straight away (loads its full census record), even when
+                    // another GN is already open.
+                    const pickedCode = newValue?.CCODE || newValue?.ccode;
+                    if (pickedCode && newValue?.nameEn) {
+                      navigate(`/gnpage/${encodeURIComponent(newValue.nameEn.replace(/ /g, '-'))}/${encodeURIComponent(pickedCode)}`, { replace: true });
+                    }
                   }}
                   loading={gnLoading}
                   renderInput={(params) => (

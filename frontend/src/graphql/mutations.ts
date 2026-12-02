@@ -195,6 +195,7 @@ export const CREATE_CATEGORY = gql`
     $parentId: ID
     $slug: String!
     $code: String
+    $number: String
     $nameEn: String!
     $nameSi: String!
     $nameTa: String
@@ -208,6 +209,7 @@ export const CREATE_CATEGORY = gql`
       parentId: $parentId
       slug: $slug
       code: $code
+      number: $number
       nameEn: $nameEn
       nameSi: $nameSi
       nameTa: $nameTa
@@ -220,6 +222,8 @@ export const CREATE_CATEGORY = gql`
       id
       slug
       code
+      number
+      parentCode
       nameEn
       nameSi
       nameTa
@@ -234,6 +238,7 @@ export const UPDATE_CATEGORY = gql`
     $id: ID!
     $slug: String
     $code: String
+    $number: String
     $nameEn: String
     $nameSi: String
     $nameTa: String
@@ -247,6 +252,7 @@ export const UPDATE_CATEGORY = gql`
       id: $id
       slug: $slug
       code: $code
+      number: $number
       nameEn: $nameEn
       nameSi: $nameSi
       nameTa: $nameTa
@@ -259,6 +265,8 @@ export const UPDATE_CATEGORY = gql`
       id
       slug
       code
+      number
+      parentCode
       nameEn
       nameSi
       nameTa

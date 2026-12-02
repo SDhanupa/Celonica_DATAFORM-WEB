@@ -16,10 +16,12 @@ class GnRecordScope
     /** Resolves a GN by CCODE, or by numeric id for older links. */
     public static function resolveGn(string $gnCode): ?object
     {
-        $gnCode = strtoupper(trim($gnCode));
+        $gnCode = trim($gnCode);
         if ($gnCode === '') {
             return null;
         }
+        // Case-sensitive codes (VKcAA and VKCAA are different villages); see GnCode.
+        $gnCode = GnCode::canonical($gnCode);
 
         $query = DB::table('grama_niladharis')->where('CCODE', $gnCode);
         if (ctype_digit($gnCode)) {
@@ -31,23 +33,29 @@ class GnRecordScope
 
     public static function apply(Builder $query, string $table, string $gnCode, ?object $gn): void
     {
-        $gnCode = strtoupper(trim($gnCode));
+        $gnCode = $gn->CCODE ?? GnCode::canonical($gnCode);
+        $forms = GnCode::storedForms($gnCode) ?: [$gnCode];
         $gnNames = $gn ? array_values(array_filter([$gn->name_en ?? null, $gn->name_si ?? null, $gn->name_ta ?? null])) : [];
         $has = fn (string $column) => self::hasColumn($table, $column);
 
-        $query->where(function ($q) use ($table, $gnCode, $gn, $gnNames, $has) {
+        $query->where(function ($q) use ($table, $gnCode, $forms, $gn, $gnNames, $has) {
             $matchedAny = false;
 
             // 1. Mapped to this GN, by internal id or by code.
             if ($has('gn_id')) {
                 $q->orWhere($table . '.gn_id', $gn ? (string) $gn->id : $gnCode)
-                  ->orWhere($table . '.gn_id', $gnCode);
+                  ->orWhereIn($table . '.gn_id', $forms);
                 $matchedAny = true;
             }
 
             // 2. Unmapped, but carries a registration number issued for this GN.
             if ($has('reg_number')) {
-                $q->orWhere($table . '.reg_number', 'ilike', $gnCode . '/%');
+                // like, not ilike: VKcAA/… and VKCAA/… belong to different villages.
+                $q->orWhere(function ($r) use ($table, $forms) {
+                    foreach ($forms as $form) {
+                        $r->orWhere($table . '.reg_number', 'like', $form . '/%'); // GN codes are letters and digits only
+                    }
+                });
                 $matchedAny = true;
             }
 

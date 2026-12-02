@@ -140,7 +140,8 @@ class AuthMutations
             throw new Error("User not found.");
         }
 
-        if ($user->mobile_number !== $mobile) {
+        // 0771234567, +94 77 123 4567 and 94771234567 are the same number.
+        if ($user->mobile_number !== $mobile && !SmsService::sameMobile($user->mobile_number, $mobile)) {
             throw new Error("Mobile number does not match our records.");
         }
 

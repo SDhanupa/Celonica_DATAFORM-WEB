@@ -21,7 +21,7 @@ class ContributionController extends Controller
 
     public static function villageCacheKey(string $ccode): string
     {
-        return 'village_progress_' . strtoupper(trim($ccode));
+        return 'village_progress_' . \App\Support\GnCode::canonical($ccode); // case-sensitive GN codes
     }
 
     /** Called after a contribution lands so the progress a contributor sees next includes it. */
@@ -139,7 +139,7 @@ class ContributionController extends Controller
             return response()->json(['success' => false, 'message' => 'Village not found.'], 404);
         }
 
-        $payload = Cache::remember(self::villageCacheKey($ccode), self::VILLAGE_CACHE_SECONDS, fn () => $this->buildVillageProgress($gn, strtoupper($ccode)));
+        $payload = Cache::remember(self::villageCacheKey($ccode), self::VILLAGE_CACHE_SECONDS, fn () => $this->buildVillageProgress($gn, $gn->CCODE));
 
         return response()->json(['success' => true, 'data' => $payload]);
     }

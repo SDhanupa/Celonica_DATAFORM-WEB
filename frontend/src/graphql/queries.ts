@@ -208,6 +208,8 @@ export const GET_CATEGORY_BY_SLUG = gql`
       id
       slug
       code
+      number
+      parentCode
       nameEn
       nameSi
       nameTa
@@ -218,6 +220,8 @@ export const GET_CATEGORY_BY_SLUG = gql`
         id
         slug
         code
+        number
+        parentCode
         nameEn
         nameSi
         nameTa
@@ -237,6 +241,8 @@ export const GET_CATEGORY_BY_SLUG = gql`
         id
         slug
         code
+        number
+        parentCode
         nameEn
         nameSi
         nameTa

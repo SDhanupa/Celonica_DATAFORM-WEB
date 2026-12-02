@@ -108,6 +108,12 @@ Route::middleware(['keycloak.admin'])->group(function () {
     Route::post('/admin/rapid-fire-approvals/status', [\App\Http\Controllers\AdminRapidFireApprovalsController::class, 'updateStatus']);
 });
 
+// Province -> District -> DS -> GN mapping (managers; role checked in the controller)
+Route::middleware(['throttle:240,1,admin-gn-mapping', 'keycloak.admin'])->prefix('admin/gn-mapping')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AdminGnMappingController::class, 'index']);
+    Route::get('/options', [\App\Http\Controllers\AdminGnMappingController::class, 'options']);
+});
+
 // Protected API Endpoints (Super Admin Only)
 Route::middleware(['keycloak.admin', 'super_admin'])->group(function () {
 
@@ -118,6 +124,14 @@ Route::middleware(['keycloak.admin', 'super_admin'])->group(function () {
         Route::post('/keys/{id}/revoke', [\App\Http\Controllers\AdminLocationApiController::class, 'revoke']);
         Route::patch('/keys/{id}/expiry', [\App\Http\Controllers\AdminLocationApiController::class, 'updateExpiry']);
         Route::get('/preview', [\App\Http\Controllers\AdminLocationApiController::class, 'preview']);
+    });
+    Route::prefix('admin/administrations')->middleware('throttle:240,1,admin-administrations')->group(function () {
+        Route::get('/', [\App\Http\Controllers\AdminAdministrationController::class, 'index']);
+        Route::get('/filters', [\App\Http\Controllers\AdminAdministrationController::class, 'filters']);
+        Route::post('/', [\App\Http\Controllers\AdminAdministrationController::class, 'store']);
+        Route::post('/bulk-delete', [\App\Http\Controllers\AdminAdministrationController::class, 'bulkDelete']);
+        Route::put('/{id}', [\App\Http\Controllers\AdminAdministrationController::class, 'update']);
+        Route::delete('/{id}', [\App\Http\Controllers\AdminAdministrationController::class, 'destroy']);
     });
 
     Route::get('/industry-surveys', [IndustrySurveyController::class, 'index']);

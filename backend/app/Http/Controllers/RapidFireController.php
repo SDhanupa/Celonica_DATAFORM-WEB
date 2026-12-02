@@ -431,7 +431,7 @@ class RapidFireController extends Controller
         if (!is_string($ccode) || !preg_match('/^[A-Za-z0-9_-]{1,32}$/', $ccode) || !GnRecordScope::resolveGn($ccode)) {
             abort(response()->json(['success' => false, 'message' => 'Choose a valid village first.'], 422));
         }
-        return strtoupper($ccode);
+        return \App\Support\GnCode::canonical($ccode); // case-sensitive: VKcAA and VKCAA are different villages
     }
 
     private function fail(string $message, int $status): JsonResponse

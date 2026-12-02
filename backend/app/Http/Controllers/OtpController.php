@@ -57,31 +57,15 @@ class OtpController extends Controller
                 return response()->json(['success' => true, 'message' => 'OTP generated (SMS simulated in dev)']);
             }
 
-            $response = Http::get($apiUrl, [
-                'username' => config('services.textware.username'),
-                'password' => config('services.textware.password'),
-                'src' => config('services.textware.sender_id'),
-                'dst' => $mobile,
-                'msg' => $message,
-                'dr' => 1
-            ]);
-
-            if (!$response->successful()) {
-                // The gateway rejected the request outright (bad credentials,
-                // invalid destination, etc.) — that is not "sent successfully"
-                // and the client should know to retry rather than wait for an
-                // SMS that was never sent. The OTP itself stays valid in cache
-                // in case the failure was reporting-only and the SMS did go
-                // out; the user can still request a fresh one after cooldown.
-                Log::error("SMS gateway rejected OTP request for {$mobile}: HTTP {$response->status()} " . $response->body());
-                return response()->json(['success' => false, 'error' => 'Failed to send SMS'], 502);
+            // Number normalised to 94XXXXXXXXX and the gateway's reply checked (it answers 200 on refusals too).
+            if (!app(\App\Services\SmsService::class)->sendSms($mobile, $message)) {
+                Cache::forget($cooldownKey); // let the person retry straight away
+                return response()->json(['success' => false, 'error' => 'Failed to send SMS. Check the mobile number and try again.'], 502);
             }
-
-            Log::info("OTP sent to {$mobile}. Gateway response: " . $response->body());
 
             return response()->json(['success' => true, 'message' => 'OTP sent successfully']);
         } catch (\Throwable $e) {
-            Log::error("Failed to send SMS to {$mobile}: " . $e->getMessage());
+            Log::error('Failed to send survey OTP SMS: ' . $e->getMessage());
             return response()->json(['success' => false, 'error' => 'Failed to send SMS'], 500);
         }
     }

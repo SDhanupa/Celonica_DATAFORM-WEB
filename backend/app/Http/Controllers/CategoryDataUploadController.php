@@ -278,7 +278,7 @@ class CategoryDataUploadController extends Controller
         // Extract GN code early so submissions can be filtered even without a bulk table
         $gnCode = null;
         if ($request->has('gn_id') && $request->input('gn_id')) {
-            $gnCode = strtoupper($request->input('gn_id'));
+            $gnCode = \App\Support\GnCode::canonical($request->input('gn_id')); // GN codes are case-sensitive
         }
 
         $limit = $request->has('limit') ? (int) $request->input('limit') : 50;
@@ -319,7 +319,7 @@ class CategoryDataUploadController extends Controller
             $query->where($tableName . '.raw_gn', $request->input('raw_gn'));
         }
         if ($request->has('gn_id') && $request->input('gn_id')) {
-            $gnCode = strtoupper($request->input('gn_id'));
+            $gnCode = \App\Support\GnCode::canonical($request->input('gn_id')); // GN codes are case-sensitive
             \App\Support\GnRecordScope::apply($query, $tableName, $gnCode, \App\Support\GnRecordScope::resolveGn($gnCode));
         }
 
@@ -487,10 +487,12 @@ class CategoryDataUploadController extends Controller
 
     public function getAllCategories()
     {
-        $categories = \App\Models\Category::whereNotNull('parent_id')->get(['slug', 'name_en', 'name_si', 'name_ta', 'parent_id']);
-        
+        $categories = \App\Models\Category::whereNotNull('parent_id')->get(['id', 'number', 'slug', 'name_en', 'name_si', 'name_ta', 'parent_id']);
+
         $formattedCategories = $categories->map(function($cat) {
             return [
+                'id' => $cat->id,
+                'number' => $cat->number,
                 'slug' => $cat->slug,
                 'nameEn' => $cat->name_en,
                 'nameSi' => $cat->name_si,

@@ -13,7 +13,7 @@ import java.time.Duration;
 public class TextWareSmsClient {
     private static final Logger logger = Logger.getLogger(TextWareSmsClient.class);
     private static final HttpClient client = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(5))
+            .connectTimeout(Duration.ofSeconds(10))
             .build();
 
     public static boolean sendSms(String username, String password, String senderId, String mobileNumber, String message) {
@@ -34,11 +34,19 @@ public class TextWareSmsClient {
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
-                    .timeout(Duration.ofSeconds(5))
+                    .timeout(Duration.ofSeconds(20))
                     .GET()
                     .build();
 
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response;
+            try {
+                response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            } catch (java.net.http.HttpConnectTimeoutException | java.net.ConnectException e) {
+                // Could not connect, so nothing was sent: safe to try once more.
+                logger.warnf("Could not connect to TextWare (%s); retrying once", e.getClass().getSimpleName());
+                Thread.sleep(1000);
+                response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            }
             String responseBody = response.body() != null ? response.body().trim() : "";
 
             if (response.statusCode() == 200) {
@@ -50,7 +58,8 @@ public class TextWareSmsClient {
                 } else if (responseBody.startsWith("invalid_sender")) {
                     logger.errorf("SMS failed - invalid sender ID: %s", senderId);
                     return false;
-                } else if (responseBody.startsWith("invalid_") || responseBody.contains("error")) {
+                } else if (!responseBody.toLowerCase().startsWith("operation success")) {
+                    // Accepted messages always answer "Operation success: <id>".
                     logger.errorf("SMS failed with response: %s", responseBody);
                     return false;
                 }

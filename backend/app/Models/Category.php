@@ -11,6 +11,7 @@ class Category extends Model
 
     protected $fillable = [
         'code',
+        'number',
         'parent_id',
         'slug',
         'name_en',
@@ -22,6 +23,27 @@ class Category extends Model
         'image_path',
         'sort_order',
     ];
+
+    /**
+     * parent_code always mirrors the parent's Excel number. It is never set by hand:
+     * it is derived from parent_id whenever a category is created or moved.
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (Category $category) {
+            if (! $category->exists || $category->isDirty('parent_id')) {
+                $category->parent_code = $category->parent_id
+                    ? static::whereKey($category->parent_id)->value('number')
+                    : null;
+            }
+        });
+
+        static::updated(function (Category $category) {
+            if ($category->wasChanged('number')) {
+                static::where('parent_id', $category->id)->update(['parent_code' => $category->number]);
+            }
+        });
+    }
 
     public function parent()
     {

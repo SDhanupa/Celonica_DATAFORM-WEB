@@ -252,7 +252,7 @@ class IndustrySurveyController extends Controller
             return response()->json(['error' => 'Unauthorized'], 401);
         }
 
-        $ccode        = strtoupper(trim($request->input('ccode', '')));
+        $ccode        = \App\Support\GnCode::canonical($request->input('ccode', '')); // GN codes are case-sensitive
         $categorySlug = trim($request->input('category_slug', ''));
 
         if (!$ccode || !$categorySlug) {

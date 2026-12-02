@@ -1,4 +1,4 @@
-export type ToolGroup = 'Explore' | 'Review' | 'Content' | 'Locations' | 'People' | 'Contribute';
+export type ToolGroup = 'Administration' | 'Explore' | 'Review' | 'Content' | 'Locations' | 'People' | 'Contribute';
 export interface AdminTool {
   id: string;
   title: string;
@@ -7,11 +7,11 @@ export interface AdminTool {
   description: string;
   tags: string[];
   roles?: string[];
-  icon: 'map' | 'review' | 'content' | 'people' | 'survey' | 'data' | 'home';
+  icon: 'map' | 'review' | 'content' | 'people' | 'survey' | 'data' | 'home' | 'admin';
 }
 const managers = ['super_admin', 'admin', 'moderator'];
 const superAdmin = ['super_admin'];
-export const toolGroups: ToolGroup[] = ['Review', 'Content', 'Locations', 'People', 'Contribute', 'Explore'];
+export const toolGroups: ToolGroup[] = ['Administration', 'Review', 'Content', 'Locations', 'People', 'Contribute', 'Explore'];
 
 // Visibility follows the existing route AND backend access requirements.
 // Placeholder pages stay routed, but are deliberately not advertised as tools.
@@ -25,6 +25,8 @@ export const adminTools: AdminTool[] = [
   { id: 'categories', title: 'Category structure', path: '/categories', group: 'Content', icon: 'content', roles: managers, tags: ['Categories', 'Browse'], description: 'Explore the category hierarchy, subcategories and their survey forms.' },
   { id: 'questions', title: 'Category questions', path: '/questions', group: 'Content', icon: 'survey', roles: managers, tags: ['Questions', 'Edit'], description: 'Manage multilingual questions, explanations and input types.' },
   { id: 'industry-builder', title: 'Industry survey builder', path: '/admin/industry-survey-questions', group: 'Content', icon: 'survey', roles: superAdmin, tags: ['Questions', 'Industry'], description: 'Manage industry form fields, guidance, order and active questions.' },
+  { id: 'gn-mapping', title: 'GN mapping', path: '/gn-mapping', group: 'Administration', icon: 'map', roles: managers, tags: ['GN', 'DS', 'District', 'Province', 'Mapping'], description: 'Province, district, DS and GN hierarchy with codes, filters and map links.' },
+  { id: 'administration', title: 'Administration data', path: '/administration-data', group: 'Administration', icon: 'admin', roles: superAdmin, tags: ['Administration', 'Location', 'Person', 'Organisation', 'Goods', 'Services', 'Knowledge'], description: 'Search, add, edit and delete the Administration reference list.' },
   { id: 'bulk', title: 'Category records', path: '/bulk-data', group: 'Content', icon: 'data', roles: superAdmin, tags: ['Import', 'Records'], description: 'Browse category records, upload data and manage existing entries.' },
   { id: 'gns', title: 'GN divisions', path: '/grama-niladharis', group: 'Locations', icon: 'map', roles: managers, tags: ['GN', 'Browse'], description: 'View GN names, administrative codes and location hierarchy.' },
   { id: 'police', title: 'Police mapping', path: '/police-connections', group: 'Locations', icon: 'map', roles: managers, tags: ['Mapping', 'Police'], description: 'Review and maintain GN-to-police-station connections.' },

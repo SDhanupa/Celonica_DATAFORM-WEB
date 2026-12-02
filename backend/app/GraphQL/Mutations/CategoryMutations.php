@@ -40,8 +40,37 @@ class CategoryMutations
             throw new \GraphQL\Error\Error("Same category already added in this section");
         }
 
-        // Auto generate unique slug tag
-        $args['slug'] = \Illuminate\Support\Str::slug($nameEn) . '-' . uniqid();
+        $code = trim((string) ($args['code'] ?? ''));
+        $args['code'] = $code === '' ? null : $code;
+        $number = trim((string) ($args['number'] ?? ''));
+        $args['number'] = $number === '' ? null : $number;
+
+        if ($number !== '') {
+            // Excel category number (e.g. 1.10.1.1701) -> slug location-1-10-1-1701,
+            // the same format the location importers use.
+            if (! preg_match('/^\d+(\.\d+)*$/D', $number)) {
+                throw new \GraphQL\Error\Error("Number must look like 1.10.1.1701 (digits and dots only)");
+            }
+            $slug = 'location-' . str_replace('.', '-', $number);
+            if (Category::where('number', $number)->orWhere('slug', $slug)->exists()) {
+                throw new \GraphQL\Error\Error("Category number {$number} already exists");
+            }
+
+            // The number must sit directly under its parent's number (1.10.1.1701 under 1.10.1).
+            $parentNumber = $parentId ? Category::whereKey($parentId)->value('number') : null;
+            $expectedParent = str_contains($number, '.') ? substr($number, 0, strrpos($number, '.')) : null;
+            if ($parentNumber !== null && $expectedParent !== $parentNumber) {
+                throw new \GraphQL\Error\Error("Category number {$number} does not belong under parent {$parentNumber}");
+            }
+
+            $args['slug'] = $slug;
+        } else {
+            // No category number given: keep the previous unique slug tag
+            $args['slug'] = \Illuminate\Support\Str::slug($nameEn) . '-' . uniqid();
+        }
+
+        // parent_code is filled automatically by the Category model from parent_id.
+        unset($args['parent_code']);
 
         return Category::create($args);
     }

@@ -235,11 +235,16 @@ type FlatCategory {
 type Category {
     id: ID!
     parent: Category
-    children: [Category!]
+    # @hasMany batch-loads: a page asks for children of 3,800+ children; one query each was too slow.
+    children: [Category!] @hasMany
     ancestors: [Category!]!
     questions: [Question!]
     slug: String!
     code: String
+    "Excel category number, e.g. 1.10.1.1701"
+    number: String
+    "Parent's Excel category number, e.g. 1.10.1 (automatic)"
+    parentCode: String @rename(attribute: "parent_code")
     nameEn: String! @rename(attribute: "name_en")
     nameSi: String! @rename(attribute: "name_si")
     nameTa: String @rename(attribute: "name_ta")
@@ -405,6 +410,7 @@ type Mutation {
         parentId: ID @rename(attribute: "parent_id")
         slug: String!
         code: String
+        number: String
         nameEn: String! @rename(attribute: "name_en")
         nameSi: String! @rename(attribute: "name_si")
         nameTa: String @rename(attribute: "name_ta")
@@ -421,6 +427,7 @@ type Mutation {
         id: ID!
         slug: String
         code: String
+        number: String
         nameEn: String @rename(attribute: "name_en")
         nameSi: String @rename(attribute: "name_si")
         nameTa: String @rename(attribute: "name_ta")

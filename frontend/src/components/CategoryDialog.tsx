@@ -27,6 +27,7 @@ interface CategoryDialogProps {
 const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category, parentId, parentSlug }) => {
   const [slug, setSlug] = useState('');
   const [code, setCode] = useState('');
+  const [number, setNumber] = useState('');
   const [nameEn, setNameEn] = useState('');
   const [nameSi, setNameSi] = useState('');
   const [nameTa, setNameTa] = useState('');
@@ -45,6 +46,7 @@ const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category
     if (category) {
       setSlug(category.slug || '');
       setCode(category.code || '');
+      setNumber(category.number || '');
       setNameEn(category.nameEn || '');
       setNameSi(category.nameSi || '');
       setNameTa(category.nameTa || '');
@@ -56,6 +58,7 @@ const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category
     } else {
       setSlug('');
       setCode('');
+      setNumber('');
       setNameEn('');
       setNameSi('');
       setNameTa('');
@@ -66,6 +69,12 @@ const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category
       setSortOrder(0);
     }
   }, [category, open]);
+
+  // The Excel category number (e.g. 1.10.1.1701) becomes the slug location-1-10-1-1701.
+  const isCategoryNumber = /^\d+(\.\d+)*$/.test(number.trim());
+  const slugPreview = isCategoryNumber
+    ? `location-${number.trim().replace(/\./g, '-')}`
+    : 'generated from the English name';
 
   const handleSave = async () => {
     try {
@@ -79,6 +88,7 @@ const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category
             id: category.id,
             slug,
             code,
+            number: number.trim() || null,
             nameEn,
             nameSi,
             nameTa,
@@ -94,8 +104,9 @@ const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category
         await createCategory({
           variables: {
             parentId,
-            slug,
-            code,
+            slug: isCategoryNumber ? slugPreview : 'auto',
+            code: code.trim(),
+            number: number.trim() || null,
             nameEn,
             nameSi,
             nameTa,
@@ -152,17 +163,42 @@ const CategoryDialog: React.FC<CategoryDialogProps> = ({ open, onClose, category
       <DialogTitle>{category ? 'Edit Category' : 'Add Category'}</DialogTitle>
       <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 1 }}>
         <TextField
-          label="Slug (Unique Identifier)"
-          value={slug}
-          onChange={(e) => setSlug(e.target.value)}
+          label="Number (Excel category number)"
+          placeholder="e.g. 1.10.1.1701"
+          value={number}
+          onChange={(e) => setNumber(e.target.value)}
+          error={number.trim() !== '' && !isCategoryNumber}
+          helperText={number.trim() !== '' && !isCategoryNumber
+            ? 'Digits and dots only, e.g. 1.10.1.1701'
+            : category ? undefined : 'From the Excel Number column. The slug is built from it.'}
           fullWidth
         />
         <TextField
           label="Code (Optional)"
+          placeholder="e.g. SRH"
           value={code}
           onChange={(e) => setCode(e.target.value)}
           fullWidth
         />
+        {category?.parentCode && (
+          <TextField label="Parent number (automatic)" value={category.parentCode} InputProps={{ readOnly: true }} fullWidth />
+        )}
+        {category ? (
+          <TextField
+            label="Slug (Unique Identifier)"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            helperText="Changing the slug disconnects this category from its existing data table."
+            fullWidth
+          />
+        ) : (
+          <TextField
+            label="Slug (automatic)"
+            value={slugPreview}
+            InputProps={{ readOnly: true }}
+            fullWidth
+          />
+        )}
         <TextField
           label="Name (English)"
           value={nameEn}

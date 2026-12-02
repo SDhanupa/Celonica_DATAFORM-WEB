@@ -57,7 +57,7 @@ class PublicBusinessController extends Controller
      */
     public function byCcode(string $ccode)
     {
-        $surveys = IndustrySurvey::where('ccode', strtoupper($ccode))
+        $surveys = IndustrySurvey::whereIn('ccode', \App\Support\GnCode::storedForms($ccode)) // case-sensitive GN codes
             ->where('status', 'approved')
             ->whereNotNull('reg_number')
             ->orderBy('created_at', 'desc')
@@ -115,22 +115,11 @@ class PublicBusinessController extends Controller
         Cache::put('qr_otp_' . $regNumber, $otp, now()->addMinutes(10));
         Cache::put($cooldownKey, true, now()->addSeconds(60));
 
-        // Send via TextWare
-        try {
-            $apiUrl = config('services.textware.api_url');
-            if ($apiUrl) {
-                $message = "Your Ceylonica QR verification code is: {$otp}. Valid for 10 minutes.";
-                Http::get($apiUrl, [
-                    'username' => config('services.textware.username'),
-                    'password' => config('services.textware.password'),
-                    'src'      => config('services.textware.sender_id'),
-                    'dst'      => $mobile,
-                    'msg'      => $message,
-                    'dr'       => 1,
-                ]);
-            }
-        } catch (\Exception $e) {
-            Log::error("Failed to send QR OTP: " . $e->getMessage());
+        // Send via TextWare (number normalised, gateway reply checked).
+        $message = "Your Ceylonica QR verification code is: {$otp}. Valid for 10 minutes.";
+        if (config('services.textware.api_url') && !app(\App\Services\SmsService::class)->sendSms($mobile, $message)) {
+            Cache::forget($cooldownKey);
+            return response()->json(['error' => 'Could not send the code to the mobile number on file. Please try again.'], 502);
         }
 
         // Mask mobile for display

@@ -4,11 +4,11 @@ import { Box, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemTe
 import { DashboardOutlined as DashboardIcon, SupervisorAccountOutlined as AdminsIcon,
   QuizOutlined as QuestionsIcon, FlagOutlined as ReportsIcon,
   CategoryOutlined as CategoryIcon, MapOutlined as MapIcon, AssignmentOutlined as AssignmentIcon,
-  MenuOpen, Menu, Close } from '@mui/icons-material';
+  AccountTreeOutlined as AdministrationIcon, MenuOpen, Menu, Close } from '@mui/icons-material';
 import { useAuth } from '../auth/AuthProvider';
 import { visibleAdminTools, toolGroups, matchesToolLocation } from '../config/adminTools';
 
-const icons = { home: <DashboardIcon />, people: <AdminsIcon />, review: <ReportsIcon />, survey: <QuestionsIcon />, content: <CategoryIcon />, map: <MapIcon />, data: <AssignmentIcon /> };
+const icons = { home: <DashboardIcon />, people: <AdminsIcon />, review: <ReportsIcon />, survey: <QuestionsIcon />, content: <CategoryIcon />, map: <MapIcon />, data: <AssignmentIcon />, admin: <AdministrationIcon /> };
 const workspaceItems = [
   { id: 'workspace', title: 'Overview', path: '/admins', group: 'Workspace', icon: 'home' },
   { id: 'tools', title: 'All tools', path: '/admins?view=tools', group: 'Workspace', icon: 'content' },
@@ -23,7 +23,7 @@ const Sidebar: React.FC<{ mobileOpen: boolean; onMobileClose: () => void }> = ({
   const allTools = visibleAdminTools(roles);
   const isSuperAdmin = roles.includes('super_admin');
   // Keep the rail small; the full, searchable catalogue remains one click away.
-  const quickTools = isSuperAdmin ? allTools.filter(tool => tool.group === 'Review' || tool.id === 'admins' || tool.id === 'map') : allTools;
+  const quickTools = isSuperAdmin ? allTools.filter(tool => tool.group === 'Administration' || tool.group === 'Review' || tool.id === 'admins' || tool.id === 'map') : allTools;
   const navItems = [...(isSuperAdmin ? workspaceItems : []), ...quickTools];
   const groups = ['Workspace', ...toolGroups];
   const go = (path: string) => {

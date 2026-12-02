@@ -85,6 +85,19 @@ const UserPage: React.FC = () => {
     [catData],
   );
 
+  /** Every subcategory at any depth (the GET_CATEGORIES tree stops at 4 levels). */
+  const [allSubcategories, setAllSubcategories] = useState<any[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/all-categories', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!controller.signal.aborted && data?.success && Array.isArray(data.tables)) setAllSubcategories(data.tables);
+      })
+      .catch(() => { /* search falls back to the 4-level tree */ });
+    return () => controller.abort();
+  }, []);
+
   const progressBySlug = useMemo(() => {
     const map = new Map<string, VillageCategoryProgress>();
     progress.data?.categories.forEach((c) => map.set(c.slug, c));
@@ -109,10 +122,31 @@ const UserPage: React.FC = () => {
     categories.forEach((cat) => {
       const label = localName(cat, language);
       options.push({ type: 'category', label, secondary: label !== cat.nameEn ? cat.nameEn : '', slug: cat.slug, rootSlug: cat.slug, parentName: null });
-      walk(cat.children, cat.slug, cat);
+      if (!allSubcategories.length) walk(cat.children, cat.slug, cat);
     });
+
+    if (allSubcategories.length) {
+      // Build each subcategory's URL path (root/child/.../slug) from parent ids, at any depth.
+      const roots = new Map(categories.map((c) => [String(c.id), c]));
+      const byId = new Map(allSubcategories.map((c) => [String(c.id), c]));
+      allSubcategories.forEach((sub) => {
+        const slugs: string[] = [sub.slug];
+        let parentId = sub.parent_id != null ? String(sub.parent_id) : '';
+        let guard = 0;
+        while (parentId && !roots.has(parentId) && byId.has(parentId) && guard++ < 30) {
+          const parent = byId.get(parentId);
+          slugs.unshift(parent.slug);
+          parentId = parent.parent_id != null ? String(parent.parent_id) : '';
+        }
+        const root = roots.get(parentId);
+        if (!root) return;
+        const label = localName(sub, language) || sub.nameEn || '';
+        const secondary = [sub.number, label !== sub.nameEn ? sub.nameEn : ''].filter(Boolean).join(' · ');
+        options.push({ type: 'subcategory', label, secondary, slug: `${root.slug}/${slugs.join('/')}`, rootSlug: root.slug, parentName: localName(root, language) });
+      });
+    }
     return options;
-  }, [categories, language]);
+  }, [categories, allSubcategories, language]);
 
   const handleVillageSelected = useCallback((gn: any) => {
     saveVillage(gn);

@@ -28,6 +28,8 @@ const ReportsPage = React.lazy(() => import('./pages/PlaceholderPages').then((m)
 const RegistrationPage = React.lazy(() => import('./pages/RegistrationPage'));
 const QuestionsPage = React.lazy(() => import('./pages/QuestionsPage'));
 const BulkDataPage = React.lazy(() => import('./pages/BulkDataPage'));
+const AdministrationPage = React.lazy(() => import('./pages/AdministrationPage'));
+const GnMappingPage = React.lazy(() => import('./pages/GnMappingPage'));
 const SurveyPage = React.lazy(() => import('./pages/SurveyPage'));
 const CategoriesPage = React.lazy(() => import('./pages/CategoriesPage'));
 const UserSubmissionsPage = React.lazy(() => import('./pages/UserSubmissionsPage'));
@@ -147,6 +149,26 @@ const App: React.FC = () => {
                   <ProtectedRoute allowedRoles={['super_admin', 'admin']}>
                     <AdminLayout>
                       <AdminIndustrySurveysQuestions />
+                    </AdminLayout>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/gn-mapping"
+                element={
+                  <ProtectedRoute allowedRoles={['super_admin', 'admin', 'moderator']}>
+                    <AdminLayout>
+                      <GnMappingPage />
+                    </AdminLayout>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/administration-data"
+                element={
+                  <ProtectedRoute allowedRoles={['super_admin']}>
+                    <AdminLayout>
+                      <AdministrationPage />
                     </AdminLayout>
                   </ProtectedRoute>
                 }

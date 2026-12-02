@@ -9,7 +9,7 @@ class GnLocationLookup
     public function byCode(string $code): ?array
     {
         // Codes, not fuzzy names: duplicate village names must never select the wrong GN.
-        $rows = DB::table('grama_niladharis')->where('CCODE', strtoupper($code))->orWhere('code', strtoupper($code))->limit(2)->get();
+        $rows = DB::table('grama_niladharis')->where('CCODE', \App\Support\GnCode::canonical($code))->orWhere('code', strtoupper($code))->limit(2)->get();
         return $rows->count() === 1 ? $this->format($rows->first()) : null;
     }
 
