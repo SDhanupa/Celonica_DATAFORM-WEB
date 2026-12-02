@@ -286,6 +286,13 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
     const { boundary: _boundary, police: _police, ...village } = activeGn as any;
     saveVillage(village);
   };
+  // The village open on this page is the one the person means everywhere else too (Contribute,
+  // survey, Rapid Fire), however they get there next: the Contribute button, Login, the top bar or a link.
+  useEffect(() => {
+    if (activeGn?.CCODE) rememberActiveVillage();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeGn?.id, activeGn?.CCODE]);
+
   const startContributing = () => {
     rememberActiveVillage();
     navigate('/user');
