@@ -90,6 +90,7 @@ export const GnTopHeaderBar: React.FC<GnTopHeaderBarProps> = ({
     'location-1-8': { en: 'Water Spaces', si: 'ජල අවකාශ', ta: 'நீர் இடங்கள்' }[language] || 'Water Spaces',
     'location-1-9': { en: 'Lines', si: 'රේඛා', ta: 'கோடுகள்' }[language] || 'Lines',
     'location-1-10': { en: 'Flora', si: 'ශාක', ta: 'தாவரங்கள்' }[language] || 'Flora',
+    'location-1-11': { en: 'Resources & Research', si: 'සම්පත් සහ පර්යේෂණ', ta: 'வளங்கள் மற்றும் ஆராய்ச்சி' }[language] || 'Resources & Research',
   };
 
   // ── Derive Current Village Identity Names ──────────────────────────────

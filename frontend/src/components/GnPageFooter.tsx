@@ -33,6 +33,7 @@ const GnPageFooter: React.FC<GnPageFooterProps> = () => {
       waterBase: 'Water base spaces',
       lines: 'Lines',
       geoLoc: 'Geographical location',
+      resources: 'Resources & Research',
       insights: 'Insights',
       demographics: 'Demographics',
       housing: 'Housing & Infrastructure',
@@ -61,6 +62,7 @@ const GnPageFooter: React.FC<GnPageFooterProps> = () => {
       waterBase: 'ජලය ආශ්‍රිත ස්ථාන',
       lines: 'රේඛා',
       geoLoc: 'භූගෝලීය පිහිටීම',
+      resources: 'සම්පත් සහ පර්යේෂණ',
       insights: 'තොරතුරු',
       demographics: 'ජනවිකාස',
       housing: 'නිවාස හා යටිතල පහසුකම්',
@@ -89,6 +91,7 @@ const GnPageFooter: React.FC<GnPageFooterProps> = () => {
       waterBase: 'நீர் சார்ந்த இடங்கள்',
       lines: 'கோடுகள்',
       geoLoc: 'புவியியல் இருப்பிடம்',
+      resources: 'வளங்கள் மற்றும் ஆராய்ச்சி',
       insights: 'நுண்ணறிவு',
       demographics: 'மக்கள்தொகை',
       housing: 'வீடமைப்பு மற்றும் உள்கட்டமைப்பு',
@@ -155,7 +158,7 @@ const GnPageFooter: React.FC<GnPageFooterProps> = () => {
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#ffffff', mb: 3, textTransform: 'uppercase', letterSpacing: 1.5 }}>
                   {t.categories}
                 </Typography>
-                {[t.space, t.buildingLand, t.waterBase, t.lines, t.geoLoc].map((item) => (
+                {[t.space, t.buildingLand, t.waterBase, t.lines, t.geoLoc, t.resources].map((item) => (
                   <Typography key={item} variant="body2" sx={{ color: '#94a3b8', mb: 1.5, cursor: 'default' }}>
                     {item}
                   </Typography>

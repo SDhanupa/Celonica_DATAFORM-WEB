@@ -28,6 +28,11 @@ import { GET_CATEGORY_BY_SLUG } from '../graphql/queries';
 import GnPageFooter from '../components/GnPageFooter';
 import GlobalSearchBar from '../components/GlobalSearchBar';
 import { MOBILE_CATEGORIES } from '../components/mobile/mobileCategories';
+import CategoryOverview from '../components/categories/CategoryOverview';
+import ResearchForms from '../components/categories/ResearchForms';
+
+// Categories whose page opens with an overview of their groups and sub-categories (small trees only).
+const OVERVIEW_SLUGS = ['location-1-11'];
 
 // ─── Category Config ─────────────────────────────────────────────────────────
 // Name/slug kept for compatibility with existing consumers (UserDashboard's
@@ -47,6 +52,8 @@ export const CATEGORIES = [
   { name: 'Water base spaces', slug: 'location-1-8', color: '#38bdf8', dbId: '34663' },
   { name: 'Lines', slug: 'location-1-9', color: '#f97316', dbId: '34750' },
   { name: 'Flora', slug: 'location-1-10', color: '#84cc16', dbId: '34759' },
+  // Added 2026-12-10 by migration 2026_12_10_000001; its id differs per database, so none is fixed here.
+  { name: 'Resources & Research', slug: 'location-1-11', color: '#14b8a6', dbId: '' },
 ];
 
 const ACCENT = '#2563eb';
@@ -707,6 +714,13 @@ const CategoryDetailPage: React.FC = () => {
 
       {/* ── Main Content ─────────────────────────────────────────────────── */}
       <Box sx={{ flex: 1, px: { xs: 2, md: 4, lg: 6 }, pt: 3, pb: 6, maxWidth: 1160, mx: 'auto', width: '100%' }}>
+        {categorySlug && OVERVIEW_SLUGS.includes(categorySlug) && (
+          <CategoryOverview slug={categorySlug} isDarkMode={isDarkMode} />
+        )}
+        {categorySlug === 'location-1-11' && ccode && (
+          <ResearchForms gnCode={ccode} gnName={gnDisplayName} isDarkMode={isDarkMode} />
+        )}
+
         {/* Main category data — always shown (captures user-submitted approved data) */}
         <FastBigCardList
           slug={categorySlug!}

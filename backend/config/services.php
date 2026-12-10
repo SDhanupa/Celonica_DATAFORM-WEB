@@ -42,4 +42,10 @@ return [
         'sender_id' => env('TEXTWARE_SENDER_ID'),
     ],
 
+    // CEYSTEM form builder (app.ceylonica.org): research forms published to the Resources & Research page.
+    'form_builder' => [
+        'url' => env('FORM_BUILDER_API_URL'),
+        'key' => env('FORM_BUILDER_API_KEY'),
+    ],
+
 ];

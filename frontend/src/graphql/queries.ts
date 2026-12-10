@@ -260,6 +260,44 @@ export const GET_CATEGORY_BY_SLUG = gql`
   }
 `;
 
+// Two levels under one category (groups and their sub-categories) for the overview on a
+// category page. Only used for small categories: Flora (1.10) alone has thousands.
+export const GET_CATEGORY_TREE_BY_SLUG = gql`
+  query GetCategoryTreeBySlug($slug: String!) {
+    categoryBySlug(slug: $slug) {
+      id
+      slug
+      number
+      nameEn
+      nameSi
+      nameTa
+      children {
+        id
+        slug
+        code
+        number
+        nameEn
+        nameSi
+        nameTa
+        descriptionEn
+        descriptionSi
+        descriptionTa
+        sortOrder
+        children {
+          id
+          slug
+          code
+          number
+          nameEn
+          nameSi
+          nameTa
+          sortOrder
+        }
+      }
+    }
+  }
+`;
+
 export const GET_CATEGORY_ANSWERS = gql`
   query GetCategoryAnswers($categoryId: ID!) {
     categoryAnswers(categoryId: $categoryId) {

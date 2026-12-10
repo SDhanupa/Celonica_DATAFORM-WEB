@@ -29,6 +29,7 @@ export const CATEGORIES = [
   { name: 'Water base spaces', slug: 'location-1-8', color: '#38bdf8' },
   { name: 'Lines', slug: 'location-1-9', color: '#f97316' },
   { name: 'Flora', slug: 'location-1-10', color: '#84cc16' },
+  { name: 'Resources & Research', slug: 'location-1-11', color: '#14b8a6' },
 ];
 
 const iconForSlug = (slug?: string): React.ReactNode =>

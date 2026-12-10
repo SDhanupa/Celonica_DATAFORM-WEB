@@ -11,6 +11,8 @@ import NaturePeopleRoundedIcon from '@mui/icons-material/NaturePeopleRounded';
 import SquareFootRoundedIcon from '@mui/icons-material/SquareFootRounded';
 import TerrainRoundedIcon from '@mui/icons-material/TerrainRounded';
 import WaterRoundedIcon from '@mui/icons-material/WaterRounded';
+import ScienceRoundedIcon from '@mui/icons-material/ScienceRounded';
+import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
 
 export interface CategoryVisual {
   Icon: SvgIconComponent;
@@ -41,6 +43,8 @@ const RULES: VisualRule[] = [
   { slugs: ['location-1-8'], keywords: /water|river|sea|lake|tank/i, Icon: WaterRoundedIcon },
   { slugs: ['location-1-9'], keywords: /line|electric|cable|pipe/i, Icon: CableRoundedIcon },
   { slugs: ['location-1-10'], keywords: /flora|plant|tree|crop/i, Icon: LocalFloristRoundedIcon },
+  { slugs: ['location-1-11-1'], keywords: /^resources$/i, Icon: Inventory2RoundedIcon },
+  { slugs: ['location-1-11'], keywords: /^(resources|research)|resources & research/i, Icon: ScienceRoundedIcon },
 ];
 
 const INK = '#0A0C0F';

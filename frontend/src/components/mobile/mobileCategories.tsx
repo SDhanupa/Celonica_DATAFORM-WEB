@@ -9,6 +9,7 @@ import TerrainIcon from '@mui/icons-material/Terrain';
 import WaterIcon from '@mui/icons-material/Water';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import LocalFloristIcon from '@mui/icons-material/LocalFlorist';
+import ScienceIcon from '@mui/icons-material/Science';
 
 type Lang = 'en' | 'si' | 'ta';
 
@@ -31,6 +32,7 @@ export const MOBILE_CATEGORIES: MobileCategory[] = [
   { slug: 'location-1-8', color: '#38bdf8', icon: <WaterIcon />, label: { en: 'Water Spaces', si: 'ජල අවකාශ', ta: 'நீர் இடங்கள்' } },
   { slug: 'location-1-9', color: '#f97316', icon: <TimelineIcon />, label: { en: 'Lines', si: 'රේඛා', ta: 'கோடுகள்' } },
   { slug: 'location-1-10', color: '#84cc16', icon: <LocalFloristIcon />, label: { en: 'Flora', si: 'ශාක', ta: 'தாவரங்கள்' } },
+  { slug: 'location-1-11', color: '#14b8a6', icon: <ScienceIcon />, label: { en: 'Resources & Research', si: 'සම්පත් සහ පර්යේෂණ', ta: 'வளங்கள் மற்றும் ஆராய்ச்சி' } },
 ];
 
 export const catLabel = (c: MobileCategory, lang: string): string =>

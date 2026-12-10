@@ -86,6 +86,12 @@ Route::middleware(['throttle:20,1', 'keycloak.admin'])->group(function () {
     Route::delete('/industry-survey/{id}', [IndustrySurveyController::class, 'destroy']);
 });
 
+// Research forms on the Resources & Research page (questionnaires published from the CEYSTEM form
+// builder). Anyone may see the list; a fill link needs a verified sign-in (keycloak.admin verifies any
+// user's token) and the controller refuses guest tokens.
+Route::middleware(['throttle:60,1'])->get('/research-forms', [\App\Http\Controllers\ResearchFormsController::class, 'index']);
+Route::middleware(['throttle:20,1', 'keycloak.admin'])->post('/research-forms/{form}/session', [\App\Http\Controllers\ResearchFormsController::class, 'session']);
+
 // OTP routes stay outside the auth group: verifying phone ownership is a
 // precondition of reaching a fully-authenticated state on some flows and must
 // not itself require one. Both are still rate-limited, and OtpController adds
