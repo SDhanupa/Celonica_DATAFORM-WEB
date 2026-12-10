@@ -18,7 +18,7 @@ action = parser.parse_args().action
 def inspect(name):
     result = subprocess.run(['docker', 'inspect', name], capture_output=True, text=True)
     if result.returncode:
-        if 'No such' in result.stderr:
+        if 'no such' in result.stderr.lower():
             raise FileNotFoundError(name)
         raise RuntimeError('Local Docker is unavailable; no database operation was performed.')
     return json.loads(result.stdout)[0]

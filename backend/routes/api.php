@@ -128,8 +128,12 @@ Route::middleware(['keycloak.admin', 'super_admin'])->group(function () {
     Route::prefix('admin/administrations')->middleware('throttle:240,1,admin-administrations')->group(function () {
         Route::get('/', [\App\Http\Controllers\AdminAdministrationController::class, 'index']);
         Route::get('/filters', [\App\Http\Controllers\AdminAdministrationController::class, 'filters']);
+        Route::get('/export', [\App\Http\Controllers\AdminAdministrationController::class, 'export']);
+        Route::get('/categories', [\App\Http\Controllers\AdminAdministrationController::class, 'categories']);
+        Route::get('/categories/{id}/delete-impact', [\App\Http\Controllers\AdminAdministrationController::class, 'categoryDeleteImpact']);
         Route::post('/', [\App\Http\Controllers\AdminAdministrationController::class, 'store']);
         Route::post('/bulk-delete', [\App\Http\Controllers\AdminAdministrationController::class, 'bulkDelete']);
+        Route::post('/bulk-status', [\App\Http\Controllers\AdminAdministrationController::class, 'bulkStatus']);
         Route::put('/{id}', [\App\Http\Controllers\AdminAdministrationController::class, 'update']);
         Route::delete('/{id}', [\App\Http\Controllers\AdminAdministrationController::class, 'destroy']);
     });
