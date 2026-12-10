@@ -59,10 +59,13 @@ class ResearchFormsController extends Controller
         ])));
         $gnCode = mb_substr(trim((string) $request->input('gn_code', '')), 0, 32);
         $gnName = mb_substr(trim((string) $request->input('gn_name', '')), 0, 160);
+        // Verified by ceystem.com's sign-in; the form builder records answers under this address.
+        $email = $request->attributes->get('keycloak_email') ?? ($user->email ?? null);
+        $email = is_string($email) && filter_var($email, FILTER_VALIDATE_EMAIL) ? strtolower($email) : null;
 
         try {
             $r = $this->client()->post("/ceystem/forms/{$form}/session", [
-                'user_sub' => $sub, 'user_name' => $name ?: null, 'gn_code' => $gnCode ?: null, 'gn_name' => $gnName ?: null,
+                'user_sub' => $sub, 'user_name' => $name ?: null, 'user_email' => $email, 'gn_code' => $gnCode ?: null, 'gn_name' => $gnName ?: null,
             ]);
         } catch (\Throwable $e) {
             Log::warning('[ResearchForms] session failed: ' . $e->getMessage());
