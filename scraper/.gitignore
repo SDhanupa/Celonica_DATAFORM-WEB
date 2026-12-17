@@ -1,0 +1,5 @@
+.env
+output/
+images/
+template/*.xlsx
+__pycache__/

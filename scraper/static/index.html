@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEYSTEM Scraper</title>
+<style>
+  :root {
+    --bg: #f6f7f5; --panel: #fff; --ink: #1d2420; --muted: #5d6a62; --line: #dde3df;
+    --accent: #1f6b4a; --accent-ink: #fff; --accent-soft: #e5f1ea;
+    --warn: #8a5a00; --warn-soft: #fdf1d8; --bad: #9b2c2c; --bad-soft: #fbe4e4;
+    --radius: 10px; --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
+  header { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .meta { margin-left: auto; color: var(--muted); font-size: 13px; display: flex; gap: 18px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  nav { display: flex; gap: 4px; }
+  nav button { background: none; border: 0; padding: 8px 14px; border-radius: 8px; font: inherit; color: var(--muted); cursor: pointer; }
+  nav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .panel h2 { font-size: 15px; margin: 0 0 14px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; font: inherit; background: #fff; color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+         padding: 9px 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn.ghost { background: #fff; color: var(--accent); }
+  .btn.danger { background: #fff; color: var(--bad); border-color: var(--bad); }
+  .btn:disabled { opacity: .55; cursor: progress; }
+  .actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .empty { color: var(--muted); text-align: center; padding: 60px 20px; }
+  .error { background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 14px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: #eef1ef; color: var(--muted); }
+  .chip.ok { background: var(--accent-soft); color: var(--accent); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .chip.bad { background: var(--bad-soft); color: var(--bad); }
+  .result h3 { font-size: 20px; margin: 0; }
+  .result .src { font-size: 13px; color: var(--muted); }
+  .result .src a { color: var(--accent); }
+  .desc { font-size: 15.5px; margin: 14px 0; max-width: 75ch; }
+  .facts { margin: 0 0 16px; padding-left: 20px; }
+  .facts li { margin: 3px 0; }
+  .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 600px) { .imgs { grid-template-columns: 1fr; } }
+  figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fafbfa; }
+  figure img { display: block; width: 100%; height: 230px; object-fit: cover; background: #eceeed; }
+  figcaption { padding: 8px 10px; font-size: 12px; color: var(--muted); }
+  figcaption a { color: var(--accent); }
+  figcaption .lic { font-weight: 600; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  td { border-top: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+  td:first-child { color: var(--muted); width: 210px; white-space: nowrap; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  .notes { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 9px 12px; font-size: 13.5px; margin: 10px 0; }
+  .list { margin-top: 24px; }
+  .list table td:first-child { width: auto; color: var(--ink); white-space: normal; }
+  .list th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; }
+  .progress { height: 8px; background: #eceeed; border-radius: 99px; overflow: hidden; margin: 12px 0 6px; }
+  .progress div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  pre.log { background: #1b201d; color: #d4e2da; border-radius: 8px; padding: 12px; font: 12.5px/1.5 Consolas, monospace; height: 360px; overflow: auto; white-space: pre-wrap; margin: 12px 0 0; }
+  .checks { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .checks label { display: flex; align-items: center; gap: 6px; margin: 4px 0; color: var(--ink); font-size: 14px; }
+  .checks input { width: auto; }
+  .spin { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>CEYSTEM Scraper <span>· low cost</span></h1>
+    <nav role="tablist">
+      <button role="tab" aria-selected="true" data-tab="one">One record</button>
+      <button role="tab" aria-selected="false" data-tab="file">Excel file</button>
+    </nav>
+    <div class="meta">
+      <span>DeepSeek balance <b id="balance">…</b></span>
+      <span>This session <b id="spent">$0.0000</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ONE RECORD -->
+  <section id="tab-one">
+    <div class="grid">
+      <form class="panel" id="oneForm" autocomplete="off">
+        <h2>Search a record</h2>
+        <label for="component">Component</label>
+        <select id="component" name="component"></select>
+
+        <label for="Name_EN">Name (English)</label>
+        <input id="Name_EN" name="Name_EN" placeholder="e.g. Sigiriya">
+        <div class="row2">
+          <div><label for="Name_SI">Name (Sinhala)</label><input id="Name_SI" name="Name_SI"></div>
+          <div><label for="Name_TA">Name (Tamil)</label><input id="Name_TA" name="Name_TA"></div>
+        </div>
+
+        <div id="geoFields">
+          <div class="row2">
+            <div><label for="District">District</label><input id="District" name="District" placeholder="e.g. Matale"></div>
+            <div><label for="Province">Province</label><input id="Province" name="Province"></div>
+          </div>
+          <div class="row2">
+            <div><label for="DS_Division">DS Division</label><input id="DS_Division" name="DS_Division"></div>
+            <div><label for="GN_Division">GN Division</label><input id="GN_Division" name="GN_Division"></div>
+          </div>
+        </div>
+
+        <label for="Classification_Path">Classification path <span class="hint">(optional)</span></label>
+        <input id="Classification_Path" name="Classification_Path">
+        <label for="Search_Query">Own search words <span class="hint">(optional)</span></label>
+        <input id="Search_Query" name="Search_Query" placeholder="Leave empty to build it from the name">
+
+        <label for="ai">DeepSeek</label>
+        <select id="ai" name="ai">
+          <option value="exceptions">Only when needed (lowest cost)</option>
+          <option value="always">Always (fills all component fields)</option>
+          <option value="off">Off (free)</option>
+        </select>
+
+        <div class="actions">
+          <button class="btn" id="scrapeBtn" type="submit">Scrape</button>
+          <button class="btn ghost" type="reset">Clear</button>
+        </div>
+        <div class="error" id="oneError" hidden></div>
+      </form>
+
+      <div>
+        <div class="panel result" id="result">
+          <div class="empty">Type a name and press <b>Scrape</b>.<br>The description, facts and 2 images show here.</div>
+        </div>
+
+        <div class="panel list" id="listPanel" hidden>
+          <h2>Results this session <span class="hint" id="listCount"></span></h2>
+          <table><thead><tr><th>Component</th><th>Name</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody id="listBody"></tbody></table>
+          <div class="actions">
+            <button class="btn" id="exportBtn" type="button">Download Excel</button>
+            <button class="btn ghost" id="clearList" type="button">Clear list</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXCEL FILE -->
+  <section id="tab-file" hidden>
+    <div class="grid">
+      <form class="panel" id="fileForm">
+        <h2>Scrape a filled template</h2>
+        <label for="xlsx">Workbook (.xlsx)</label>
+        <input id="xlsx" type="file" accept=".xlsx" required>
+        <div class="hint">Fill CEYSTEM_ID and Name_EN (and District for Location) in the component sheets first.</div>
+
+        <label>Sheets</label>
+        <div class="checks" id="sheetChecks"></div>
+
+        <div class="row2">
+          <div><label for="limit">Max records</label><input id="limit" type="number" min="1" placeholder="500"></div>
+          <div><label for="fileAi">DeepSeek</label>
+            <select id="fileAi">
+              <option value="exceptions">When needed</option>
+              <option value="always">Always</option>
+              <option value="off">Off</option>
+            </select></div>
+        </div>
+        <div class="checks" style="margin-top:12px">
+          <label><input type="checkbox" id="download" checked> Save the 2 image files too</label>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="startBtn" type="submit">Start</button>
+        </div>
+        <div class="error" id="fileError" hidden></div>
+      </form>
+
+      <div class="panel" id="jobPanel">
+        <div class="empty" id="jobEmpty">Choose a workbook and press <b>Start</b>.<br>Progress and the download link show here.</div>
+        <div id="jobView" hidden>
+          <h2 id="jobTitle"></h2>
+          <div class="chips"><span class="chip" id="jobStatus"></span><span class="chip" id="jobCount"></span><span class="chip" id="jobCost"></span></div>
+          <div class="progress"><div id="jobBar"></div></div>
+          <div class="actions">
+            <a class="btn" id="jobDownload" hidden>Download result</a>
+            <button class="btn danger" id="jobStop" type="button">Stop</button>
+          </div>
+          <pre class="log" id="jobLog"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+};
+const api = async (path, opts = {}) => {
+  const res = await fetch(path, { ...opts, headers: { 'X-Ceystem': '1', ...(opts.headers || {}) } });
+  const data = await res.json().catch(() => ({ error: 'HTTP ' + res.status }));
+  if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+  return data;
+};
+const usd = (n) => '$' + (n || 0).toFixed(4);
+const statusChip = (s) => el('span', { className: 'chip ' + (s === 'READY' ? 'ok' : s === 'NEEDS_REVIEW' ? 'warn' : 'bad'), textContent: s || '—' });
+const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? u : null;
+const link = (href, text) => safeUrl(href) ? el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: text }) : document.createTextNode(text || '');
+
+let info = { specific: {} };
+let session = JSON.parse(localStorage.getItem('ceystem-results') || '[]');
+
+// Tabs
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#tab-one').hidden = b.dataset.tab !== 'one';
+  $('#tab-file').hidden = b.dataset.tab !== 'file';
+});
+
+async function loadInfo() {
+  try {
+    info = await api('/api/info');
+    $('#balance').textContent = info.balance != null ? '$' + info.balance.toFixed(2) : (info.key ? 'error' : 'no key');
+    if (info.key_error) $('#balance').title = info.key_error;
+    $('#spent').textContent = usd(info.spent);
+    $('#component').replaceChildren(...info.components.map(c => el('option', { value: c, textContent: c })));
+    $('#sheetChecks').replaceChildren(...info.components.map(c =>
+      el('label', {}, el('input', { type: 'checkbox', value: c, checked: c === 'Location' }), c)));
+    if (info.error) showError('#oneError', info.error);
+  } catch (e) { showError('#oneError', 'The scraper server is not answering: ' + e.message); }
+}
+function showError(sel, msg) { const n = $(sel); n.textContent = msg; n.hidden = !msg; }
+$('#component').onchange = () => { $('#geoFields').hidden = $('#component').value !== 'Location'; };
+
+// ---------------- One record
+$('#oneForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  showError('#oneError', '');
+  const body = Object.fromEntries(new FormData(ev.target).entries());
+  if (body.component !== 'Location') for (const k of ['District', 'Province', 'DS_Division', 'GN_Division']) delete body[k];
+  const btn = $('#scrapeBtn');
+  btn.disabled = true; btn.replaceChildren(el('span', { className: 'spin' }), 'Scraping…');
+  try {
+    const r = await api('/api/scrape', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    $('#spent').textContent = usd(r.spent);
+    renderResult(r);
+    session.unshift({ component: r.component, values: r.values, specific: r.specific });
+    session = session.slice(0, 300);
+    saveSession();
+  } catch (e) { showError('#oneError', e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Scrape'; }
+};
+
+function renderResult(r) {
+  const v = r.values, box = $('#result');
+  const name = v.Name_EN || v.Name_SI || v.Name_TA;
+  const kids = [
+    el('h3', { textContent: name }),
+    el('div', { className: 'chips' }, statusChip(v.Review_Status),
+      el('span', { className: 'chip', textContent: 'Confidence ' + (v.Confidence || '—') }),
+      el('span', { className: 'chip', textContent: (v.Summary_Method || '').replace('_', ' ') }),
+      r.seconds != null ? el('span', { className: 'chip', textContent: r.seconds + ' s' }) : null),
+  ];
+  if (v.Source_URL) kids.push(el('div', { className: 'src' }, 'Source: ', link(v.Source_URL, v.Source_Title || v.Source_URL)));
+  if (v.Basic_Description_100_150w) kids.push(el('p', { className: 'desc', textContent: v.Basic_Description_100_150w }));
+  const facts = [1, 2, 3, 4, 5].map(i => v['Key_Facts_' + i]).filter(Boolean);
+  if (facts.length) kids.push(el('ul', { className: 'facts' }, ...facts.map(f => el('li', { textContent: f }))));
+  if (v.Reviewer_Notes) kids.push(el('div', { className: 'notes', textContent: v.Reviewer_Notes }));
+
+  const imgs = [['Image_', 1], ['Image_2_', 2]].filter(([p]) => safeUrl(v[p + 'URL']));
+  if (imgs.length) kids.push(el('div', { className: 'imgs' }, ...imgs.map(([p, n]) => el('figure', {},
+    el('a', { href: safeUrl(v[p + 'Page_URL']) || safeUrl(v[p + 'URL']), target: '_blank', rel: 'noopener noreferrer' },
+      el('img', { src: v[p + 'URL'], alt: 'Image ' + n + ' of ' + name, loading: 'lazy', referrerPolicy: 'no-referrer' })),
+    el('figcaption', {}, el('span', { className: 'lic', textContent: v[p + 'Licence'] || 'Licence unknown' }), ' · ',
+      v[p + 'Creator'] || 'Unknown creator', ' · ', link(v[p + 'Page_URL'], 'image page'))))));
+
+  if (v.Latitude != null && v.Longitude != null) {
+    kids.push(el('div', { className: 'src' }, 'Coordinates: ' + v.Latitude + ', ' + v.Longitude + ' · ',
+      link(`https://www.openstreetmap.org/?mlat=${v.Latitude}&mlon=${v.Longitude}#map=14/${v.Latitude}/${v.Longitude}`, 'open map')));
+  }
+  const spec = (r.specific || []).filter(k => v[k]);
+  if (spec.length) kids.push(el('table', {}, el('tbody', {}, ...spec.map(k => el('tr', {}, el('td', { textContent: k.replaceAll('_', ' ') }), el('td', { textContent: v[k] }))))));
+  const all = Object.keys(v).filter(k => v[k] !== '' && v[k] != null);
+  kids.push(el('details', {}, el('summary', { textContent: 'All ' + all.length + ' fields (as written to Excel)' }),
+    el('table', {}, el('tbody', {}, ...all.map(k => el('tr', {}, el('td', { textContent: k }), el('td', { textContent: Array.isArray(v[k]) ? v[k].join('; ') : String(v[k]) })))))));
+  box.replaceChildren(...kids);
+}
+
+function saveSession() {
+  localStorage.setItem('ceystem-results', JSON.stringify(session));
+  const body = $('#listBody');
+  $('#listPanel').hidden = !session.length;
+  $('#listCount').textContent = '(' + session.length + ')';
+  body.replaceChildren(...session.map((s, i) => {
+    const v = s.values;
+    const open = el('button', { className: 'btn ghost', type: 'button', textContent: 'Show' });
+    open.style.padding = '3px 10px';
+    open.onclick = () => { renderResult({ values: v, specific: s.specific }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    return el('tr', {}, el('td', { textContent: s.component }), el('td', { textContent: v.Name_EN || v.Name_SI || v.Name_TA }),
+      el('td', {}, statusChip(v.Review_Status)), el('td', {}, link(v.Source_URL, v.Source_Title || '—')), el('td', {}, open));
+  }));
+}
+$('#clearList').onclick = () => { session = []; saveSession(); };
+$('#exportBtn').onclick = async () => {
+  try {
+    const r = await api('/api/export', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rows: [...session].reverse().map(s => ({ component: s.component, values: s.values })) }) });
+    location.href = '/api/export-file?name=' + encodeURIComponent(r.file);
+  } catch (e) { showError('#oneError', e.message); }
+};
+
+// ---------------- Excel file
+let poll = null, jobId = null;
+$('#fileForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  showError('#fileError', '');
+  const file = $('#xlsx').files[0];
+  if (!file) return;
+  const sheets = [...document.querySelectorAll('#sheetChecks input:checked')].map(i => i.value);
+  if (!sheets.length) return showError('#fileError', 'Tick at least one sheet.');
+  const q = new URLSearchParams({ sheets: sheets.join(','), ai: $('#fileAi').value, images: '2', download: $('#download').checked ? '1' : '0' });
+  if ($('#limit').value) q.set('limit', $('#limit').value);
+  $('#startBtn').disabled = true;
+  try {
+    const job = await api('/api/upload?' + q, { method: 'POST', headers: { 'X-File-Name': encodeURIComponent(file.name) }, body: file });
+    jobId = job.id; showJob(job);
+    clearInterval(poll); poll = setInterval(refreshJob, 1500);
+  } catch (e) { showError('#fileError', e.message); $('#startBtn').disabled = false; }
+};
+async function refreshJob() {
+  try { showJob(await api('/api/job?id=' + jobId)); } catch (e) { clearInterval(poll); }
+}
+function showJob(j) {
+  $('#jobEmpty').hidden = true; $('#jobView').hidden = false;
+  $('#jobTitle').textContent = j.name;
+  const st = $('#jobStatus');
+  st.textContent = j.status; st.className = 'chip ' + ({ done: 'ok', running: '', stopped: 'warn', error: 'bad' }[j.status] || '');
+  $('#jobCount').textContent = j.done + ' / ' + (j.total || '…') + ' records';
+  $('#jobCost').textContent = 'AI ' + usd(j.cost);
+  $('#jobBar').style.width = (j.total ? Math.round(100 * j.done / j.total) : 0) + '%';
+  const log = $('#jobLog'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+  log.textContent = j.log.join('\n');
+  if (atEnd) log.scrollTop = log.scrollHeight;
+  const dl = $('#jobDownload');
+  dl.hidden = !j.has_file || j.status === 'running';
+  dl.href = '/api/download?id=' + j.id;
+  $('#jobStop').hidden = j.status !== 'running';
+  if (j.status !== 'running') { clearInterval(poll); $('#startBtn').disabled = false; loadInfo(); }
+  if (j.error) showError('#fileError', j.error);
+}
+$('#jobStop').onclick = () => jobId && api('/api/stop?id=' + jobId, { method: 'POST' }).catch(() => {});
+
+loadInfo().then(() => { $('#component').dispatchEvent(new Event('change')); saveSession(); });
+</script>
+</body>
+</html>
