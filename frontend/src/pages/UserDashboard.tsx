@@ -610,7 +610,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
 
   // Desktop panels render at 80% via CSS zoom. The map is not zoomed (zoom breaks Leaflet's pointer maths),
   // so anything that must line up with the map's own controls is converted between the two scales.
-  const UI_SCALE = 0.9;
+  const UI_SCALE = 0.8;
   const LANE_PAD_LEFT = 64 / UI_SCALE;   // clears the map's zoom stack (unscaled px)
   const LANE_PAD_RIGHT = 72 / UI_SCALE;  // clears the map's toolbox
   // Width, in the panels' own (zoomed) CSS px, that the contribute card gets in the open lane.
@@ -851,7 +851,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                 />
               </FormControl>
 
-              <FormControl fullWidth disabled={!selectedDistrict || gnLoading}>
+              <FormControl fullWidth disabled={!selectedDistrict || gnLoading} sx={{ '& .MuiFormHelperText-root': { color: '#fff !important', fontWeight: 500 } }}>
                 <Autocomplete
                   key={`ds-${selectedDistrict}`}
                   options={gnLoading ? [] : uniqueCities}
@@ -874,7 +874,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={language === 'en' ? 'City / DS Division' : language === 'si' ? 'නගරය / ප්‍රාදේශීය ලේකම් කොට්ඨාශය' : 'நகரம் / பிரதேச செயலகம்'}
+                      label={language === 'en' ? 'City / DS Division' : language === 'si' ? 'නගරය / ප්‍රාදේශීය ලේකම් කොට්ඨාශය' : 'நகරம் / பிரதேச செயலகம්'}
                       helperText={!selectedDistrict ? locationCopy.selectDistrict : undefined}
                       InputProps={{
                         ...params.InputProps,
@@ -890,7 +890,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                 />
               </FormControl>
 
-              <FormControl fullWidth disabled={!selectedCity || gnLoading}>
+              <FormControl fullWidth disabled={!selectedCity || gnLoading} sx={{ '& .MuiFormHelperText-root': { color: '#fff !important', fontWeight: 500 } }}>
                 <Autocomplete
                   key={`gn-${selectedDistrict}-${selectedCity}`}
                   options={gnLoading ? [] : filteredGNs}
@@ -918,7 +918,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label={language === 'en' ? 'Grama Niladhari (GN)' : language === 'si' ? 'ග්‍රාම නිලධාරී (GN)' : 'கிராம உத்தியோகத்தர் (GN)'}
+                      label={language === 'en' ? 'Grama Niladhari (GN)' : language === 'si' ? 'ග්‍රාම නිලධාරී (GN)' : 'கிराम உத்தியோகத்தர் (GN)'}
                       helperText={!selectedCity ? locationCopy.selectCity : undefined}
                       InputProps={{
                         ...params.InputProps,
@@ -1099,7 +1099,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
             gap: { md: 1.5, lg: 2 },
             p: { md: 2, lg: 2.5 },
             zoom: UI_SCALE,
-            fontFamily: "'DM Sans', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif",
+            fontFamily: "'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif",
           }}
         >
           <Box ref={topStackRef} sx={{ display: 'flex', flexDirection: 'column', gap: { md: 1.5, lg: 2 }, '& > *': { pointerEvents: 'auto' } }}>
@@ -1125,7 +1125,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                 aria-label="Ceylonica home"
                 sx={{ all: 'unset', display: 'flex', alignItems: 'center', gap: 1.1, cursor: 'pointer', flexShrink: 0, borderRadius: '10px', '&:focus-visible': { outline: '2px solid #2d5e41', outlineOffset: 3 } }}
               >
-                <Box component="img" src="/logo.png" alt="" sx={{ height: 34, width: 34, objectFit: 'contain', bgcolor: '#fff', borderRadius: '50%' }} />
+                <Box component="img" src="/logo.png" alt="" sx={{ height: 34, width: 34, objectFit: 'contain' }} />
                 <Typography sx={{ fontFamily: 'inherit', fontWeight: 800, fontSize: '1.1rem', color: ink, letterSpacing: '-0.02em' }}>
                   Ceylonica
                 </Typography>
@@ -1196,7 +1196,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   </>
                 ) : !isLoading ? (
                   <>
-                    <Button onClick={() => login(window.location.href)} disableRipple sx={{ ...navPillSx, color: inkSoft }}>
+                    <Button onClick={() => login(`${window.location.origin}/mydashboard`)} disableRipple sx={{ ...navPillSx, color: inkSoft }}>
                       Login
                     </Button>
                     <Button
@@ -1244,7 +1244,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
               flex: 1,
               minHeight: 0,
               display: 'grid',
-              gridTemplateColumns: { md: '310px minmax(0, 1fr)', lg: '330px minmax(0, 1fr) 370px' },
+              gridTemplateColumns: { md: 'minmax(320px, 380px) 1fr', lg: 'minmax(330px, 380px) 1fr minmax(360px, 430px)' },
               gap: { md: 1.5, lg: 2 },
             }}
           >
@@ -1263,11 +1263,11 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
               }}
             >
               {/* Village identity card */}
-              <Box key={displayGN || 'default'} sx={{ ...glassSx(isDarkMode), borderRadius: '18px', p: { md: 2.2, lg: 2.5 }, borderTop: '4px solid #28715b', display: 'flex', flexDirection: 'column', gap: 1.4 }}>
+              <Box key={displayGN || 'default'} sx={{ ...glassSx(isDarkMode), borderRadius: '22px', p: { md: 2.2, lg: 2.5 }, display: 'flex', flexDirection: 'column', gap: 1.4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-
+                  <Box component="img" src="/logo.png" alt="Ceylonica logo" sx={{ height: 46, width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 3px 10px rgba(0,0,0,0.12))' }} />
                   {(displayDistrict || displayCity) && (
-                    <Typography sx={{ fontFamily: 'inherit', fontSize: '0.82rem', fontWeight: 500, color: inkMuted, letterSpacing: '0', lineHeight: 1.4 }}>
+                    <Typography sx={{ fontFamily: 'inherit', fontSize: '0.74rem', fontWeight: 600, color: inkMuted, textTransform: 'uppercase', letterSpacing: '0.08em', lineHeight: 1.4 }}>
                       {[displayDistrict, displayCity].filter(Boolean).join('  ›  ')}
                     </Typography>
                   )}
@@ -1286,7 +1286,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                       <PinDropRoundedIcon sx={{ fontSize: '1.15rem' }} />
                     </Box>
                     <Box sx={{ minWidth: 0, flex: 1 }}>
-                      <Typography sx={{ fontFamily: 'inherit', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0', color: inkMuted, lineHeight: 1.3 }}>
+                      <Typography sx={{ fontFamily: 'inherit', fontSize: '0.66rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: inkMuted, lineHeight: 1.3 }}>
                         {language === 'si' ? 'ග්‍රාම නිලධාරී වසම් කේතය' : language === 'ta' ? 'கிராம அலுவலர் பிரிவு குறியீடு' : 'GN Division Area Code'}
                       </Typography>
                       <Typography component="div" sx={{ fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace", fontWeight: 800, fontSize: '1.2rem', color: ink, letterSpacing: '0.12em', lineHeight: 1.2 }}>

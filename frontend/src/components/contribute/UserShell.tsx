@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { createTheme, Theme, ThemeProvider } from '@mui/material/styles';
 import { keyframes } from '@mui/system';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../../auth/AuthProvider';
+import { Outlet, useLocation } from 'react-router-dom';
 import UserTopBar, { BOTTOM_NAV_INSET, UserBottomNav } from './UserTopBar';
 import { CANVAS, FOREST, FOREST_DEEP, LINE, rfFont, scaledSx, TEXT, TEXT_SOFT, UI_SCALE } from '../rapidFire/Backdrop';
 
@@ -73,28 +72,19 @@ const watermark = {
 
 /**
  * The contributor dashboard: one guard, one top bar and one page style for every page in it.
- * Staff have their own consoles. The API still checks every request; this only routes people.
+ * Staff reach it too, from the admin workspace's Contribute tools. The API still checks every request.
  */
 const UserShell: React.FC = () => {
-  const { userInfo } = useAuth();
   const { pathname } = useLocation();
   const [focusMode, setFocusMode] = useState(false);
-  const roles = userInfo?.realm_roles || [];
-  const isSuperAdmin = roles.includes('super_admin');
-  const isStaff = isSuperAdmin || roles.includes('admin') || roles.includes('moderator');
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
-
-  if (isSuperAdmin) return <Navigate to="/admins" replace />;
-  if (isStaff) return <Navigate to="/users" replace />;
 
   return (
     <ThemeProvider theme={contributorTheme}>
       <Box sx={{ ...rfFont, minHeight: '100dvh', overflowX: 'clip', isolation: 'isolate', bgcolor: CANVAS, color: TEXT, '& ::selection': { bgcolor: FOREST, color: '#fff' } }}>
         <Box aria-hidden sx={watermark} />
-        {/* No onboarding popup: signup details are reused (main removed the duplicate onboarding). */}
         <Box sx={{ ...scaledSx, pb: { xs: focusMode ? 0 : BOTTOM_NAV_INSET, md: 0 } }}>
           {!focusMode && <UserTopBar />}
           {/* Inside the shell, so the top bar stays put while a page's code loads. */}

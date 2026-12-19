@@ -12,7 +12,6 @@ import {
 } from '@mui/material';
 import { Google, Microsoft, Shield } from '@mui/icons-material';
 import { useMutation, gql } from '@apollo/client';
-import { useAuth } from '../../auth/AuthProvider';
 
 const INIT_REGISTRATION = gql`
   mutation InitiateUserRegistration($firstName: String!, $lastName: String!, $nic: String!, $address: String!, $mobileNumber: String!, $dob: String, $gender: String) {
@@ -44,6 +43,9 @@ const VERIFY_LOGIN_OTP = gql`
   }
 `;
 
+// apolloClient sends this token for people who sign in with a one-time code.
+const setLocalToken = (token: string) => localStorage.setItem('ceylonica_user_token', token);
+
 interface UserAuthFlowProps {
   onSuccess: () => void;
   onAdminLogin?: () => void;
@@ -52,7 +54,6 @@ interface UserAuthFlowProps {
 const UserAuthFlow: React.FC<UserAuthFlowProps> = ({ onSuccess, onAdminLogin }) => {
   const [tab, setTab] = useState(0); // 0 = Login, 1 = Register
   const [step, setStep] = useState(1);
-  const { setLocalToken } = useAuth();
   const [error, setError] = useState('');
 
   // Form State

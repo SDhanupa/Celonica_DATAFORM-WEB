@@ -1,9 +1,11 @@
 import React from 'react';
 import { Alert, Box, Button, Container, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
+import ArticleSharpIcon from '@mui/icons-material/ArticleSharp';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
 import ReplaySharpIcon from '@mui/icons-material/ReplaySharp';
 import CheckSharpIcon from '@mui/icons-material/CheckSharp';
-import TallyIcon from '@mui/icons-material/Numbers';
+import NumbersSharpIcon from '@mui/icons-material/NumbersSharp';
 import ArrowForwardSharpIcon from '@mui/icons-material/ArrowForwardSharp';
 import { getCategoryVisual } from '../categories/categoryVisuals';
 import { fill, localName, useContributeCopy } from '../contribute/copy';
@@ -78,6 +80,11 @@ const Results: React.FC<ResultsProps> = ({ summary, score, bestStreak, cardsCoun
                 <Stack component="li" key={card.id} direction="row" spacing={1.5} sx={{ alignItems: 'center', minHeight: 64, py: 1, borderTop: `1px solid ${LINE}` }}>
                   <Icon sx={{ fontSize: 22, color: TEXT_SOFT, flexShrink: 0 }} />
                   <Typography sx={{ flex: 1, minWidth: 0, color: TEXT, fontWeight: 600, fontSize: '0.9375rem' }}>{name}</Typography>
+                  {card.ceycode && summary.gn_code && (
+                    <Button component={RouterLink} to={`/ndi/explorer/${encodeURIComponent(card.ceycode)}?level=gn&code=${encodeURIComponent(summary.gn_code)}`} aria-label={`${t.rfOpenCard}: ${name}`} startIcon={<ArticleSharpIcon />} sx={{ ...quietButton, minHeight: 44, minWidth: 44, flexShrink: 0, px: { xs: 0, sm: 1.5 }, '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 } } }}>
+                      <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t.rfOpenCard}</Box>
+                    </Button>
+                  )}
                   {/* Icon only on phones, so the topic name keeps the row's width. */}
                   <Button onClick={() => onAddDetails(card)} aria-label={`${t.rfAddDetails}: ${name}`} startIcon={<AddSharpIcon />} sx={{ ...squareOutlineButton, minHeight: 44, minWidth: 44, px: { xs: 0, sm: 1.5 }, flexShrink: 0, '& .MuiButton-startIcon': { mx: { xs: 0, sm: undefined } } }}>
                     <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t.rfAddDetails}</Box>
@@ -89,20 +96,15 @@ const Results: React.FC<ResultsProps> = ({ summary, score, bestStreak, cardsCoun
         </Box>
       )}
 
+      {/* Follow-up for the topics answered yes: how many of each are in the village. */}
       {rules.counts_enabled && summary && summary.yes_topics.length > 0 && (
-        <Button
-          onClick={onCount}
-          fullWidth
-          startIcon={countsSaved ? <CheckSharpIcon /> : <TallyIcon />}
-          endIcon={<ArrowForwardSharpIcon />}
-          sx={{ ...squareOutlineButton, mt: 4, justifyContent: 'flex-start', textAlign: 'left', '& .MuiButton-endIcon': { ml: 'auto' } }}
-        >
-          <Box component="span" sx={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <Box component="span" sx={{ fontWeight: 600 }}>{t.rfCountCta}</Box>
-            <Box component="span" sx={{ color: TEXT_SOFT, fontSize: '0.8125rem', fontWeight: 400 }}>
-              {countsSaved ? t.rfCountDoneTitle : t.rfCountCtaHint}
-            </Box>
+        <Button onClick={onCount} fullWidth sx={{ ...squareOutlineButton, mt: 4, minHeight: 64, justifyContent: 'flex-start', textAlign: 'left', gap: 1.5 }}>
+          {countsSaved ? <CheckSharpIcon sx={{ color: FOREST }} /> : <NumbersSharpIcon sx={{ color: FOREST }} />}
+          <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
+            <Box component="span" sx={{ display: 'block', color: TEXT, fontWeight: 600 }}>{t.rfCountCta}</Box>
+            <Box component="span" sx={{ display: 'block', color: TEXT_SOFT, fontSize: '0.875rem', fontWeight: 400 }}>{countsSaved ? t.rfCountDoneTitle : t.rfCountCtaHint}</Box>
           </Box>
+          <ArrowForwardSharpIcon sx={{ color: TEXT_SOFT }} />
         </Button>
       )}
 

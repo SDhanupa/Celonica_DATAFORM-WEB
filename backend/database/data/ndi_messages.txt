@@ -1,0 +1,304 @@
+# What the server answers when something cannot be done: English|Sinhala|Tamil, {0} and {1} stand for the parts that vary.
+# The English must be the text in the code. Working translations: have a native speaker approve them.
+# A fourth part is the plain English the screens show instead of the first.
+
+# Form checks
+The {0} field is required when {1}.|මේ තොරතුර අවශ්‍යයි.|இந்தத் தகவல் தேவை.|Fill this in.
+The {0} field is required unless {1}.|මේ තොරතුර අවශ්‍යයි.|இந்தத் தகவல் தேவை.|Fill this in.
+The {0} field is required.|මේ තොරතුර අවශ්‍යයි.|இந்தத் தகவல் தேவை.|Fill this in.
+The {0} field must not be greater than {1} characters.|උපරිමය අකුරු {1}කි.|அதிகபட்சம் {1} எழுத்துகள்.|Use at most {1} characters.
+The {0} field must not be greater than {1} kilobytes.|ගොනුව උපරිම වශයෙන් කිලෝබයිට් {1}ක් විය හැක.|கோப்பு அதிகபட்சம் {1} கிலோபைட்.|The file may be at most {1} kilobytes.
+The {0} field must not be greater than {1}.|අගය {1}ට වඩා වැඩි විය නොහැක.|பெறுமதி {1} ஐ விட அதிகமாக இருக்க முடியாது.|Enter {1} or less.
+The {0} field must not have more than {1} items.|අයිතම {1}කට වඩා තිබිය නොහැක.|{1} உருப்படிகளுக்கு மேல் இருக்க முடியாது.|Choose at most {1}.
+The {0} field must be at least {1} characters.|අවම වශයෙන් අකුරු {1}ක් ලියන්න.|குறைந்தது {1} எழுத்துகளை எழுதவும்.|Write at least {1} characters.
+The {0} field must have at least {1} items.|අවම වශයෙන් අයිතම {1}ක් අවශ්‍යයි.|குறைந்தது {1} உருப்படிகள் தேவை.|Choose at least {1}.
+The {0} field must be at least {1}.|අගය අවම වශයෙන් {1} විය යුතුය.|பெறுமதி குறைந்தது {1} ஆக இருக்க வேண்டும்.|Enter {1} or more.
+The {0} field must be between {1} and {2}.|අගය {1} සහ {2} අතර විය යුතුය.|பெறுமதி {1} க்கும் {2} க்கும் இடையில் இருக்க வேண்டும்.|Enter a number from {1} to {2}.
+The {0} field must be greater than or equal to {1}.|අගය {1} හෝ ඊට වැඩි විය යුතුය.|பெறுமதி {1} அல்லது அதற்கு மேல் இருக்க வேண்டும்.|Enter {1} or more.
+The {0} field must be greater than {1}.|අගය {1}ට වඩා වැඩි විය යුතුය.|பெறுமதி {1} ஐ விட அதிகமாக இருக்க வேண்டும்.|Enter more than {1}.
+The {0} field must be less than or equal to {1}.|අගය {1} හෝ ඊට අඩු විය යුතුය.|பெறுமதி {1} அல்லது அதற்குக் கீழ் இருக்க வேண்டும்.|Enter {1} or less.
+The {0} field must be an integer.|සම්පූර්ණ සංඛ්‍යාවක් ඇතුළත් කරන්න.|முழு எண்ணை உள்ளிடவும்.|Enter a whole number.
+The {0} field must be a number.|සංඛ්‍යාවක් ඇතුළත් කරන්න.|எண்ணை உள்ளிடவும்.|Enter a number.
+The {0} field must be a string.|වචනවලින් ලියන්න.|சொற்களில் எழுதவும்.|Write this in words.
+The {0} field must be true or false.|ඔව් හෝ නැත තෝරන්න.|ஆம் அல்லது இல்லை எனத் தெரிவு செய்யவும்.|Choose yes or no.
+The {0} field must be a valid date.|වලංගු දිනයක් ඇතුළත් කරන්න.|செல்லுபடியாகும் திகதியை உள்ளிடவும்.|Enter a valid date.
+The {0} field must be a date before or equal to today.|දිනය අද දිනට පසු විය නොහැක.|திகதி இன்றைக்குப் பின் இருக்க முடியாது.|This date cannot be after today.
+The {0} field must be a date before or equal to {1}.|දිනය {1} දිනට පසු විය නොහැක.|திகதி {1} க்குப் பின் இருக்க முடியாது.|This date is too late.
+The {0} field must be a date after or equal to {1}.|දිනය ආරම්භක දිනයට පෙර විය නොහැක.|திகதி தொடக்கத் திகதிக்கு முன் இருக்க முடியாது.|This date is too early.
+The {0} field must be a valid URL.|වලංගු වෙබ් ලිපිනයක් ඇතුළත් කරන්න.|செல்லுபடியாகும் இணைய முகவரியை உள்ளிடவும்.|Enter a full web address.
+The {0} field must be a valid email address.|වලංගු විද්‍යුත් තැපැල් ලිපිනයක් ඇතුළත් කරන්න.|செல்லுபடியாகும் மின்னஞ்சல் முகவரியை உள்ளிடவும்.|Enter a valid email address.
+The {0} field must be a file of type: {1}.|මේ ගොනු වර්ග පමණි: {1}.|இந்தக் கோப்பு வகைகள் மட்டும்: {1}.|Only these file types: {1}.
+The {0} field must be a file.|ගොනුවක් තෝරන්න.|கோப்பைத் தெரிவு செய்யவும்.|Choose a file.
+The {0} field format is invalid.|ආකෘතිය වැරදියි.|வடிவம் தவறானது.|The format is not right.
+The {0} field has a duplicate value.|එකම අගය දෙවරක් ඇත.|ஒரே பெறுமதி இருமுறை உள்ளது.|The same value appears twice.
+The {0} has already been taken.|මෙය දැනටමත් භාවිතයේ ඇත.|இது ஏற்கனவே பயன்பாட்டில் உள்ளது.|This is already in use.
+The {0} failed to upload.|ගොනුව උඩුගත කළ නොහැකි විය.|கோப்பைப் பதிவேற்ற முடியவில்லை.|The file could not be uploaded.
+The selected {0} is invalid.|ලැයිස්තුවෙන් අගයක් තෝරන්න.|பட்டியலிலிருந்து தெரிவு செய்யவும்.|Choose a value from the list.
+
+# Answers and records
+Enter a number.|සංඛ්‍යාවක් ඇතුළත් කරන්න.|எண்ணை உள்ளிடவும்.
+Enter a number of zero or more.|බිංදුව හෝ ඊට වැඩි සංඛ්‍යාවක් ඇතුළත් කරන්න.|பூச்சியம் அல்லது அதற்கு மேற்பட்ட எண்ணை உள்ளிடவும்.
+Enter a single value.|එක් අගයක් ඇතුළත් කරන්න.|ஒரு பெறுமதியை உள்ளிடவும்.
+Enter a value of up to 500 characters.|අකුරු 500ක් දක්වා අගයක් ඇතුළත් කරන්න.|500 எழுத்துகள் வரை பெறுமதியை உள்ளிடவும்.
+Enter a value, or choose why there is none (not applicable, no data, not collected).|අගයක් ඇතුළත් කරන්න, නැතහොත් එය නැති හේතුව තෝරන්න (අදාළ නැත, දත්ත නැත, එකතු කර නැත).|பெறுமதியை உள்ளிடவும், அல்லது இல்லாததன் காரணத்தைத் தெரிவு செய்யவும் (பொருந்தாது, தரவு இல்லை, சேகரிக்கப்படவில்லை).
+Keep the answer to 1,000 characters.|පිළිතුර අකුරු 1,000කට සීමා කරන්න.|பதிலை 1,000 எழுத்துகளுக்குள் வைக்கவும்.
+Answer yes or no.|ඔව් හෝ නැත ලෙස පිළිතුරු දෙන්න.|ஆம் அல்லது இல்லை எனப் பதிலளிக்கவும்.
+Choose one of the listed answers.|ලැයිස්තුවේ ඇති පිළිතුරක් තෝරන්න.|பட்டியலிலுள்ள பதிலைத் தெரிவு செய்யவும்.
+Choose not applicable, no data or not collected.|අදාළ නැත, දත්ත නැත හෝ එකතු කර නැත තෝරන්න.|பொருந்தாது, தரவு இல்லை அல்லது சேகரிக்கப்படவில்லை என்பதைத் தெரிவு செய்யவும்.
+A percentage must be between 0 and 100.|ප්‍රතිශතයක් 0 සහ 100 අතර විය යුතුය.|சதவீதம் 0 க்கும் 100 க்கும் இடையில் இருக்க வேண்டும்.
+This count or quantity cannot be negative.|මේ ගණන හෝ ප්‍රමාණය ඍණ විය නොහැක.|இந்த எண்ணிக்கை அல்லது அளவு எதிர்மறையாக இருக்க முடியாது.
+The highest allowed value is {0}.|අවසර ඇති උපරිම අගය {0}.|அனுமதிக்கப்பட்ட அதிகபட்சப் பெறுமதி {0}.
+The lowest allowed value is {0}.|අවසර ඇති අවම අගය {0}.|அனுமதிக்கப்பட்ட குறைந்தபட்சப் பெறுமதி {0}.
+Give both a lowest and a highest likely value, for a number.|සංඛ්‍යාවකට, විය හැකි අඩුම සහ වැඩිම අගය දෙකම දෙන්න.|எண்ணுக்கு, சாத்தியமான குறைந்த, அதிக பெறுமதிகள் இரண்டையும் தரவும்.
+The value must lie between its lowest and highest likely value.|අගය විය හැකි අඩුම සහ වැඩිම අගය අතර තිබිය යුතුය.|பெறுமதி சாத்தியமான குறைந்த, அதிக பெறுமதிகளுக்கு இடையில் இருக்க வேண்டும்.
+Enter both latitude and longitude in decimal degrees.|අක්ෂාංශය සහ දේශාංශය දෙකම දශම අංශකවලින් ඇතුළත් කරන්න.|அகலக்கோடு, நெடுங்கோடு இரண்டையும் தசம பாகைகளில் உள்ளிடவும்.
+This point is outside Sri Lanka (latitude 5.8–10.0, longitude 79.4–82.0).|මේ ස්ථානය ශ්‍රී ලංකාවෙන් පිටතය (අක්ෂාංශ 5.8–10.0, දේශාංශ 79.4–82.0).|இந்த இடம் இலங்கைக்கு வெளியே உள்ளது (அகலக்கோடு 5.8–10.0, நெடுங்கோடு 79.4–82.0).
+This point is not inside any GN division.|මේ ස්ථානය කිසිදු ග්‍රාම නිලධාරී වසමක් තුළ නැත.|இந்த இடம் எந்தக் கிராம அலுவலர் பிரிவிலும் இல்லை.
+Give a reason.|හේතුවක් දෙන්න.|காரணத்தைத் தரவும்.
+Unknown profile field.|නොදන්නා පැතිකඩ ක්ෂේත්‍රයකි.|அறியப்படாத விவரப் புலம்.
+Unknown GN division code.|නොදන්නා ග්‍රාම නිලධාරී වසම් කේතයකි.|அறியப்படாத கிராம அலுவலர் பிரிவுக் குறியீடு.
+Unknown GN division.|නොදන්නා ග්‍රාම නිලධාරී වසමකි.|அறியப்படாத கிராம அலுவலர் பிரிவு.
+Unknown GN division {0}.|නොදන්නා ග්‍රාම නිලධාරී වසමකි: {0}.|அறியப்படாத கிராம அலுவலர் பிரிவு {0}.
+Unknown area.|නොදන්නා ප්‍රදේශයකි.|அறியப்படாத பிரதேசம்.
+Unknown capital.|නොදන්නා ප්‍රාග්ධනයකි.|அறியப்படாத மூலதனம்.
+Unknown kind of record.|නොදන්නා වාර්තා වර්ගයකි.|அறியப்படாத பதிவு இனம்.
+Unknown or inactive data source.|නොදන්නා හෝ අක්‍රිය දත්ත මූලාශ්‍රයකි.|அறியப்படாத அல்லது செயலற்ற தரவு மூலம்.
+Unknown question code "{0}".|නොදන්නා ප්‍රශ්න කේතයකි: "{0}".|அறியப்படாத கேள்விக் குறியீடு "{0}".
+This indicator does not exist or is inactive.|මේ දර්ශකය නොපවතී, නැතහොත් අක්‍රියයි.|இந்தக் குறிகாட்டி இல்லை அல்லது செயலற்றது.
+This indicator is calculated from its numerator and denominator; enter those instead.|මේ දර්ශකය ගණනය කරන්නේ එහි ලවය සහ හරය මගිනි; ඒවා ඇතුළත් කරන්න.|இந்தக் குறிகாட்டி அதன் தொகுதி, பகுதியிலிருந்து கணிக்கப்படுகிறது; அவற்றைச் சமர்ப்பிக்கவும்.
+This answer is already published. Saving it creates a new version for verification; it cannot go back to draft.|මේ පිළිතුර දැනටමත් පළ කර ඇත. සුරැකීමෙන් තහවුරු කිරීමට නව අනුවාදයක් සෑදේ; කෙටුම්පතක් කළ නොහැක.|இந்தப் பதில் ஏற்கனவே வெளியிடப்பட்டது. சேமித்தால் சரிபார்ப்புக்குப் புதிய பதிப்பு உருவாகும்; வரைவு சாத்தியமில்லை.
+Name a data source or attach an evidence file before verifying this value.|මේ අගය තහවුරු කිරීමට පෙර දත්ත මූලාශ්‍රයක් නම් කරන්න, නැතහොත් සාක්ෂි ගොනුවක් අමුණන්න.|இந்தப் பெறுமதியைச் சரிபார்க்கும் முன் தரவு மூலத்தைக் குறிப்பிடவும் அல்லது சான்றுக் கோப்பை இணைக்கவும்.
+This indicator needs a supporting evidence file before official or expert verification.|නිල හෝ විශේෂඥ තහවුරු කිරීමට පෙර මේ දර්ශකයට සාක්ෂි ගොනුවක් අවශ්‍යයි.|அதிகாரபூர்வ அல்லது நிபுணர் சரிபார்ப்புக்கு முன் இந்தக் குறிகாட்டிக்குச் சான்றுக் கோப்புத் தேவை.
+A fact that is '{0}' cannot become '{1}'.|මේ කරුණ මෙම තත්ත්වයට වෙනස් කළ නොහැක.|இந்தத் தகவலை இந்த நிலைக்கு மாற்ற முடியாது.
+A record that is '{0}' cannot become '{1}'.|මේ වාර්තාව මෙම තත්ත්වයට වෙනස් කළ නොහැක.|இந்தப் பதிவை இந்த நிலைக்கு மாற்ற முடியாது.
+Your organisation cannot set the status '{0}'.|ඔබේ සංවිධානයට මේ තත්ත්වය තැබිය නොහැක.|உங்கள் அமைப்பு இந்த நிலையை வைக்க முடியாது.
+Answer these required questions, or say why there is no answer: {0}|මේ අනිවාර්ය ප්‍රශ්නවලට පිළිතුරු දෙන්න, නැතහොත් පිළිතුරක් නැති හේතුව දෙන්න: {0}|இந்தக் கட்டாயக் கேள்விகளுக்குப் பதிலளிக்கவும், அல்லது பதில் இல்லாததன் காரணத்தைத் தரவும்: {0}
+Say what needs correcting.|නිවැරදි කළ යුත්තේ කුමක්දැයි කියන්න.|எது திருத்தப்பட வேண்டும் எனக் கூறவும்.
+The record does not exist.|මේ වාර්තාව නොපවතී.|இந்தப் பதிவு இல்லை.
+Not found.|හමු නොවීය.|கிடைக்கவில்லை.
+Not found or already closed.|හමු නොවීය, නැතහොත් දැනටමත් වසා ඇත.|கிடைக்கவில்லை அல்லது ஏற்கனவே மூடப்பட்டது.
+Not found. Newer data may have withdrawn this finding.|හමු නොවීය. නව දත්ත මේ සොයාගැනීම ඉවත් කර තිබිය හැක.|கிடைக்கவில்லை. புதிய தரவு இந்தக் கண்டறிதலைத் திரும்பப் பெற்றிருக்கலாம்.
+Indicator not found.|දර්ශකය හමු නොවීය.|குறிகாட்டி கிடைக்கவில்லை.
+No such item or GN division.|එවැනි අයිතමයක් හෝ ග්‍රාම නිලධාරී වසමක් නැත.|அத்தகைய உருப்படி அல்லது கிராம அலுவலர் பிரிவு இல்லை.
+No Administration factor has this CEYCODE.|මේ CEYCODE ඇති පරිපාලන සාධකයක් නැත.|இந்த CEYCODE உடன் நிர்வாகக் காரணி இல்லை.
+
+# Files and import
+Choose a file you can open.|ඔබට විවෘත කළ හැකි ගොනුවක් තෝරන්න.|உங்களால் திறக்கக்கூடிய கோப்பைத் தெரிவு செய்யவும்.
+The file cannot be more open than the record it supports.|ගොනුව එය සහාය වන වාර්තාවට වඩා විවෘත විය නොහැක.|கோப்பு அது ஆதரிக்கும் பதிவை விடத் திறந்ததாக இருக்க முடியாது.
+The file is missing from storage.|ගොනුව ගබඩාවේ නැත.|கோப்பு சேமிப்பகத்தில் இல்லை.
+The stored file does not match its recorded checksum and was not served.|ගබඩා කළ ගොනුව වෙනස් වී ඇති බැවින් එය ලබා නොදුනි.|சேமித்த கோப்பு மாறியுள்ளதால் வழங்கப்படவில்லை.
+The stored file failed its integrity check and was not served.|ගබඩා කළ ගොනුව අඛණ්ඩතා පරීක්ෂාව අසමත් වූ බැවින් එය ලබා නොදුනි.|சேமித்த கோப்பு ஒருமைப்பாட்டுச் சோதனையில் தோல்வியடைந்ததால் வழங்கப்படவில்லை.
+This data class is above your own access.|මේ දත්ත පන්තිය ඔබේ ප්‍රවේශයට වඩා ඉහළය.|இந்தத் தரவு வகுப்பு உங்கள் அணுகலுக்கு மேலானது.
+This file belongs to another GN division. Upload it here as well.|මේ ගොනුව වෙනත් ග්‍රාම නිලධාරී වසමකට අයත්ය. එය මෙහිද උඩුගත කරන්න.|இந்தக் கோப்பு வேறு கிராம அலுவலர் பிரிவுக்குரியது. இங்கும் பதிவேற்றவும்.
+That is {0} rows; a file holds {1}. Choose one GN division.|පේළි {0}කි; ගොනුවක ඇතුළත් වන්නේ {1}කි. එක් ග්‍රාම නිලධාරී වසමක් තෝරන්න.|{0} வரிசைகள்; ஒரு கோப்பில் {1} மட்டுமே. ஒரு கிராம அலுவலர் பிரிவைத் தெரிவு செய்யவும்.
+There is nothing you may answer in this area and section.|මේ ප්‍රදේශයේ සහ කොටසේ ඔබට පිළිතුරු දිය හැකි කිසිවක් නැත.|இந்தப் பிரதேசத்திலும் பிரிவிலும் நீங்கள் பதிலளிக்கக்கூடிய எதுவும் இல்லை.
+This question is already answered for this division and period in row {0}.|මේ වසමට සහ කාලයට මේ ප්‍රශ්නයට {0} පේළියේ දැනටමත් පිළිතුරු දී ඇත.|இந்தப் பிரிவுக்கும் காலப்பகுதிக்கும் இந்தக் கேள்வி வரிசை {0} இல் ஏற்கனவே பதிலளிக்கப்பட்டுள்ளது.
+Write the date as 2026-05-31; it cannot be in the future.|දිනය 2026-05-31 ලෙස ලියන්න; එය අනාගත දිනයක් විය නොහැක.|திகதியை 2026-05-31 என எழுதவும்; அது எதிர்காலத்தில் இருக்க முடியாது.
+Write the period as 2026 or 2026-05.|කාලය 2026 හෝ 2026-05 ලෙස ලියන්න.|காலப்பகுதியை 2026 அல்லது 2026-05 என எழுதவும்.
+
+# Who may do what
+Unauthorized: Token required|නැවත පුරනය වන්න.|மீண்டும் உள்நுழையவும்.
+Unauthorized: Invalid or expired access token|නැවත පුරනය වන්න.|மீண்டும் உள்நுழையவும்.
+Forbidden: Admin account is deactivated|ඔබේ ගිණුම අක්‍රිය කර ඇත.|உங்கள் கணக்கு செயலிழக்கச் செய்யப்பட்டுள்ளது.
+Exports need the export permission of an analyst or organisation administrator.|අපනයනයට විශ්ලේෂකයෙකුගේ හෝ සංවිධාන පරිපාලකයෙකුගේ අපනයන අවසරය අවශ්‍යයි.|ஏற்றுமதிக்கு ஆய்வாளர் அல்லது அமைப்பு நிர்வாகியின் ஏற்றுமதி அனுமதி தேவை.
+For members of a registered organisation.|ලියාපදිංචි සංවිධානයක සාමාජිකයන් සඳහා පමණි.|பதிவு செய்த அமைப்பின் உறுப்பினர்களுக்கு மட்டும்.
+The Government Portal is for members of a registered organisation.|රජයේ ද්වාරය ලියාපදිංචි සංවිධානයක සාමාජිකයන් සඳහාය.|அரச நுழைவாயில் பதிவு செய்த அமைப்பின் உறுப்பினர்களுக்கானது.
+The area is outside your organisation's scope.|මේ ප්‍රදේශය ඔබේ සංවිධානයේ විෂය පථයෙන් පිටතය.|இந்தப் பிரதேசம் உங்கள் அமைப்பின் எல்லைக்கு வெளியே உள்ளது.
+This field is outside your access scope.|මේ ක්ෂේත්‍රය ඔබේ ප්‍රවේශ පථයෙන් පිටතය.|இந்தப் புலம் உங்கள் அணுகல் எல்லைக்கு வெளியே உள்ளது.
+Names of office holders need access to restricted records for this GN division.|නිලධරයන්ගේ නම් බැලීමට මේ වසමේ සීමිත වාර්තාවලට ප්‍රවේශය අවශ්‍යයි.|பதவி வகிப்போரின் பெயர்களுக்கு இந்தப் பிரிவின் கட்டுப்படுத்தப்பட்ட பதிவுகளின் அணுகல் தேவை.
+Sign in to give feedback.|ප්‍රතිචාර දැක්වීමට පුරනය වන්න.|பின்னூட்டம் வழங்க உள்நுழையவும்.
+Send requests on behalf of an organisation you belong to.|ඔබ අයත් සංවිධානයක් වෙනුවෙන් ඉල්ලීම් යවන්න.|நீங்கள் சார்ந்த அமைப்பின் சார்பில் கோரிக்கைகளை அனுப்பவும்.
+Only a verifier can close a social audit follow-up.|සමාජ විගණන පසු විපරමක් වැසිය හැක්කේ තහවුරු කරන්නෙකුට පමණි.|சமூகத் தணிக்கையின் பின்தொடர்வைச் சரிபார்ப்பவர் மட்டுமே மூடலாம்.
+Only a verifier can confirm a CDC position against the official guideline.|නිල මාර්ගෝපදේශයට අනුව සභා තනතුරක් තහවුරු කළ හැක්කේ තහවුරු කරන්නෙකුට පමණි.|அதிகாரபூர்வ வழிகாட்டியின்படி சபைப் பதவியைச் சரிபார்ப்பவர் மட்டுமே உறுதிப்படுத்தலாம்.
+Only a verifier can confirm a subcommittee against the official guideline.|නිල මාර්ගෝපදේශයට අනුව අනුකමිටුවක් තහවුරු කළ හැක්කේ තහවුරු කරන්නෙකුට පමණි.|அதிகாரபூர்வ வழிகாட்டியின்படி உபகுழுவைச் சரிபார்ப்பவர் மட்டுமே உறுதிப்படுத்தலாம்.
+Only a verifier for this GN division can close feedback.|ප්‍රතිචාර වැසිය හැක්කේ මේ වසමේ තහවුරු කරන්නෙකුට පමණි.|இந்தப் பிரிவின் சரிபார்ப்பவர் மட்டுமே பின்னூட்டத்தை மூடலாம்.
+Only a verifier for this GN division can decide flags.|සලකුණු තීරණය කළ හැක්කේ මේ වසමේ තහවුරු කරන්නෙකුට පමණි.|இந்தப் பிரிவின் சரிபார்ப்பவர் மட்டுமே குறிகளைத் தீர்மானிக்கலாம்.
+Only a verifier responsible for this whole area can decide this finding.|මේ සොයාගැනීම තීරණය කළ හැක්කේ මුළු ප්‍රදේශයටම වගකියන තහවුරු කරන්නෙකුට පමණි.|முழுப் பிரதேசத்திற்கும் பொறுப்பான சரிபார்ப்பவர் மட்டுமே இந்தக் கண்டறிதலைத் தீர்மானிக்கலாம்.
+Only an active approved mapping can be retired.|අවසන් කළ හැක්කේ සක්‍රිය අනුමත සබැඳියක් පමණි.|செயலிலுள்ள அங்கீகரித்த இணைப்பை மட்டுமே முடிவுறுத்தலாம்.
+Only an approved proposal can be closed as added.|එක් කළ ලෙස වැසිය හැක්කේ අනුමත යෝජනාවක් පමණි.|அங்கீகரித்த முன்மொழிவை மட்டுமே சேர்த்ததாக மூடலாம்.
+Only reviewers and analysts can see unapproved mappings.|අනුමත නොකළ සබැඳි බැලිය හැක්කේ සමාලෝචකයන්ට සහ විශ්ලේෂකයන්ට පමණි.|அங்கீகரிக்காத இணைப்புகளை மதிப்பாய்வாளர்களும் ஆய்வாளர்களும் மட்டுமே பார்க்கலாம்.
+Only the national data steward can change the system settings.|පද්ධති සැකසුම් වෙනස් කළ හැක්කේ ජාතික දත්ත භාරකරුට පමණි.|முறைமை அமைப்புகளைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே மாற்றலாம்.
+Only the national data steward can do this.|මෙය කළ හැක්කේ ජාතික දත්ත භාරකරුට පමණි.|இதைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே செய்யலாம்.
+Only the national data steward decides classification proposals.|වර්ගීකරණ යෝජනා තීරණය කරන්නේ ජාතික දත්ත භාරකරු පමණි.|வகைப்பாட்டு முன்மொழிவுகளைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே தீர்மானிப்பார்.
+Only the national data steward maintains SDG indicator metadata.|SDG දර්ශක විස්තර නඩත්තු කරන්නේ ජාතික දත්ත භාරකරු පමණි.|SDG குறிகாட்டி விவரங்களைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே பராமரிப்பார்.
+Only the national data steward maintains official documents.|නිල ලේඛන නඩත්තු කරන්නේ ජාතික දත්ත භාරකරු පමණි.|அதிகாரபூர்வ ஆவணங்களைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே பராமரிப்பார்.
+Only the national data steward maintains the council positions.|සභා තනතුරු නඩත්තු කරන්නේ ජාතික දත්ත භාරකරු පමණි.|சபைப் பதவிகளைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே பராமரிப்பார்.
+Only the national data steward maintains the source registry.|මූලාශ්‍ර ලේඛනය නඩත්තු කරන්නේ ජාතික දත්ත භාරකරු පමණි.|மூலப் பதிவேட்டைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே பராமரிப்பார்.
+Only the national data steward marks a body as verified against the circular.|චක්‍රලේඛයට අනුව ආයතනයක් තහවුරු කළ ලෙස සලකුණු කරන්නේ ජාතික දත්ත භාරකරු පමණි.|சுற்றறிக்கையின்படி அமைப்பைச் சரிபார்த்ததாகத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே குறிப்பார்.
+Only the national data steward retires mappings.|සබැඳි අවසන් කරන්නේ ජාතික දත්ත භාරකරු පමණි.|இணைப்புகளைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே முடிவுறுத்துவார்.
+Only the national data steward reviews mappings.|සබැඳි සමාලෝචනය කරන්නේ ජාතික දත්ත භාරකරු පමණි.|இணைப்புகளைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே மதிப்பாய்வு செய்வார்.
+Only the national data steward reviews scraped facts.|එකතු කළ කරුණු සමාලෝචනය කරන්නේ ජාතික දත්ත භාරකරු පමණි.|சேகரித்த தகவல்களைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே மதிப்பாய்வு செய்வார்.
+Only the national data steward starts a scan. It also runs every night.|පරීක්ෂාවක් අරඹන්නේ ජාතික දත්ත භාරකරු පමණි. එය සෑම රාත්‍රියකම ද ධාවනය වේ.|பரிசோதனையைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே தொடங்குவார். அது ஒவ்வோர் இரவும் இயங்கும்.
+Only the person who added this name, or the steward, can remove it.|මේ නම ඉවත් කළ හැක්කේ එය එක් කළ පුද්ගලයාට හෝ දත්ත භාරකරුට පමණි.|இந்தப் பெயரைச் சேர்த்தவர் அல்லது தரவுப் பொறுப்பாளர் மட்டுமே நீக்கலாம்.
+Only the person who proposed it, or the steward, can change it.|එය වෙනස් කළ හැක්කේ යෝජනා කළ පුද්ගලයාට හෝ දත්ත භාරකරුට පමණි.|முன்மொழிந்தவர் அல்லது தரவுப் பொறுப்பாளர் மட்டுமே அதை மாற்றலாம்.
+Only the receiving organisation can respond.|පිළිතුරු දිය හැක්කේ ඉල්ලීම ලැබූ සංවිධානයට පමණි.|பெறும் அமைப்பு மட்டுமே பதிலளிக்கலாம்.
+Only the requester can withdraw a request.|ඉල්ලීමක් ඉවත් කරගත හැක්කේ ඉල්ලුම් කළ පාර්ශ්වයට පමණි.|கோரியவர் மட்டுமே கோரிக்கையைத் திரும்பப் பெறலாம்.
+Only the steward appoints organisation administrators.|සංවිධාන පරිපාලකයන් පත් කරන්නේ දත්ත භාරකරු පමණි.|அமைப்பு நிர்வாகிகளைத் தரவுப் பொறுப்பாளர் மட்டுமே நியமிப்பார்.
+Approving a project needs the approve permission for every GN division it covers.|ව්‍යාපෘතියක් අනුමත කිරීමට එය ආවරණය කරන සෑම වසමකටම අනුමත කිරීමේ අවසරය අවශ්‍යයි.|கருத்திட்டத்தை அங்கீகரிக்க அது உள்ளடக்கும் ஒவ்வொரு பிரிவுக்கும் அங்கீகார அனுமதி தேவை.
+You cannot add other names.|ඔබට වෙනත් නම් එක් කළ නොහැක.|நீங்கள் வேறு பெயர்களைச் சேர்க்க முடியாது.
+You cannot change this membership.|ඔබට මේ සාමාජිකත්වය වෙනස් කළ නොහැක.|இந்த உறுப்புரிமையை நீங்கள் மாற்ற முடியாது.
+You cannot decide proposals here.|ඔබට මෙහි යෝජනා තීරණය කළ නොහැක.|இங்கு முன்மொழிவுகளை நீங்கள் தீர்மானிக்க முடியாது.
+You cannot edit plans for this GN division.|ඔබට මේ වසමේ සැලසුම් සංස්කරණය කළ නොහැක.|இந்தப் பிரிவின் திட்டங்களை நீங்கள் திருத்த முடியாது.
+You cannot edit this CDC.|ඔබට මේ සභාව සංස්කරණය කළ නොහැක.|இந்தச் சபையை நீங்கள் திருத்த முடியாது.
+You cannot edit this record.|ඔබට මේ වාර්තාව සංස්කරණය කළ නොහැක.|இந்தப் பதிவை நீங்கள் திருத்த முடியாது.
+You cannot import data.|ඔබට දත්ත ආයාත කළ නොහැක.|நீங்கள் தரவை இறக்குமதி செய்ய முடியாது.
+You cannot maintain coordination bodies for this area.|ඔබට මේ ප්‍රදේශයේ සම්බන්ධීකරණ ආයතන නඩත්තු කළ නොහැක.|இந்தப் பிரதேசத்தின் ஒருங்கிணைப்பு அமைப்புகளை நீங்கள் பராமரிக்க முடியாது.
+You cannot manage this organisation.|ඔබට මේ සංවිධානය කළමනාකරණය කළ නොහැක.|இந்த அமைப்பை நீங்கள் நிர்வகிக்க முடியாது.
+You cannot plan projects in {0}.|ඔබට {0} හි ව්‍යාපෘති සැලසුම් කළ නොහැක.|{0} இல் நீங்கள் கருத்திட்டங்களைத் திட்டமிட முடியாது.
+You cannot prepare plans for this GN division.|ඔබට මේ වසමට සැලසුම් සකස් කළ නොහැක.|இந்தப் பிரிவுக்கு நீங்கள் திட்டங்களைத் தயாரிக்க முடியாது.
+You cannot propose classification items.|ඔබට වර්ගීකරණ අයිතම යෝජනා කළ නොහැක.|வகைப்பாட்டு உருப்படிகளை நீங்கள் முன்மொழிய முடியாது.
+You cannot propose mappings.|ඔබට සබැඳි යෝජනා කළ නොහැක.|இணைப்புகளை நீங்கள் முன்மொழிய முடியாது.
+You cannot record SDG values for this area.|ඔබට මේ ප්‍රදේශයට SDG අගයන් සටහන් කළ නොහැක.|இந்தப் பிரதேசத்திற்கு SDG பெறுமதிகளை நீங்கள் பதிவு செய்ய முடியாது.
+You cannot record audits here.|ඔබට මෙහි විගණන සටහන් කළ නොහැක.|இங்கு தணிக்கைகளை நீங்கள் பதிவு செய்ய முடியாது.
+You cannot record risks for this GN division, subject or data class.|මේ වසමට, විෂයට හෝ දත්ත පන්තියට ඔබට අවදානම් සටහන් කළ නොහැක.|இந்தப் பிரிவு, விடயம் அல்லது தரவு வகுப்புக்கு நீங்கள் இடர்களைப் பதிவு செய்ய முடியாது.
+You cannot register a CDC for this GN division.|ඔබට මේ වසමට සභාවක් ලියාපදිංචි කළ නොහැක.|இந்தப் பிரிவுக்கு நீங்கள் சபையைப் பதிவு செய்ய முடியாது.
+You cannot register organisations for this GN division, subject or data class.|මේ වසමට, විෂයට හෝ දත්ත පන්තියට ඔබට සංවිධාන ලියාපදිංචි කළ නොහැක.|இந்தப் பிரிவு, விடயம் அல்லது தரவு வகுப்புக்கு நீங்கள் அமைப்புகளைப் பதிவு செய்ய முடியாது.
+You cannot register resources for this GN division, subject or data class.|මේ වසමට, විෂයට හෝ දත්ත පන්තියට ඔබට සම්පත් ලියාපදිංචි කළ නොහැක.|இந்தப் பிரிவு, விடயம் அல்லது தரவு வகுப்புக்கு நீங்கள் வளங்களைப் பதிவு செய்ய முடியாது.
+You cannot report on this project.|ඔබට මේ ව්‍යාපෘතිය ගැන වාර්තා කළ නොහැක.|இந்தக் கருத்திட்டம் பற்றி நீங்கள் அறிக்கையிட முடியாது.
+You cannot retire this record.|ඔබට මේ වාර්තාව අවසන් කළ නොහැක.|இந்தப் பதிவை நீங்கள் முடிவுறுத்த முடியாது.
+You cannot review a report you submitted.|ඔබ ඉදිරිපත් කළ වාර්තාවක් ඔබටම සමාලෝචනය කළ නොහැක.|நீங்கள் சமர்ப்பித்த அறிக்கையை நீங்களே மதிப்பாய்வு செய்ய முடியாது.
+You cannot review reports of this project.|ඔබට මේ ව්‍යාපෘතියේ වාර්තා සමාලෝචනය කළ නොහැක.|இந்தக் கருத்திட்டத்தின் அறிக்கைகளை நீங்கள் மதிப்பாய்வு செய்ய முடியாது.
+You cannot set SDG targets for this area.|ඔබට මේ ප්‍රදේශයට SDG ඉලක්ක තැබිය නොහැක.|இந்தப் பிரதேசத்திற்கு SDG இலக்குகளை நீங்கள் அமைக்க முடியாது.
+You cannot update this project.|ඔබට මේ ව්‍යාපෘතිය යාවත්කාලීන කළ නොහැක.|இந்தக் கருத்திட்டத்தை நீங்கள் புதுப்பிக்க முடியாது.
+You cannot verify a record you entered.|ඔබ ඇතුළත් කළ වාර්තාවක් ඔබටම තහවුරු කළ නොහැක.|நீங்கள் உள்ளிட்ட பதிவை நீங்களே சரிபார்க்க முடியாது.
+You cannot verify records for this GN division or subject.|ඔබට මේ වසමේ හෝ විෂයේ වාර්තා තහවුරු කළ නොහැක.|இந்தப் பிரிவு அல்லது விடயத்தின் பதிவுகளை நீங்கள் சரிபார்க்க முடியாது.
+You do not manage any organisation.|ඔබ කිසිදු සංවිධානයක් කළමනාකරණය නොකරයි.|நீங்கள் எந்த அமைப்பையும் நிர்வகிக்கவில்லை.
+
+# Steps that are not possible now
+A {0} plan cannot be edited.|මේ තත්ත්වයේ ඇති සැලැස්මක් සංස්කරණය කළ නොහැක.|இந்த நிலையிலுள்ள திட்டத்தைத் திருத்த முடியாது.
+A {0} proposal cannot become {1}.|මේ යෝජනාව මෙම තත්ත්වයට වෙනස් කළ නොහැක.|இந்த முன்மொழிவை இந்த நிலைக்கு மாற்ற முடியாது.
+A request that is {0} cannot become {1}.|මේ ඉල්ලීම මෙම තත්ත්වයට වෙනස් කළ නොහැක.|இந்தக் கோரிக்கையை இந்த நிலைக்கு மாற்ற முடியாது.
+You cannot move a {0} plan to {1}.|මේ සැලැස්ම මෙම තත්ත්වයට වෙනස් කළ නොහැක.|இந்தத் திட்டத்தை இந்த நிலைக்கு மாற்ற முடியாது.
+Only facts awaiting review can be reviewed; this one is {0}.|සමාලෝචනය කළ හැක්කේ සමාලෝචනය අපේක්ෂිත කරුණු පමණි.|மதிப்பாய்வுக்குக் காத்திருக்கும் தகவல்களை மட்டுமே மதிப்பாய்வு செய்யலாம்.
+These links have already been decided.|මේ සබැඳි ගැන දැනටමත් තීරණය කර ඇත.|இந்த இணைப்புகள் பற்றி ஏற்கனவே தீர்மானிக்கப்பட்டுள்ளது.
+Progress is reported once a project has started; this one is {0}.|ප්‍රගතිය වාර්තා කරන්නේ ව්‍යාපෘතිය ආරම්භ වූ පසුවය.|கருத்திட்டம் தொடங்கிய பின்னரே முன்னேற்றம் அறிக்கையிடப்படும்.
+Spending cannot be recorded on a {0} project.|මේ තත්ත්වයේ ඇති ව්‍යාපෘතියකට වියදම් සටහන් කළ නොහැක.|இந்த நிலையிலுள்ள கருத்திட்டத்திற்குச் செலவைப் பதிவு செய்ய முடியாது.
+Add at least one strategic objective under a Development Pillar before submitting.|ඉදිරිපත් කිරීමට පෙර සංවර්ධන කුළුණක් යටතේ අවම වශයෙන් එක් උපායමාර්ගික අරමුණක් එක් කරන්න.|சமர்ப்பிக்கும் முன் அபிவிருத்தித் தூண் ஒன்றின் கீழ் குறைந்தது ஒரு மூலோபாயக் குறிக்கோளைச் சேர்க்கவும்.
+Approve its parent item first.|මුලින් එහි මව් අයිතමය අනුමත කරන්න.|முதலில் அதன் பெற்றோர் உருப்படியை அங்கீகரிக்கவும்.
+It has sub-items. Decide those first.|එයට උප අයිතම ඇත. මුලින් ඒවා තීරණය කරන්න.|அதற்கு உப உருப்படிகள் உள்ளன. முதலில் அவற்றைத் தீர்மானிக்கவும்.
+It has sub-items. Move or remove them before changing its level.|එයට උප අයිතම ඇත. මට්ටම වෙනස් කිරීමට පෙර ඒවා ගෙන යන්න හෝ ඉවත් කරන්න.|அதற்கு உப உருப்படிகள் உள்ளன. மட்டத்தை மாற்றும் முன் அவற்றை நகர்த்தவும் அல்லது நீக்கவும்.
+No approved items are waiting to be added.|එක් කිරීමට අපේක්ෂිත අනුමත අයිතම නැත.|சேர்க்கக் காத்திருக்கும் அங்கீகரித்த உருப்படிகள் இல்லை.
+Projects are linked to this objective; unlink them first.|මේ අරමුණට ව්‍යාපෘති සම්බන්ධ කර ඇත; මුලින් ඒවා ඉවත් කරන්න.|இந்தக் குறிக்கோளுடன் கருத்திட்டங்கள் இணைந்துள்ளன; முதலில் அவற்றை விலக்கவும்.
+That scraped fact has already been proposed as a mapping.|ඒ කරුණ දැනටමත් සබැඳියක් ලෙස යෝජනා කර ඇත.|அந்தத் தகவல் ஏற்கனவே இணைப்பாக முன்மொழியப்பட்டுள்ளது.
+The master already has this item: {0}.|ප්‍රධාන ලේඛනයේ මේ අයිතමය දැනටමත් ඇත: {0}.|முதன்மைப் பட்டியலில் இந்த உருப்படி ஏற்கனவே உள்ளது: {0}.
+The position "{0}" is already filled in this council. End the earlier term first.|මේ සභාවේ "{0}" තනතුර දැනටමත් පුරවා ඇත. මුලින් පෙර ධුර කාලය අවසන් කරන්න.|இந்தச் சபையில் "{0}" பதவி ஏற்கனவே நிரப்பப்பட்டுள்ளது. முதலில் முந்தைய பதவிக் காலத்தை முடிக்கவும்.
+The public village pages are switched off.|පොදු ගම් පිටු අක්‍රිය කර ඇත.|பொதுக் கிராமப் பக்கங்கள் நிறுத்தப்பட்டுள்ளன.
+There is already a report for this period.|මේ කාලයට දැනටමත් වාර්තාවක් ඇත.|இக்காலப்பகுதிக்கு ஏற்கனவே அறிக்கை உள்ளது.
+This CDC is already registered.|මේ සභාව දැනටමත් ලියාපදිංචි කර ඇත.|இந்தச் சபை ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.
+This GN division already has a plan for this period.|මේ වසමට මේ කාලයට දැනටමත් සැලැස්මක් ඇත.|இந்தப் பிரிவுக்கு இக்காலப்பகுதிக்கு ஏற்கனவே திட்டம் உள்ளது.
+This feedback is already closed.|මේ ප්‍රතිචාරය දැනටමත් වසා ඇත.|இந்தப் பின்னூட்டம் ஏற்கனவே மூடப்பட்டது.
+This finding is already in the plan.|මේ සොයාගැනීම දැනටමත් සැලැස්මේ ඇත.|இந்தக் கண்டறிதல் ஏற்கனவே திட்டத்தில் உள்ளது.
+This finding is already {0}.|මේ සොයාගැනීම දැනටමත් තීරණය කර ඇත.|இந்தக் கண்டறிதல் ஏற்கனவே தீர்மானிக்கப்பட்டது.
+This flag is already decided.|මේ සලකුණ දැනටමත් තීරණය කර ඇත.|இந்தக் குறி ஏற்கனவே தீர்மானிக்கப்பட்டது.
+This indicator is already monitored for this area; edit it instead.|මේ දර්ශකය මේ ප්‍රදේශයට දැනටමත් පසු විපරම් කෙරේ; එය සංස්කරණය කරන්න.|இந்தக் குறிகாட்டி இந்தப் பிரதேசத்திற்கு ஏற்கனவே பின்தொடரப்படுகிறது; அதைத் திருத்தவும்.
+This item is already proposed (#{0}, {1}).|මේ අයිතමය දැනටමත් යෝජනා කර ඇත (#{0}).|இந்த உருப்படி ஏற்கனவே முன்மொழியப்பட்டுள்ளது (#{0}).
+This mapping already exists ({0}).|මේ සබැඳිය දැනටමත් ඇත.|இந்த இணைப்பு ஏற்கனவே உள்ளது.
+This name is already listed.|මේ නම දැනටමත් ලැයිස්තුවේ ඇත.|இந்தப் பெயர் ஏற்கனவே பட்டியலில் உள்ளது.
+This organisation is already registered (#{0}). Edit that record instead of adding it twice.|මේ සංවිධානය දැනටමත් ලියාපදිංචි කර ඇත (#{0}). දෙවරක් එක් නොකර ඒ වාර්තාව සංස්කරණය කරන්න.|இந்த அமைப்பு ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது (#{0}). இருமுறை சேர்க்காமல் அந்தப் பதிவைத் திருத்தவும்.
+This resource is already registered (#{0}). Edit that record instead of adding it twice.|මේ සම්පත දැනටමත් ලියාපදිංචි කර ඇත (#{0}). දෙවරක් එක් නොකර ඒ වාර්තාව සංස්කරණය කරන්න.|இந்த வளம் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது (#{0}). இருமுறை சேர்க்காமல் அந்தப் பதிவைத் திருத்தவும்.
+This person already has this role here; change its dates instead.|මේ පුද්ගලයාට මෙහි මේ භූමිකාව දැනටමත් ඇත; එහි දින වෙනස් කරන්න.|இவருக்கு இங்கு இந்தப் பொறுப்பு ஏற்கனவே உள்ளது; அதன் திகதிகளை மாற்றவும்.
+This person already holds this position.|මේ පුද්ගලයා දැනටමත් මේ තනතුර දරයි.|இவர் ஏற்கனவே இந்தப் பதவியை வகிக்கிறார்.
+This proposal is already {0}.|මේ යෝජනාව දැනටමත් තීරණය කර ඇත.|இந்த முன்மொழிவு ஏற்கனவே தீர்மானிக்கப்பட்டது.
+This report is already {0}.|මේ වාර්තාව දැනටමත් තීරණය කර ඇත.|இந்த அறிக்கை ஏற்கனவே தீர்மானிக்கப்பட்டது.
+This subcommittee already exists.|මේ අනුකමිටුව දැනටමත් ඇත.|இந்த உபகுழு ஏற்கனவே உள்ளது.
+
+# AI suggestions
+AI suggestions are switched off: no ANTHROPIC_API_KEY is configured on the server.|AI යෝජනා අක්‍රියයි: සේවාදායකයේ ANTHROPIC_API_KEY සකසා නැත.|AI பரிந்துரைகள் நிறுத்தப்பட்டுள்ளன: சேவையகத்தில் ANTHROPIC_API_KEY அமைக்கப்படவில்லை.
+The configured ANTHROPIC_API_KEY was rejected.|සකසා ඇති ANTHROPIC_API_KEY ප්‍රතික්ෂේප විය.|அமைக்கப்பட்ட ANTHROPIC_API_KEY நிராகரிக்கப்பட்டது.
+The AI service is rate limited. Try again in a minute.|AI සේවාව කාර්යබහුලයි. මිනිත්තුවකින් නැවත උත්සාහ කරන්න.|AI சேவை மும்முரமாக உள்ளது. ஒரு நிமிடத்தில் மீண்டும் முயலவும்.
+The AI service rejected the request.|AI සේවාව ඉල්ලීම ප්‍රතික්ෂේප කළේය.|AI சேவை கோரிக்கையை நிராகரித்தது.
+The AI service returned an error. Try again later.|AI සේවාවේ දෝෂයක්. පසුව නැවත උත්සාහ කරන්න.|AI சேவையில் பிழை. பின்னர் மீண்டும் முயலவும்.
+The AI service could not be reached.|AI සේවාවට සම්බන්ධ විය නොහැකි විය.|AI சேவையை அணுக முடியவில்லை.
+The AI model declined to answer for this item.|AI මේ අයිතමයට පිළිතුරු දීම ප්‍රතික්ෂේප කළේය.|AI இந்த உருப்படிக்குப் பதிலளிக்க மறுத்தது.
+The AI answer was cut off. Try again.|AI පිළිතුර අතරමග නතර විය. නැවත උත්සාහ කරන්න.|AI பதில் இடையில் நின்றது. மீண்டும் முயலவும்.
+The AI answer was not in the expected format.|AI පිළිතුර අපේක්ෂිත ආකෘතියේ නොවීය.|AI பதில் எதிர்பார்த்த வடிவத்தில் இல்லை.
+Sign in to nominate somebody.|කෙනෙකු නම් කිරීමට පුරනය වන්න.|ஒருவரைப் பரிந்துரைக்க உள்நுழையவும்.
+Sign in to send a complaint.|පැමිණිල්ලක් යැවීමට පුරනය වන්න.|முறைப்பாடு அனுப்ப உள்நுழையவும்.
+A community representative must live in this GN division (guideline 5.3).|ප්‍රජා නියෝජිතයා මෙම ග්‍රාම නිලධාරී වසමේ පදිංචි විය යුතු ය (මාර්ගෝපදේශ 5.3).|சமூகப் பிரதிநிதி இந்தக் கிராம அலுவலர் பிரிவில் வசிக்க வேண்டும் (வழிகாட்டி 5.3).
+This person is already nominated. The earlier nomination is still being decided.|මෙම පුද්ගලයා දැනටමත් නම් කර ඇත. පෙර නම් කිරීම තවම තීරණය කරමින් පවතී.|இவர் ஏற்கனவே பரிந்துரைக்கப்பட்டுள்ளார். முந்தைய பரிந்துரை இன்னும் தீர்மானிக்கப்படுகிறது.
+The executive committee has already dealt with this nomination.|විධායක කමිටුව මෙම නම් කිරීම දැනටමත් සලකා බලා ඇත.|நிறைவேற்றுக் குழு இந்தப் பரிந்துரையை ஏற்கனவே கையாண்டுள்ளது.
+Only the Divisional Coordinating Committee decides on a nomination.|නම් කිරීමක් තීරණය කරන්නේ ප්‍රාදේශීය සම්බන්ධීකරණ කමිටුව පමණි.|பரிந்துரை குறித்து பிரதேச ஒருங்கிணைப்புக் குழு மட்டுமே தீர்மானிக்கும்.
+The executive committee has to give its recommendation first.|පළමුව විධායක කමිටුව සිය නිර්දේශය ලබා දිය යුතු ය.|முதலில் நிறைவேற்றுக் குழு தனது பரிந்துரையை வழங்க வேண்டும்.
+This nomination is already decided.|මෙම නම් කිරීම දැනටමත් තීරණය කර ඇත.|இந்தப் பரிந்துரை ஏற்கனவே தீர்மானிக்கப்பட்டுள்ளது.
+The person who gave the recommendation cannot also decide.|නිර්දේශය ලබා දුන් පුද්ගලයාට තීරණය ද ගත නොහැක.|பரிந்துரை வழங்கியவரே தீர்மானிக்கவும் முடியாது.
+The positions of the guideline are not loaded yet. Ask the national data steward.|මාර්ගෝපදේශයේ තනතුරු තවම ඇතුළත් කර නැත. ජාතික දත්ත භාරකරුගෙන් විමසන්න.|வழிகாட்டியின் பதவிகள் இன்னும் ஏற்றப்படவில்லை. தேசியத் தரவுப் பொறுப்பாளரிடம் கேளுங்கள்.
+Only the Divisional Coordinating Committee deals with complaints.|පැමිණිලි විභාග කරන්නේ ප්‍රාදේශීය සම්බන්ධීකරණ කමිටුව පමණි.|முறைப்பாடுகளைப் பிரதேச ஒருங்கிணைப்புக் குழு மட்டுமே கையாளும்.
+This complaint is already closed.|මෙම පැමිණිල්ල දැනටමත් වසා ඇත.|இந்த முறைப்பாடு ஏற்கனவே முடிக்கப்பட்டுள்ளது.
+The person gave their name, so they must get an answer (guideline 19.3).|පැමිණිලිකරු නම සඳහන් කර ඇති බැවින් පිළිතුරක් ලැබිය යුතු ය (මාර්ගෝපදේශ 19.3).|முறைப்பாட்டாளர் பெயர் கொடுத்துள்ளதால் பதில் வழங்கப்பட வேண்டும் (வழிகாட்டி 19.3).
+Choose whom the person represents from the list for their group.|පුද්ගලයා නියෝජනය කරන්නේ කවුරුන්ද යන්න ඔවුන්ගේ කණ්ඩායමේ ලැයිස්තුවෙන් තෝරන්න.|அவர் யாரைப் பிரதிநிதித்துவப்படுத்துகிறார் என்பதை அவரது குழுவின் பட்டியலிலிருந்து தெரிவுசெய்யவும்.
+This council already has 25 members, the most the guideline allows (3.1).|මෙම සභාවේ දැනටමත් සාමාජිකයන් 25 දෙනෙක් සිටිති. එය මාර්ගෝපදේශයේ උපරිමයයි (3.1).|இந்தச் சபையில் ஏற்கனவே 25 உறுப்பினர்கள் உள்ளனர்; இது வழிகாட்டியின் உச்ச வரம்பு (3.1).
+This membership has already ended.|මෙම සාමාජිකත්වය දැනටමත් අවසන් ය.|இந்த உறுப்புரிமை ஏற்கனவே முடிந்துவிட்டது.
+Only the Divisional Coordinating Committee can end a membership for this reason (guideline 18.1).|මෙම හේතුව මත සාමාජිකත්වය අවසන් කළ හැක්කේ ප්‍රාදේශීය සම්බන්ධීකරණ කමිටුවට පමණි (මාර්ගෝපදේශ 18.1).|இந்தக் காரணத்துக்காகப் பிரதேச ஒருங்கிணைப்புக் குழு மட்டுமே உறுப்புரிமையை முடிக்கலாம் (வழிகாட்டி 18.1).
+Moving away ends only the membership of a community representative (guideline 18.2).|වසමෙන් පිටව යාමෙන් අවසන් වන්නේ ප්‍රජා නියෝජිතයෙකුගේ සාමාජිකත්වය පමණි (මාර්ගෝපදේශ 18.2).|வெளியேறுவது சமூகப் பிரதிநிதியின் உறுப்புரிமையை மட்டுமே முடிக்கும் (வழிகாட்டி 18.2).
+The attendance records do not show three meetings in a row missed without notice (guideline 18.2).|පැමිණීමේ වාර්තා අනුව දැනුම් නොදී අඛණ්ඩව රැස්වීම් තුනකට නොපැමිණ නැත (මාර්ගෝපදේශ 18.2).|அறிவிக்காமல் தொடர்ந்து மூன்று கூட்டங்களைத் தவறவிட்டதாக வருகைப் பதிவுகள் காட்டவில்லை (வழிகாட்டி 18.2).
+Only a planned meeting can be held or cancelled.|පැවැත්වීමට හෝ අවලංගු කිරීමට හැක්කේ සැලසුම් කළ රැස්වීමක් පමණි.|திட்டமிட்ட கூட்டத்தை மட்டுமே நடத்தவோ ரத்துசெய்யவோ முடியும்.
+Attendance is recorded once the meeting has been held.|පැමිණීම සටහන් කරන්නේ රැස්වීම පැවැත්වූ පසු ය.|கூட்டம் நடந்த பின்னரே வருகை பதிவுசெய்யப்படும்.
+Attendance names the members, which is outside your access.|පැමිණීමේ ලේඛනයේ සාමාජිකයන්ගේ නම් ඇතුළත් ය. එය ඔබේ ප්‍රවේශයෙන් පිටත ය.|வருகைப் பதிவில் உறுப்பினர்களின் பெயர்கள் உள்ளன; அது உங்கள் அணுகலுக்கு அப்பாற்பட்டது.
+Choose people who were members on the day of the meeting.|රැස්වීම පැවති දිනයේ සාමාජිකයන් වූ අය තෝරන්න.|கூட்ட நாளில் உறுப்பினராக இருந்தவர்களைத் தெரிவுசெய்யவும்.
+Decisions of this meeting are already being followed up, so it cannot be recorded without a quorum.|මෙම රැස්වීමේ තීරණ දැනටමත් පසුවිපරම් කෙරෙන බැවින් එය ගණපූරණයක් නොමැතිව සටහන් කළ නොහැක.|இக்கூட்டத்தின் தீர்மானங்கள் ஏற்கனவே பின்தொடரப்படுவதால், கோரம் இல்லாததாகப் பதிவுசெய்ய முடியாது.
+The final audit follows once the project is completed (guideline 21.3).|අවසන් විගණනය කළ හැක්කේ ව්‍යාපෘතිය නිම වූ පසු ය (මාර්ගෝපදේශ 21.3).|செயற்றிட்டம் நிறைவடைந்த பின்னரே இறுதிக் கணக்காய்வு (வழிகாட்டி 21.3).
+Record the meeting as held first.|පළමුව රැස්වීම පැවැත්වූ බව සටහන් කරන්න.|முதலில் கூட்டம் நடைபெற்றதாகப் பதிவுசெய்யவும்.
+This meeting had no quorum, so it could not decide (guideline 17.1).|මෙම රැස්වීමට ගණපූරණයක් නොතිබූ බැවින් තීරණ ගත නොහැකි විය (මාර්ගෝපදේශ 17.1).|இக்கூட்டத்துக்குக் கோரம் இல்லாததால் தீர்மானிக்க முடியவில்லை (வழிகாட்டி 17.1).
+Complete the required sections of the plan first.|පළමුව සැලසුමේ අවශ්‍ය කොටස් සම්පූර්ණ කරන්න.|முதலில் திட்டத்தின் தேவையான பகுதிகளை நிறைவுசெய்யவும்.
+You cannot report on plans for this GN division.|මෙම ග්‍රාම නිලධාරී වසමේ සැලසුම් ගැන වාර්තා කිරීමට ඔබට නොහැක.|இந்தக் கிராம அலுவலர் பிரிவின் திட்டங்கள் பற்றி நீங்கள் அறிக்கையிட முடியாது.
+Progress is reported once the plan is approved.|ප්‍රගතිය වාර්තා කරන්නේ සැලසුම අනුමත කළ පසු ය.|திட்டம் அங்கீகரிக்கப்பட்ட பின்னரே முன்னேற்றம் அறிக்கையிடப்படும்.
+This period has not ended yet.|මෙම කාලය තවම අවසන් වී නැත.|இந்தக் காலம் இன்னும் முடியவில்லை.
+The plan was not approved yet in this period.|මෙම කාලය තුළ සැලසුම තවම අනුමත වී නොතිබිණි.|இக்காலத்தில் திட்டம் இன்னும் அங்கீகரிக்கப்படவில்லை.
+This period already has a report.|මෙම කාලයට දැනටමත් වාර්තාවක් ඇත.|இக்காலத்துக்கு ஏற்கனவே அறிக்கை உள்ளது.
+Only the national data steward decides on boundaries.|මායිම් ගැන තීරණය කරන්නේ ජාතික දත්ත භාරකරු පමණි.|எல்லைகள் குறித்து தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே தீர்மானிப்பார்.
+These two divisions do not overlap.|මෙම වසම් දෙක එකිනෙක අතිච්ඡාදනය නොවේ.|இவ்விரு பிரிவுகளும் ஒன்றன்மேல் ஒன்று படியவில்லை.
+The other division lies inside this ground and would disappear from the map. Let it keep the ground instead.|අනෙක් වසම මෙම භූමිය තුළ පිහිටා ඇති බැවින් සිතියමෙන් අතුරුදහන් වනු ඇත. ඒ වෙනුවට එයට භූමිය තබා ගැනීමට ඉඩ දෙන්න.|மற்றைய பிரிவு இந்த நிலத்துக்குள் உள்ளதால் வரைபடத்திலிருந்து மறைந்துவிடும். அதற்குப் பதிலாக நிலத்தை அதற்கே விடுங்கள்.
+The letter cannot be dated before the appointment.|ලිපියේ දිනය පත්වීමේ දිනයට පෙර විය නොහැකිය.|கடிதத்தின் திகதி நியமனத் திகதிக்கு முன்னர் இருக்க முடியாது.
+Add at least one Administration factor.|අවම වශයෙන් එක් පරිපාලන සාධකයක් එක් කරන්න.|குறைந்தது ஒரு நிர்வாகக் காரணியையாவது சேர்க்கவும்.
+Add at least one GN division.|අවම වශයෙන් එක් ග්‍රාම නිලධාරී වසමක් එක් කරන්න.|குறைந்தது ஒரு கிராம அலுவலர் பிரிவையாவது சேர்க்கவும்.
+
+# Drawn areas, programme decisions, agreements, help requests
+Draw the area as one or more closed outlines.|ප්‍රදේශය සංවෘත මායිම් එකකින් හෝ කිහිපයකින් අඳින්න.|பிரதேசத்தை ஒன்று அல்லது பல மூடிய எல்லைக்கோடுகளாக வரையவும்.
+The outline crosses itself. Draw it again so that no line crosses another.|මායිම් රේඛා එකිනෙක කැපේ. රේඛා එකිනෙක නොකැපෙන සේ නැවත අඳින්න.|எல்லைக்கோடு தன்னையே வெட்டுகிறது. கோடுகள் வெட்டாதவாறு மீண்டும் வரையவும்.
+This area is too small. Mark a single place with its position instead.|මෙම ප්‍රදේශය කුඩා වැඩියි. ඒ වෙනුවට ස්ථානය පමණක් සලකුණු කරන්න.|இந்தப் பிரதேசம் மிகச் சிறியது. பதிலாக இடத்தை மட்டும் குறிக்கவும்.
+Part of this area lies more than 1 km outside the GN division. Correct the outline, or add the other divisions it serves.|මෙම ප්‍රදේශයේ කොටසක් වසමෙන් කි.මී. 1කට වඩා පිටතින් ඇත. මායිම නිවැරදි කරන්න, නැතහොත් එය සේවය කරන අනෙක් වසම් එක් කරන්න.|இப்பிரதேசத்தின் ஒரு பகுதி பிரிவுக்கு வெளியே 1 கி.மீ.க்கு மேல் உள்ளது. எல்லையைத் திருத்தவும், அல்லது அது சேவை செய்யும் ஏனைய பிரிவுகளைச் சேர்க்கவும்.
+Part of this area lies more than 1 km outside the GN division. Draw only the part inside it, and record the rest in the neighbouring division.|මෙම ප්‍රදේශයේ කොටසක් වසමෙන් කි.මී. 1කට වඩා පිටතින් ඇත. වසම තුළ කොටස පමණක් අඳින්න; ඉතිරිය යාබද වසමේ සටහන් කරන්න.|இப்பிரதேசத்தின் ஒரு பகுதி பிரிவுக்கு வெளியே 1 கி.மீ.க்கு மேல் உள்ளது. பிரிவுக்குள் உள்ள பகுதியை மட்டும் வரைந்து, மீதியை அயல் பிரிவில் பதியவும்.
+This outline has too many points. Simplify it first.|මෙම මායිමේ ලක්ෂ්‍ය වැඩියි. පළමුව එය සරල කරන්න.|இந்த எல்லைக்கோட்டில் புள்ளிகள் அதிகம். முதலில் எளிமையாக்கவும்.
+The area lies outside Sri Lanka. GeoJSON gives the longitude first, then the latitude.|ප්‍රදේශය ශ්‍රී ලංකාවෙන් පිටත ඇත. GeoJSON හි පළමුව දේශාංශකය, පසුව අක්ෂාංශය ලියයි.|பிரதேசம் இலங்கைக்கு வெளியே உள்ளது. GeoJSON இல் முதலில் நெடுங்கோடு, பின்னர் அகலக்கோடு.
+An outline needs at least three different corners.|මායිමකට අවම වශයෙන් වෙනස් කොන් තුනක් අවශ්‍යයි.|எல்லைக்கோட்டுக்குக் குறைந்தது மூன்று வெவ்வேறு மூலைகள் தேவை.
+This source needs a data-sharing agreement, and none is in force today.|මෙම මූලාශ්‍රයට දත්ත හුවමාරු ගිවිසුමක් අවශ්‍ය අතර අද බල පවත්වන එකක් නැත.|இந்த மூலத்துக்குத் தரவுப் பகிர்வு ஒப்பந்தம் தேவை; இன்று நடைமுறையில் எதுவும் இல்லை.
+Some of these rules have changed or were already approved. Reload the list and choose again.|මෙම රීති සමහරක් වෙනස් වී හෝ දැනටමත් අනුමත කර ඇත. ලැයිස්තුව නැවත පූරණය කර තෝරන්න.|இவ்விதிகளில் சில மாறிவிட்டன அல்லது ஏற்கெனவே அங்கீகரிக்கப்பட்டன. பட்டியலை மீண்டும் ஏற்றித் தெரிவு செய்யவும்.
+This area is already part of the pilot, or contains a pilot area.|මෙම ප්‍රදේශය දැනටමත් නියමු ව්‍යාපෘතියට අයත් වේ, නැතහොත් නියමු ප්‍රදේශයක් අඩංගු වේ.|இப்பிரதேசம் ஏற்கெனவே முன்னோடித் திட்டத்தில் உள்ளது, அல்லது முன்னோடிப் பிரதேசம் ஒன்றைக் கொண்டுள்ளது.
+The end is before the start.|අවසානය ආරම්භයට පෙර වේ.|முடிவு தொடக்கத்துக்கு முன் உள்ளது.
+Choose the pilot areas first.|පළමුව නියමු ප්‍රදේශ තෝරන්න.|முதலில் முன்னோடிப் பிரதேசங்களைத் தெரிவு செய்யவும்.
+The target is worse than the baseline.|ඉලක්කය මූලික අගයට වඩා දුර්වලයි.|இலக்கு அடிப்படைப் பெறுமதியை விட மோசமானது.
+Only the national data steward makes this decision.|මෙම තීරණය ගන්නේ ජාතික දත්ත භාරකරු පමණි.|இந்தத் தீர்மானத்தை தேசிய தரவுப் பொறுப்பாளர் மட்டுமே எடுப்பார்.
+Only members of an organisation can see the agreements.|ගිවිසුම් දැකිය හැක්කේ ආයතනයක සාමාජිකයන්ට පමණි.|அமைப்பொன்றின் உறுப்பினர்கள் மட்டுமே ஒப்பந்தங்களைப் பார்க்க முடியும்.
+An agreement in force needs its signed document.|බල පවත්වන ගිවිසුමකට අත්සන් කළ ලේඛනය අවශ්‍යයි.|நடைமுறையிலுள்ள ஒப்பந்தத்துக்குக் கையொப்பமிட்ட ஆவணம் தேவை.
+Personal data needs a legal basis.|පුද්ගලික දත්ත සඳහා නීතිමය පදනමක් අවශ්‍යයි.|தனிப்பட்ட தரவுக்குச் சட்ட அடிப்படை தேவை.
+Sign in to ask for help.|උදව් ඉල්ලීමට පුරනය වන්න.|உதவி கேட்க உள்நுழையவும்.
+This request is closed. Send a new one.|මෙම ඉල්ලීම අවසන් කර ඇත. අලුත් එකක් යවන්න.|இந்தக் கோரிக்கை மூடப்பட்டுள்ளது. புதியதை அனுப்பவும்.
+Choose 0, or 5 to 480 minutes.|0, නැතහොත් මිනිත්තු 5 සිට 480 දක්වා තෝරන්න.|0 அல்லது 5 முதல் 480 நிமிடங்கள் வரை தெரிவு செய்யவும்.
+Choose the activity, action or task of the work breakdown this belongs to.|මෙය අයත් වන වැඩ බෙදීමේ ක්‍රියාකාරකම, ක්‍රියාව හෝ කාර්යය තෝරන්න.|இது சேரும் வேலைப் பிரிவின் செயற்பாடு, நடவடிக்கை அல்லது பணியைத் தெரிவு செய்யவும்.|Choose the step this belongs to.
+This plan belongs to another GN division.|මෙම සැලසුම වෙනත් ග්‍රාම නිලධාරි වසමකට අයත් වේ.|இந்தத் திட்டம் வேறொரு கிராம அலுவலர் பிரிவுக்குரியது.
+This plan is closed.|මෙම සැලසුම අවසන් කර ඇත.|இந்தத் திட்டம் முடிக்கப்பட்டுள்ளது.
+This project does not work in this GN division.|මෙම ව්‍යාපෘතිය මෙම ග්‍රාම නිලධාරි වසමේ ක්‍රියාත්මක නොවේ.|இந்தக் கருத்திட்டம் இந்தக் கிராம அலுவலர் பிரிவில் செயற்படவில்லை.
+This project carries out another plan.|මෙම ව්‍යාපෘතිය වෙනත් සැලසුමක් ක්‍රියාත්මක කරයි.|இந்தக் கருத்திட்டம் வேறொரு திட்டத்தைச் செயற்படுத்துகிறது.
+Choose somebody whose organisation works in this GN division.|මෙම ග්‍රාම නිලධාරි වසමේ වැඩ කරන ආයතනයක අයෙකු තෝරන්න.|இந்தக் கிராம அலுவலர் பிரிவில் பணிபுரியும் நிறுவனத்தைச் சேர்ந்த ஒருவரைத் தெரிவு செய்யவும்.
+This person belongs to another organisation.|මෙම පුද්ගලයා වෙනත් ආයතනයකට අයත් වේ.|இந்த நபர் வேறொரு நிறுவனத்தைச் சேர்ந்தவர்.
+Say which organisation or person does the work.|වැඩය කරන ආයතනය හෝ පුද්ගලයා සඳහන් කරන්න.|வேலையைச் செய்யும் நிறுவனத்தை அல்லது நபரைக் குறிப்பிடவும்.
+You cannot give out tasks in this GN division.|ඔබට මෙම ග්‍රාම නිලධාරි වසමේ කාර්යයන් පැවරිය නොහැක.|இந்தக் கிராம அலுவலர் பிரிவில் நீங்கள் பணிகளை ஒப்படைக்க முடியாது.
+You cannot change tasks in this GN division.|ඔබට මෙම ග්‍රාම නිලධාරි වසමේ කාර්යයන් වෙනස් කළ නොහැක.|இந்தக் கிராம அலுவலர் பிரிவில் நீங்கள் பணிகளை மாற்ற முடியாது.
+Only the person who has this task, or somebody who gives out work here, can update it.|මෙම කාර්යය පවරා ඇති පුද්ගලයාට හෝ මෙහි වැඩ පවරන අයෙකුට පමණක් එය යාවත්කාලීන කළ හැක.|இந்தப் பணி ஒப்படைக்கப்பட்டவர் அல்லது இங்கு பணிகளை ஒப்படைப்பவர் மட்டுமே இதைப் புதுப்பிக்க முடியும்.
+Say why the work stopped.|වැඩය නැවතුණේ ඇයිදැයි සඳහන් කරන්න.|வேலை ஏன் நின்றது என்பதைக் குறிப்பிடவும்.
+The day it was finished cannot be in the future.|අවසන් කළ දිනය අනාගත දිනයක් විය නොහැක.|முடித்த திகதி எதிர்காலத் திகதியாக இருக்க முடியாது.
+Yearly targets lie within the years of the plan, before the target year of the objective.|වාර්ෂික ඉලක්ක සැලසුමේ වසර තුළ, අරමුණේ ඉලක්ක වසරට පෙර විය යුතුය.|வருடாந்த இலக்குகள் திட்டத்தின் ஆண்டுகளுக்குள், குறிக்கோளின் இலக்கு ஆண்டுக்கு முன்னர் இருக்க வேண்டும்.
+Say which targets were missed, or that none were.|ළඟා නොවූ ඉලක්ක මොනවාදැයි, නැතහොත් එවැනි ඉලක්ක නැති බව සඳහන් කරන්න.|எந்த இலக்குகள் தவறின என்பதை, அல்லது எதுவும் தவறவில்லை என்பதைக் குறிப்பிடவும்.
+Write down what the year taught.|වසර තුළ ඉගෙනගත් දේ ලියන්න.|இந்த ஆண்டு கற்றுத்தந்ததை எழுதவும்.
+Say what the annual review found that the plan has to change.|වාර්ෂික සමාලෝචනය අනුව සැලසුමේ වෙනස් විය යුතු දේ සඳහන් කරන්න.|வருடாந்த மீளாய்வின்படி திட்டத்தில் மாற்ற வேண்டியதைக் குறிப்பிடவும்.
+No Administration item has this CEYCODE.|මේ CEYCODE ඇති පරිපාලන අයිතමයක් නැත.|இந்த CEYCODE உடன் நிர்வாக உருப்படி இல்லை.
+Unknown document.|නොදන්නා ලේඛනයකි.|அறியப்படாத ஆவணம்.
+You cannot add pictures.|ඔබට පින්තූර එක් කළ නොහැක.|உங்களால் படங்களைச் சேர்க்க முடியாது.
+Choose a JPG, PNG or WebP picture.|JPG, PNG හෝ WebP පින්තූරයක් තෝරන්න.|JPG, PNG அல்லது WebP படத்தைத் தேர்ந்தெடுக்கவும்.
+The picture must be between 480 by 270 and 4000 by 4000 pixels.|පින්තූරය පික්සල 480 × 270 සහ 4000 × 4000 අතර විය යුතුය.|படம் 480 × 270 முதல் 4000 × 4000 பிக்சல்களுக்குள் இருக்க வேண்டும்.
+This photo carries the exact position where it was taken. Remove it and try again.|මේ ඡායාරූපයේ එය ගත් නිශ්චිත ස්ථානය සටහන් වී ඇත. එය ඉවත් කර නැවත උත්සාහ කරන්න.|இந்தப் புகைப்படத்தில் அது எடுக்கப்பட்ட துல்லியமான இடம் பதிவாகியுள்ளது. அதை நீக்கிவிட்டு மீண்டும் முயலவும்.
+This picture has already been added.|මේ පින්තූරය දැනටමත් එක් කර ඇත.|இந்தப் படம் ஏற்கனவே சேர்க்கப்பட்டுள்ளது.
+Only the national data steward approves pictures.|පින්තූර අනුමත කරන්නේ ජාතික දත්ත භාරකරු පමණි.|படங்களைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே அங்கீகரிப்பார்.
+Only the national data steward chooses the main picture.|ප්‍රධාන පින්තූරය තෝරන්නේ ජාතික දත්ත භාරකරු පමණි.|முதன்மைப் படத்தைத் தேசியத் தரவுப் பொறுப்பாளர் மட்டுமே தேர்ந்தெடுப்பார்.
+This picture has already been decided.|මේ පින්තූරය ගැන දැනටමත් තීරණය කර ඇත.|இந்தப் படம் பற்றி ஏற்கனவே தீர்மானிக்கப்பட்டுள்ளது.
+Only an approved picture can be the main one.|ප්‍රධාන පින්තූරය විය හැක්කේ අනුමත කළ පින්තූරයකට පමණි.|அங்கீகரிக்கப்பட்ட படம் மட்டுமே முதன்மைப் படமாக இருக்க முடியும்.

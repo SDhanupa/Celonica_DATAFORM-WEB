@@ -687,9 +687,9 @@ export const DemographicCards: React.FC<DemographicCardsProps> = ({
     },
   ];
 
-  // Use the same available categories for the rail, chips and keyboard/swipe navigation.
-  // Recorded zero values remain available; absent measurements do not.
-  const surveyCategories = allSurveyCategories.filter((category) => category.available);
+  // Every category stays in the rail, chips and keyboard/swipe navigation; one without census
+  // records opens to "Data unavailable" instead of disappearing.
+  const surveyCategories = allSurveyCategories;
   const activeSurvey = surveyCategories.find((c) => c.id === selectedSurveyId) || surveyCategories[0];
   const activeIdx = Math.max(0, surveyCategories.findIndex((c) => c.id === activeSurvey?.id));
   // Direction of the last switch (1 = next, -1 = previous), so the new chart slides in from the side it came from.

@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .env.local
+# Settings of one computer must never end up in an image.
+.env.*.local
 .git
 .idea
 .vscode

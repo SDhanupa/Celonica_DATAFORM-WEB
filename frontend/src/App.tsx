@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ApolloProvider } from '@apollo/client';
@@ -19,6 +19,8 @@ const LoginPage = React.lazy(() => import('./pages/LoginPage'));
 const DashboardPage = React.lazy(() => import('./pages/DashboardPage'));
 const AdminWorkspacePage = React.lazy(() => import('./pages/AdminWorkspacePage'));
 const UserPage = React.lazy(() => import('./pages/UserPage'));
+const NdiApp = React.lazy(() => import('./ndi/NdiApp'));
+const VillagePage = React.lazy(() => import('./ndi/VillagePage'));
 const MyContributionsPage = React.lazy(() => import('./pages/MyContributionsPage'));
 const RapidFirePage = React.lazy(() => import('./pages/RapidFirePage'));
 const MyDashboard = React.lazy(() => import('./pages/MyDashboard'));
@@ -45,6 +47,8 @@ const IndustrySurveyPage = React.lazy(() => import('./pages/IndustrySurveyPage')
 const AdminIndustrySurveys = React.lazy(() => import('./pages/AdminIndustrySurveys'));
 const AdminIndustrySurveysQuestions = React.lazy(() => import('./pages/AdminIndustrySurveysQuestions'));
 const AdminRapidFireApprovals = React.lazy(() => import('./pages/AdminRapidFireApprovals'));
+
+const ToNdi: React.FC = () => { const { pathname, search } = useLocation(); return <Navigate to={`/ndi${pathname}${search}`} replace />; };
 
 const App: React.FC = () => {
   return (
@@ -330,6 +334,10 @@ const App: React.FC = () => {
                   </ProtectedRoute>
                 }
               />
+              <Route path="/village/:gnCode" element={<VillagePage />} />
+              <Route path="/ndi/*" element={<ProtectedRoute><NdiApp /></ProtectedRoute>} />
+              {/* Addresses suggested in the NDI proposal; the ones the portal already uses (/admins, /reports) stay with the portal. */}
+              {['intelligence', 'explorer', 'geography', 'resources', 'plans', 'projects', 'government'].map(p => <Route key={p} path={`/${p}/*`} element={<ToNdi />} />)}
               <Route path="*" element={<Navigate to="/gnpage" replace />} />
             </Routes>
               </React.Suspense>

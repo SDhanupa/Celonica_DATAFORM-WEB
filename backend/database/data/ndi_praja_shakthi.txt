@@ -1,0 +1,37 @@
+# What the two founding documents of the Community Development Councils say, in short English summaries of the Sinhala originals.
+# Sinhala and Tamil wording of the summaries: ndi_labels.txt (text.*). Loaded by ndi:praja-shakthi as proposals.
+# document|code|date    provision|document|number|level|responsible|summary
+# role|document|clause|code|group|most holders|name en|si|ta|duties    body|document|clause|type|name|reports to|mandate
+document|PS/DASA/Circular/7/2025|2025-08-22
+document|PS/DAD/PSS/01/25/G|2025-09-10
+provision|PS/DASA/Circular/7/2025|1.3|national||Multidimensional poverty is measured by living standard, education and health.
+provision|PS/DASA/Circular/7/2025|3|national||The structure runs from the National Policy Council through the Steering Committee, the Secretariat, ministries and provincial councils, and the District and Divisional Coordinating Committees to the council of each GN division.
+provision|PS/DASA/Circular/7/2025|4|gn|Community Development Council|A council has 20 to 25 members, among them the chairperson, the secretary and the other officers who belong to it by their post.
+provision|PS/DASA/Circular/7/2025|10|gn|Community Development Council|The council keeps the data of its GN division up to date, identifies and ranks its economic, social, ethical and environmental problems, and prepares the Integrated Village Development Plan.
+provision|PS/DASA/Circular/7/2025|10.2|gn|Community Development Council|Proposals that reduce multidimensional poverty come first.
+provision|PS/DASA/Circular/7/2025|10.3|gn|Community Development Council|Plans work in two ways: empowerment of the rural economy and skills, and protection through social protection for every stage of life.
+provision|PS/DASA/Circular/7/2025|10.4|gn||All who fund work in the GN division should use its Integrated Village Development Plan.
+provision|PS/DAD/PSS/01/25/G|1|gn||Membership is voluntary.
+provision|PS/DAD/PSS/01/25/G|3.2|gn|Community Development Council|At least five members are women and at least five are aged 15 to 29.
+provision|PS/DAD/PSS/01/25/G|5|gn|Divisional Coordinating Committee|10 to 15 community representatives live permanently in the division and represent all its villages and its religious, ethnic, special, poor and well-off groups.
+provision|PS/DAD/PSS/01/25/G|6|gn|Divisional Coordinating Committee|Up to five strategic members bring professional knowledge and need not live in the division.
+provision|PS/DAD/PSS/01/25/G|7|gn|Divisional Coordinating Committee|Anybody of the division may nominate a person in writing. The executive committee examines the nomination, the Divisional Coordinating Committee appoints, and the Divisional Secretary issues the letter.
+provision|PS/DAD/PSS/01/25/G|8.2|gn|Community Development Council|Only the members of the council decide.
+provision|PS/DAD/PSS/01/25/G|10.8|gn|Secretary of the council|Progress on the plan is reported every month, every quarter and every year.
+provision|PS/DAD/PSS/01/25/G|15|gn|Community Development Council|Meetings take place at an independent public place.
+provision|PS/DAD/PSS/01/25/G|16|gn|Community Development Council|The council meets at least six times a year, by a calendar for the year. The chairperson may call special meetings.
+provision|PS/DAD/PSS/01/25/G|17|gn|Community Development Council|A meeting has a quorum when half of all members or more are present, including the chairperson and the secretary.
+provision|PS/DAD/PSS/01/25/G|18|gn|Divisional Coordinating Committee|A membership can end for breach of collective responsibility, a conviction, death, resignation, a move out of the division, or three meetings in a row missed without notice.
+provision|PS/DAD/PSS/01/25/G|19|gn|Divisional Coordinating Committee|Anybody may complain about a council. The council learns what was done, and a person who gave a name gets an answer.
+provision|PS/DAD/PSS/01/25/G|20|gn|Community Development Council|The term of a council is three years.
+provision|PS/DAD/PSS/01/25/G|21|gn|Community Development Council|Every project has a social audit while it runs and when it ends. Its estimate and its actual cost are published.
+role|PS/DAD/PSS/01/25/G|7.1|CHAIRPERSON|executive|1|Chairperson|සභාපති|தலைவர்|Chairs the meetings, keeps the council united and represents it. The chair of the Divisional Coordinating Committee or the person they name.
+role|PS/DAD/PSS/01/25/G|7.2|SECRETARY|executive|1|Secretary (Community Empowerment Officer)|ලේකම් (ප්‍රජා සවිබල ගැන්වීමේ නිලධාරී)|செயலாளர் (சமூக வலுவூட்டல் அலுவலர்)|Convenes the meetings, keeps the minutes and records, and sends the progress reports on the plan.
+role|PS/DAD/PSS/01/25/G|7.3|GRAMA_NILADHARI|executive|1|Grama Niladhari|ග්‍රාම නිලධාරී|கிராம அலுவலர்|Brings the records of the GN division and its administration to the council.
+role|PS/DAD/PSS/01/25/G|7.3|SAMURDHI_OFFICER|executive|1|Samurdhi Development Officer|සමෘද්ධි සංවර්ධන නිලධාරී|சமுர்த்தி அபிவிருத்தி அலுவலர்|Links the council with social protection and livelihood programmes.
+role|PS/DAD/PSS/01/25/G|7.3|FIELD_OFFICER|executive|1|Agriculture Research and Production Assistant or Fisheries Officer|කෘෂිකර්ම පර්යේෂණ හා නිෂ්පාදන සහකාර හෝ ධීවර නිලධාරී|விவசாய ஆராய்ச்சி உற்பத்தி உதவியாளர் அல்லது மீன்பிடி அலுவலர்|Advises the council on farming or fisheries.
+role|PS/DAD/PSS/01/25/G|5|COMMUNITY_MEMBER|community|15|Community representative|ප්‍රජා නියෝජිත|சமூகப் பிரதிநிதி|Speaks for a village or group of the GN division and helps to prepare and follow up the plan.
+role|PS/DAD/PSS/01/25/G|6|STRATEGIC_MEMBER|strategic|5|Strategic member|උපායමාර්ගික සාමාජික|மூலோபாய உறுப்பினர்|Supports the council with professional knowledge and contacts.
+body|PS/DASA/Circular/7/2025|8|council|Praja Shakthi National Policy Council||Sets the policy of the national movement to eradicate poverty. Chaired by the President.
+body|PS/DASA/Circular/7/2025|7|committee|Praja Shakthi Steering Committee|Praja Shakthi National Policy Council|Steers and follows up the programme. Chaired by the Minister of Rural Development, Social Security and Community Empowerment.
+body|PS/DASA/Circular/7/2025|9|secretariat|Praja Shakthi Secretariat|Praja Shakthi Steering Committee|Runs the programme from day to day under the Presidential Secretariat.

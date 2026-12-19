@@ -39,7 +39,7 @@ export const locationPaperSx = {
   // Without backdrop-filter the glass would be see-through text on the page, so use a solid tint.
   '@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': { background: 'rgba(16,44,34,0.94)' },
   boxShadow: '0 28px 70px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.65), inset 0 -1px 1px rgba(255,255,255,0.18), inset 0 0 40px rgba(255,255,255,0.06)',
-  // Full card height, static, poking out past the right edge (and slightly top/bottom) like the leaf in the reference.
+  // Full card height, animated map background poking out past the right edge with subtle parallax drift.
   '&::before': {
     content: '""',
     position: 'absolute',
@@ -55,6 +55,12 @@ export const locationPaperSx = {
     // Faded so it sits behind the form as atmosphere; at full strength it drowned out the labels and fields.
     opacity: 0.35,
     pointerEvents: 'none',
+    animation: 'mapDrift 8s ease-in-out infinite',
+    '@keyframes mapDrift': {
+      '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+      '50%': { transform: 'translate(2px, -1px) scale(1.002)' },
+    },
+    '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
   },
   // "CEYLONICA" wordmark, layered like the iOS lock-screen clock: over the card's glass but under the island (z -2 vs
   // the map's -1 inside this isolated stack), so the map's top overlaps the letters and their foot fades into the card.
@@ -150,18 +156,25 @@ export const locationBodySx = {
   '@media (max-height: 560px)': { pt: 2, gap: 2 },
   '& .MuiTypography-root': { color: '#f0fff6' },
   '& .MuiTypography-body2, & .MuiTypography-caption': { color: 'rgba(240,255,246,0.8)' },
-  '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.85)' },
+  '& .MuiInputLabel-root': { color: '#fff !important', fontWeight: 500 },
   '& .MuiInputLabel-root.Mui-focused': { color: '#fff' },
   '& .MuiOutlinedInput-root': {
     color: '#fff',
     borderRadius: '6px',
-    bgcolor: 'rgba(255,255,255,0.08)',
-    '& fieldset': { borderColor: 'rgba(255,255,255,0.9)' },
+    bgcolor: 'rgba(255,255,255,0.22)',
+    transition: 'all 0.2s ease',
+    '& fieldset': { borderColor: 'rgba(255,255,255,0.95)' },
     '&:hover fieldset': { borderColor: '#fff' },
     '&.Mui-focused fieldset': { borderColor: '#fff', borderWidth: 2 },
-    '& input::placeholder': { color: 'rgba(255,255,255,0.65)', opacity: 1 },
+    '& input::placeholder': { color: 'rgba(255,255,255,0.95) !important', opacity: 1, fontWeight: 600 },
+    '& .MuiInputBase-input': {
+      fontSize: { xs: '1rem', sm: '0.85rem' },
+      fontWeight: 600,
+      color: '#fff !important',
+      '&::placeholder': { color: 'rgba(255,255,255,0.95) !important', opacity: 1 }
+    },
+    '& .MuiAutocomplete-input': { color: '#fff !important' },
     '& .MuiSvgIcon-root, & .MuiIconButton-root': { color: '#fff' },
-    '& .MuiInputBase-input': { fontSize: { xs: '1rem', sm: '0.85rem' } }, // 16px minimum: smaller makes iOS Safari zoom on focus
     // Phones and other touch screens: 48px fields and 40px arrow targets, without the default 56px eating the screen.
     '@media (max-width: 599.95px), (pointer: coarse)': {
       '& .MuiInputBase-input': { paddingTop: '12px !important', paddingBottom: '12px !important' },
@@ -175,7 +188,21 @@ export const locationBodySx = {
       '&.MuiAutocomplete-inputRoot .MuiAutocomplete-input': { paddingTop: '7px !important', paddingBottom: '7px !important' },
     },
   },
+  '& .MuiAutocomplete-paper': {
+    bgcolor: 'rgba(16,44,34,0.95)',
+    backdropFilter: 'blur(10px)',
+    border: '1px solid rgba(255,255,255,0.2)',
+  },
+  '& .MuiAutocomplete-listbox': {
+    '& li': {
+      color: '#fff',
+      transition: 'all 0.15s ease',
+      '&:hover': { bgcolor: 'rgba(255,255,255,0.1)' },
+    },
+  },
   '& .MuiDivider-root::before, & .MuiDivider-root::after': { borderColor: 'rgba(255,255,255,0.45)' },
+  '& .MuiFormHelperText-root': { color: '#fff !important', fontWeight: 500, fontSize: '0.8rem' },
+  '& .MuiFormHelperText-root.Mui-error': { color: '#ff9999 !important' },
   '& .MuiButton-outlined': {
     alignSelf: 'stretch',
     minHeight: { xs: 44, sm: 40 }, // 44px touch target on phones
@@ -188,6 +215,7 @@ export const locationBodySx = {
     borderRadius: '6px',
     borderColor: 'rgba(255,255,255,0.9)',
     bgcolor: 'rgba(0,0,0,0.2)',
+    transition: 'all 0.2s ease',
     '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.12)' },
   },
 };

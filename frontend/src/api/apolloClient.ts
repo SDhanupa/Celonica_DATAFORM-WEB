@@ -82,7 +82,7 @@ const authLink = setContext(async (_, { headers }) => {
   }
 
   if (!token) {
-    token = (await getGuestToken()) || undefined;
+    token = (await getGuestToken()) || null;
   }
 
   return {

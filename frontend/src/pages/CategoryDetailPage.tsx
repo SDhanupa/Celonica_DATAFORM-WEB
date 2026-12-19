@@ -21,15 +21,20 @@ import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import TagOutlinedIcon from '@mui/icons-material/TagOutlined';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { useAuth } from '../auth/AuthProvider';
 import { GET_CATEGORY_BY_SLUG } from '../graphql/queries';
 import GnPageFooter from '../components/GnPageFooter';
 import GlobalSearchBar from '../components/GlobalSearchBar';
-import { MOBILE_CATEGORIES } from '../components/mobile/mobileCategories';
+import { MOBILE_CATEGORIES, catLabel } from '../components/mobile/mobileCategories';
+import { useLanguage } from '../context/LanguageContext';
+import { pageColors, type PageColors } from '../components/categories/pageColors';
+import { useVillage, type Lang } from '../components/categories/useVillage';
+import VillageHero from '../components/categories/VillageHero';
 import CategoryOverview from '../components/categories/CategoryOverview';
 import ResearchForms from '../components/categories/ResearchForms';
+import DevelopmentIntelligence from '../components/categories/DevelopmentIntelligence';
 
 // Categories whose page opens with an overview of their groups and sub-categories (small trees only).
 const OVERVIEW_SLUGS = ['location-1-11'];
@@ -38,7 +43,7 @@ const OVERVIEW_SLUGS = ['location-1-11'];
 // Name/slug kept for compatibility with existing consumers (UserDashboard's
 // Categories menu, GlobalSearchBar). Icons come from MOBILE_CATEGORIES (same slug
 // order) so the icon set is identical across mobile, desktop nav, and this page.
-// This page uses a single brand-blue accent — not per-category colors — so the UI
+// Each page uses a single accent (pageColors), not per-category colors, so the UI
 // reads as one cohesive system rather than a rainbow of colored badges.
 
 export const CATEGORIES = [
@@ -56,26 +61,16 @@ export const CATEGORIES = [
   { name: 'Resources & Research', slug: 'location-1-11', color: '#14b8a6', dbId: '' },
 ];
 
-const ACCENT = '#2563eb';
-const ACCENT_DARK = '#1d4ed8';
-
 const iconForSlug = (slug?: string): React.ReactNode => {
   const match = MOBILE_CATEGORIES.find((c) => c.slug === slug);
   return match?.icon ?? <PlaceIcon />;
 };
 
-// ─── Helper ────────────────────────────────────────────────────────────────
-
-const getThemeColors = (dark: boolean) => ({
-  bg: dark ? '#0b1120' : '#f7f9fc',
-  card: dark ? '#111827' : '#ffffff',
-  text: dark ? '#f1f5f9' : '#0f172a',
-  muted: dark ? '#94a3b8' : '#64748b',
-  faint: dark ? '#64748b' : '#94a3b8',
-  border: dark ? 'rgba(255,255,255,0.08)' : '#e6eaf0',
-  tint: dark ? 'rgba(37,99,235,0.16)' : 'rgba(37,99,235,0.08)',
-  chipBg: dark ? 'rgba(255,255,255,0.06)' : '#f1f5f9',
-});
+const RECORDS = {
+  en: { heading: 'Records from this village', count: (n: number) => `${n} ${n === 1 ? 'record' : 'records'}`, search: 'Search these records', none: 'No records yet', later: 'Data submitted about the resources and research of this village appears here once it has been approved.', noMatch: 'No record matches your search.', browse: 'Other categories of this village' },
+  si: { heading: 'මෙම ගමේ වාර්තා', count: (n: number) => `වාර්තා ${n}`, search: 'මෙම වාර්තා සොයන්න', none: 'තවම වාර්තා නැත', later: 'මෙම ගමේ සම්පත් සහ පර්යේෂණ ගැන ඉදිරිපත් කරන දත්ත අනුමත කළ පසු මෙහි දිස්වේ.', noMatch: 'ඔබේ සෙවුමට ගැළපෙන වාර්තාවක් නැත.', browse: 'මෙම ගමේ අනෙක් කාණ්ඩ' },
+  ta: { heading: 'இந்தக் கிராமத்தின் பதிவுகள்', count: (n: number) => `${n} பதிவுகள்`, search: 'இந்தப் பதிவுகளில் தேடு', none: 'இன்னும் பதிவுகள் இல்லை', later: 'இந்தக் கிராமத்தின் வளங்கள், ஆராய்ச்சி பற்றிச் சமர்ப்பிக்கப்படும் தரவுகள் அங்கீகரிக்கப்பட்ட பின் இங்கே தோன்றும்.', noMatch: 'உங்கள் தேடலுக்குப் பொருந்தும் பதிவு இல்லை.', browse: 'இந்தக் கிராமத்தின் பிற பிரிவுகள்' },
+};
 
 // ─── Detail Card ────────────────────────────────────────────────────────────
 
@@ -152,7 +147,7 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
             gap: 1.6,
             bgcolor: tc.card,
             border: `1px solid ${tc.border}`,
-            borderRadius: '16px',
+            borderRadius: tc.round('16px'),
             p: 1.6,
             pl: 2,
             cursor: 'pointer',
@@ -161,28 +156,28 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
             animation: `fadeInUp 0.4s ease ${(idx % 8) * 50}ms both`,
             // left accent bar
             '&::before': {
-              content: '""',
+              content: tc.land ? 'none' : '""',
               position: 'absolute',
               left: 0, top: 0, bottom: 0,
               width: '3px',
-              bgcolor: ACCENT,
+              bgcolor: tc.accentBg,
               opacity: 0.55,
               transition: 'opacity 0.22s ease',
             },
-            '&:focus-visible': { outline: `2px solid ${ACCENT}`, outlineOffset: '2px' },
+            '&:focus-visible': { outline: `2px solid ${tc.accent}`, outlineOffset: '2px' },
             '&:hover': {
               boxShadow: isDarkMode ? '0 10px 26px rgba(0,0,0,0.5)' : '0 12px 28px rgba(15,23,42,0.1)',
-              borderColor: isDarkMode ? 'rgba(59,130,246,0.5)' : 'rgba(37,99,235,0.4)',
+              borderColor: tc.accent,
               transform: 'translateY(-2px)',
               '&::before': { opacity: 1 },
-              '& .rec-cta': { bgcolor: ACCENT, color: '#fff' },
+              '& .rec-cta': { bgcolor: tc.accentBg, color: '#fff' },
             },
           }}
         >
           {/* Thumbnail / icon avatar */}
           <Box
             sx={{
-              width: 48, height: 48, borderRadius: '12px', flexShrink: 0,
+              width: 48, height: 48, borderRadius: tc.round('12px'), flexShrink: 0,
               overflow: 'hidden',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               bgcolor: imageSrc ? 'transparent' : tc.tint,
@@ -192,7 +187,7 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
             {imageSrc ? (
               <Box component="img" src={imageSrc} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
-              <PlaceOutlinedIcon sx={{ fontSize: '1.4rem', color: ACCENT }} />
+              <PlaceOutlinedIcon sx={{ fontSize: '1.4rem', color: tc.accent }} />
             )}
           </Box>
 
@@ -232,9 +227,9 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
           <Box
             className="rec-cta"
             sx={{
-              width: 34, height: 34, borderRadius: '10px', flexShrink: 0,
+              width: 34, height: 34, borderRadius: tc.round('10px'), flexShrink: 0,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              bgcolor: tc.chipBg, color: ACCENT,
+              bgcolor: tc.chipBg, color: tc.accent,
               transition: 'background-color 0.22s ease, color 0.22s ease',
             }}
           >
@@ -249,11 +244,11 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
         onClose={() => setDialogOpen(false)}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { borderRadius: '20px', bgcolor: tc.card, color: tc.text, overflow: 'hidden' } }}
+        PaperProps={{ sx: { borderRadius: tc.round('20px'), bgcolor: tc.card, color: tc.text, overflow: 'hidden' } }}
       >
         <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, fontWeight: 800, fontSize: '1.05rem', color: tc.text, borderBottom: `1px solid ${tc.border}`, px: 3, py: 2 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, minWidth: 0 }}>
-            <Box sx={{ width: 30, height: 30, borderRadius: '9px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: tc.tint, color: ACCENT }}>
+            <Box sx={{ width: 30, height: 30, borderRadius: tc.round('9px'), flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: tc.tint, color: tc.accent }}>
               <PlaceOutlinedIcon sx={{ fontSize: '1.05rem' }} />
             </Box>
             <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</Box>
@@ -301,7 +296,7 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
           <Box sx={{ flexGrow: 1 }} />
           <Button
             variant="contained" disableElevation onClick={() => setDialogOpen(false)}
-            sx={{ fontWeight: 700, textTransform: 'none', borderRadius: '10px', px: 3, bgcolor: ACCENT, boxShadow: 'none', '&:hover': { bgcolor: ACCENT_DARK, boxShadow: 'none' } }}
+            sx={{ fontWeight: 700, textTransform: 'none', borderRadius: tc.round('10px'), px: 3, bgcolor: tc.accentBg, boxShadow: 'none', '&:hover': { bgcolor: tc.accentHover, boxShadow: 'none' } }}
           >
             Close
           </Button>
@@ -315,27 +310,27 @@ const FastBigCardItem = ({ item, idx, tc, qMap, autoOpenId, isDarkMode }: any) =
 
 const SkeletonRow = ({ tc }: any) => (
   <Grid item xs={12} md={6}>
-    <Paper elevation={0} sx={{ display: 'flex', alignItems: 'center', gap: 1.6, p: 1.6, pl: 2, borderRadius: '16px', border: `1px solid ${tc.border}`, bgcolor: tc.card }}>
-      <Skeleton variant="rounded" width={48} height={48} sx={{ borderRadius: '12px', flexShrink: 0 }} />
+    <Paper elevation={0} sx={{ display: 'flex', alignItems: 'center', gap: 1.6, p: 1.6, pl: 2, borderRadius: tc.round('16px'), border: `1px solid ${tc.border}`, bgcolor: tc.card }}>
+      <Skeleton variant="rounded" width={48} height={48} sx={{ borderRadius: tc.round('12px'), flexShrink: 0 }} />
       <Box sx={{ flex: 1 }}>
         <Skeleton variant="text" width="55%" height={20} />
         <Skeleton variant="text" width="35%" height={16} />
       </Box>
-      <Skeleton variant="rounded" width={34} height={34} sx={{ borderRadius: '10px' }} />
+      <Skeleton variant="rounded" width={34} height={34} sx={{ borderRadius: tc.round('10px') }} />
     </Paper>
   </Grid>
 );
 
 // ─── Section (a single category or subcategory data table) ─────────────────
 
-const FastBigCardList = ({ slug, categoryName, gnId, parentQuestions, searchQuery, autoOpenId, isDarkMode, isSuperAdmin, onLoaded }: {
+const FastBigCardList = ({ slug, categoryName, gnId, parentQuestions, searchQuery, autoOpenId, isDarkMode, isSuperAdmin, onLoaded, tc }: {
   slug: string; categoryName: string; gnId: string; parentQuestions: any[];
-  searchQuery?: string; autoOpenId?: string | null; isDarkMode: boolean; isSuperAdmin?: boolean; onLoaded?: (slug: string, count: number) => void;
+  searchQuery?: string; autoOpenId?: string | null; isDarkMode: boolean; isSuperAdmin?: boolean; onLoaded?: (slug: string, count: number) => void; tc: PageColors;
 }) => {
   const { token } = useAuth();
+  const { language } = useLanguage();
   const [data, setData] = React.useState<any[]>([]);
   const [loading, setLoading] = React.useState(true);
-  const tc = getThemeColors(isDarkMode);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -380,7 +375,10 @@ const FastBigCardList = ({ slug, categoryName, gnId, parentQuestions, searchQuer
     );
   }
 
-  if (filteredData.length === 0) return null;
+  if (filteredData.length === 0) {
+    // Without this, a search that finds nothing left the page blank.
+    return tc.land && data.length > 0 ? <Typography role="status" sx={{ mb: 4, fontSize: '1rem', color: tc.muted }}>{RECORDS[language].noMatch}</Typography> : null;
+  }
 
   const qMap: Record<string, string> = {};
   parentQuestions.forEach((q: any) => {
@@ -393,7 +391,7 @@ const FastBigCardList = ({ slug, categoryName, gnId, parentQuestions, searchQuer
         <Typography sx={{ fontWeight: 800, fontSize: '1rem', color: tc.text, letterSpacing: '-0.01em' }}>
           {categoryName}
         </Typography>
-        <Chip label={filteredData.length} size="small" sx={{ bgcolor: tc.tint, color: ACCENT, fontWeight: 700, fontSize: '0.72rem', height: 22 }} />
+        <Chip label={filteredData.length} size="small" sx={{ bgcolor: tc.tint, color: tc.accent, fontWeight: 700, fontSize: '0.72rem', height: 22 }} />
       </Box>
 
       <Grid container spacing={1.5}>
@@ -425,7 +423,12 @@ const CategoryDetailPage: React.FC = () => {
   const [localSearchQuery, setLocalSearchQuery] = useState('');
   const [sectionCounts, setSectionCounts] = useState<Record<string, number>>({});
 
-  const tc = getThemeColors(isDarkMode);
+  // Resources & Research opens on the village's own land and has its own look; the other categories share the card layout.
+  const land = categorySlug === 'location-1-11';
+  const tc = pageColors(isDarkMode, land);
+  const { language } = useLanguage();
+  const lang: Lang = language === 'si' || language === 'ta' ? language : 'en';
+  const village = useVillage(land ? ccode : undefined);
   const isSuperAdmin = userInfo?.realm_roles?.includes('super_admin');
   const dataItemId = new URLSearchParams(window.location.search).get('dataItemId');
 
@@ -482,7 +485,7 @@ const CategoryDetailPage: React.FC = () => {
   const showEmptyState = allSectionsReported && totalItems === 0;
 
   const navBtnSx = {
-    textTransform: 'none' as const, fontWeight: 600, fontSize: '0.88rem', borderRadius: '10px',
+    textTransform: 'none' as const, fontWeight: 600, fontSize: '0.88rem', borderRadius: tc.round('10px'),
     color: isDarkMode ? '#cbd5e1' : '#334155', px: 1.5, boxShadow: 'none',
     '&:hover': { bgcolor: isDarkMode ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.05)', boxShadow: 'none', transform: 'none' },
   };
@@ -495,6 +498,13 @@ const CategoryDetailPage: React.FC = () => {
         flexDirection: 'column',
         fontFamily: "'Inter', sans-serif",
         bgcolor: tc.bg,
+        ...(land && {
+          '& .MuiTypography-root:not(.wordmark), & .MuiButton-root, & .MuiInputBase-input': { fontFamily: "'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif" },
+          '& .global-search .MuiBox-root, & .global-search .MuiPaper-root': { borderRadius: 0 },
+          '& .MuiIconButton-root, & .MuiChip-root': { borderRadius: 0 },
+          '& ::selection': { bgcolor: '#087f5b', color: '#ffffff' },
+          '& input': { caretColor: tc.accent },
+        }),
       }}
     >
       {/* ── STICKY TOP NAVBAR (flat, matches /gnpage) ── */}
@@ -508,7 +518,7 @@ const CategoryDetailPage: React.FC = () => {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 2,
-          bgcolor: isDarkMode ? 'rgba(11,17,32,0.9)' : 'rgba(255,255,255,0.9)',
+          bgcolor: tc.nav,
           backdropFilter: 'blur(14px)',
           borderBottom: `1px solid ${tc.border}`,
           px: { xs: 2, md: 4, lg: 6 },
@@ -518,7 +528,7 @@ const CategoryDetailPage: React.FC = () => {
         {/* Wordmark */}
         <Box onClick={() => navigate(gnPageUrl)} sx={{ display: 'flex', alignItems: 'center', gap: 1, cursor: 'pointer', flexShrink: 0 }}>
           <Box component="img" src="/logo.png" alt="Ceylonica" sx={{ height: 28, width: 28, objectFit: 'contain' }} />
-          <Typography sx={{ display: { xs: 'none', sm: 'block' }, fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: '1.05rem', color: tc.text }}>
+          <Typography className="wordmark" sx={{ display: { xs: 'none', sm: 'block' }, fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: '1.05rem', color: tc.text }}>
             Ceylonica
           </Typography>
         </Box>
@@ -534,7 +544,7 @@ const CategoryDetailPage: React.FC = () => {
                 anchorEl={catMenuAnchor}
                 open={Boolean(catMenuAnchor)}
                 onClose={() => setCatMenuAnchor(null)}
-                PaperProps={{ sx: { bgcolor: tc.card, border: `1px solid ${tc.border}`, borderRadius: '14px', minWidth: 244, boxShadow: '0 16px 36px rgba(15,23,42,0.14)', mt: 1 } }}
+                PaperProps={{ sx: { bgcolor: tc.card, border: `1px solid ${tc.border}`, borderRadius: tc.round('14px'), minWidth: 244, boxShadow: '0 16px 36px rgba(15,23,42,0.14)', mt: 1 } }}
               >
                 {CATEGORIES.map((cat) => {
                   const active = cat.slug === categorySlug;
@@ -543,9 +553,9 @@ const CategoryDetailPage: React.FC = () => {
                       key={cat.slug}
                       selected={active}
                       onClick={() => { setCatMenuAnchor(null); navigate(`/gnpage/${gnName}/${ccode}/${cat.slug}`); }}
-                      sx={{ gap: 1.2, py: 0.9, px: 2, fontSize: '0.88rem', fontWeight: active ? 700 : 500, color: active ? ACCENT : tc.text }}
+                      sx={{ gap: 1.2, py: 0.9, px: 2, fontSize: '0.88rem', fontWeight: active ? 700 : 500, color: active ? tc.accent : tc.text }}
                     >
-                      <Box sx={{ width: 26, height: 26, borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? ACCENT : tc.muted, bgcolor: active ? tc.tint : tc.chipBg, '& .MuiSvgIcon-root': { fontSize: '0.95rem' } }}>
+                      <Box sx={{ width: 26, height: 26, borderRadius: tc.round('7px'), display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? tc.accent : tc.muted, bgcolor: active ? tc.tint : tc.chipBg, '& .MuiSvgIcon-root': { fontSize: '0.95rem' } }}>
                         {iconForSlug(cat.slug)}
                       </Box>
                       {cat.name}
@@ -560,12 +570,12 @@ const CategoryDetailPage: React.FC = () => {
               )}
             </Box>
 
-            <Box sx={{ flex: 1, maxWidth: 420, mx: 2 }}>
+            <Box className="global-search" sx={{ flex: 1, maxWidth: 420, mx: 2 }}>
               <GlobalSearchBar isDarkMode={isDarkMode} activeGn={{ nameEn: gnName || '', CCODE: ccode || '' }} language="en" />
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexShrink: 0 }}>
-              <IconButton onClick={() => setIsDarkMode(d => !d)} size="small" sx={{ width: 34, height: 34, color: tc.muted }}>
+              <IconButton aria-label={isDarkMode ? 'Light mode' : 'Dark mode'} onClick={() => setIsDarkMode(d => !d)} size="small" sx={{ width: 34, height: 34, color: tc.muted }}>
                 {isDarkMode ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
               </IconButton>
               {isAuthenticated ? (
@@ -575,7 +585,7 @@ const CategoryDetailPage: React.FC = () => {
                   <Button onClick={() => login(window.location.href)} disableRipple sx={navBtnSx}>Login</Button>
                   <Button
                     variant="contained" disableElevation onClick={() => register(window.location.href)}
-                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: '0.85rem', borderRadius: '9px', bgcolor: ACCENT, px: 2, boxShadow: 'none', '&:hover': { bgcolor: ACCENT_DARK, boxShadow: 'none' } }}
+                    sx={{ textTransform: 'none', fontWeight: 700, fontSize: '0.85rem', borderRadius: tc.round('9px'), bgcolor: tc.accentBg, px: 2, boxShadow: 'none', '&:hover': { bgcolor: tc.accentHover, boxShadow: 'none' } }}
                   >
                     Join with us
                   </Button>
@@ -585,13 +595,13 @@ const CategoryDetailPage: React.FC = () => {
           </>
         ) : (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-            <IconButton onClick={() => setIsDarkMode(d => !d)} size="small" sx={{ width: 34, height: 34, color: tc.muted }}>
+            <IconButton aria-label={isDarkMode ? 'Light mode' : 'Dark mode'} onClick={() => setIsDarkMode(d => !d)} size="small" sx={{ width: 34, height: 34, color: tc.muted }}>
               {isDarkMode ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
             </IconButton>
-            <IconButton onClick={(e) => setMobileMenuAnchor(e.currentTarget)} size="small" sx={{ width: 34, height: 34, color: tc.text }}>
+            <IconButton aria-label="Menu" onClick={(e) => setMobileMenuAnchor(e.currentTarget)} size="small" sx={{ width: 34, height: 34, color: tc.text }}>
               <MenuIcon fontSize="small" />
             </IconButton>
-            <Menu anchorEl={mobileMenuAnchor} open={Boolean(mobileMenuAnchor)} onClose={() => setMobileMenuAnchor(null)} PaperProps={{ sx: { borderRadius: '14px', minWidth: 220, bgcolor: tc.card, border: `1px solid ${tc.border}` } }}>
+            <Menu anchorEl={mobileMenuAnchor} open={Boolean(mobileMenuAnchor)} onClose={() => setMobileMenuAnchor(null)} PaperProps={{ sx: { borderRadius: tc.round('14px'), minWidth: 220, bgcolor: tc.card, border: `1px solid ${tc.border}` } }}>
               <MenuItem onClick={() => { setMobileMenuAnchor(null); navigate(gnPageUrl); }} sx={{ color: tc.text }}>Home</MenuItem>
               {isAuthenticated && (
                 <>
@@ -610,9 +620,9 @@ const CategoryDetailPage: React.FC = () => {
                     key={cat.slug}
                     selected={active}
                     onClick={() => { setMobileMenuAnchor(null); navigate(`/gnpage/${gnName}/${ccode}/${cat.slug}`); }}
-                    sx={{ gap: 1.2, color: active ? ACCENT : tc.text }}
+                    sx={{ gap: 1.2, color: active ? tc.accent : tc.text }}
                   >
-                    <Box sx={{ width: 24, height: 24, borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? ACCENT : tc.muted, bgcolor: active ? tc.tint : tc.chipBg, '& .MuiSvgIcon-root': { fontSize: '0.85rem' } }}>
+                    <Box sx={{ width: 24, height: 24, borderRadius: tc.round('6px'), display: 'flex', alignItems: 'center', justifyContent: 'center', color: active ? tc.accent : tc.muted, bgcolor: active ? tc.tint : tc.chipBg, '& .MuiSvgIcon-root': { fontSize: '0.85rem' } }}>
                       {iconForSlug(cat.slug)}
                     </Box>
                     {cat.name}
@@ -624,14 +634,19 @@ const CategoryDetailPage: React.FC = () => {
         )}
       </Box>
 
-      {/* ── HERO PANEL ── */}
+      {land ? (
+        <>
+          <VillageHero title={(lang === 'si' ? catData?.categoryBySlug?.nameSi : lang === 'ta' ? catData?.categoryBySlug?.nameTa : '') || catName} villageName={gnDisplayName} villageUrl={gnPageUrl} village={village} lang={lang} />
+          <DevelopmentIntelligence village={village} lang={lang} />
+        </>
+      ) : (
       <Box sx={{ px: { xs: 2, md: 4, lg: 6 }, pt: { xs: 3, md: 4 }, pb: 1, maxWidth: 1160, mx: 'auto', width: '100%' }}>
         {/* breadcrumb */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 2, animation: 'fadeInUp 0.35s ease both' }}>
-          <IconButton onClick={() => navigate(gnPageUrl)} size="small" sx={{ width: 26, height: 26, color: tc.muted, '&:hover': { color: ACCENT } }}>
+          <IconButton aria-label={`Back to ${gnDisplayName || 'the village'}`} onClick={() => navigate(gnPageUrl)} size="small" sx={{ width: 26, height: 26, color: tc.muted, '&:hover': { color: tc.accent } }}>
             <ArrowBackIcon sx={{ fontSize: '1rem' }} />
           </IconButton>
-          <Typography onClick={() => navigate(gnPageUrl)} sx={{ fontSize: '0.8rem', fontWeight: 600, color: tc.muted, cursor: 'pointer', '&:hover': { color: ACCENT } }}>
+          <Typography onClick={() => navigate(gnPageUrl)} sx={{ fontSize: '0.8rem', fontWeight: 600, color: tc.muted, cursor: 'pointer', '&:hover': { color: tc.accent } }}>
             {gnDisplayName || 'Village'}
           </Typography>
           <ChevronRightIcon sx={{ fontSize: '0.95rem', color: tc.faint }} />
@@ -643,7 +658,7 @@ const CategoryDetailPage: React.FC = () => {
           sx={{
             position: 'relative',
             overflow: 'hidden',
-            borderRadius: '22px',
+            borderRadius: tc.round('22px'),
             border: `1px solid ${tc.border}`,
             bgcolor: tc.card,
             boxShadow: isDarkMode ? 'none' : '0 1px 2px rgba(15,23,42,0.04), 0 10px 30px rgba(15,23,42,0.05)',
@@ -660,9 +675,9 @@ const CategoryDetailPage: React.FC = () => {
 
           <Box sx={{
             position: 'relative', zIndex: 1, flexShrink: 0,
-            width: 60, height: 60, borderRadius: '18px',
+            width: 60, height: 60, borderRadius: tc.round('18px'),
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#fff', background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_DARK})`,
+            color: '#fff', background: `linear-gradient(135deg, ${tc.accent}, ${tc.accentHover})`,
             boxShadow: '0 10px 24px rgba(37,99,235,0.35)',
             '& .MuiSvgIcon-root': { fontSize: '1.7rem' },
           }}>
@@ -670,7 +685,7 @@ const CategoryDetailPage: React.FC = () => {
           </Box>
 
           <Box sx={{ position: 'relative', zIndex: 1, flex: 1, minWidth: 0 }}>
-            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: ACCENT, textTransform: 'uppercase', letterSpacing: '0.8px', mb: 0.4 }}>
+            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: tc.accent, textTransform: 'uppercase', letterSpacing: '0.8px', mb: 0.4 }}>
               Location Data
             </Typography>
             <Typography sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: { xs: '1.7rem', md: '2.2rem' }, color: tc.text, lineHeight: 1.05 }}>
@@ -679,13 +694,13 @@ const CategoryDetailPage: React.FC = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mt: 1, flexWrap: 'wrap' }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: tc.muted }}>
                 <PlaceOutlinedIcon sx={{ fontSize: '0.95rem' }} />
-                <Typography sx={{ fontSize: '0.82rem', fontWeight: 600 }}>{gnDisplayName || 'Village'}</Typography>
+                <Typography sx={{ fontSize: '0.82rem', fontWeight: 600, color: tc.muted }}>{gnDisplayName || 'Village'}</Typography>
               </Box>
               {allSectionsReported && (
                 <Chip
                   label={`${totalItems} ${totalItems === 1 ? 'record' : 'records'}`}
                   size="small"
-                  sx={{ height: 22, fontWeight: 700, fontSize: '0.72rem', bgcolor: tc.tint, color: ACCENT }}
+                  sx={{ height: 22, fontWeight: 700, fontSize: '0.72rem', bgcolor: tc.tint, color: tc.accent }}
                 />
               )}
             </Box>
@@ -697,9 +712,9 @@ const CategoryDetailPage: React.FC = () => {
             display: 'flex', alignItems: 'center', gap: 1,
             bgcolor: isDarkMode ? 'rgba(255,255,255,0.05)' : '#f4f6fb',
             border: `1px solid ${tc.border}`,
-            borderRadius: '12px', px: 1.6, height: 46, width: { xs: '100%', md: 280 },
+            borderRadius: tc.round('12px'), px: 1.6, height: 46, width: { xs: '100%', md: 280 },
             transition: 'border-color 0.2s ease',
-            '&:focus-within': { borderColor: ACCENT },
+            '&:focus-within': { borderColor: tc.accent },
           }}>
             <SearchIcon sx={{ color: tc.muted, fontSize: '1.2rem' }} />
             <InputBase
@@ -711,14 +726,27 @@ const CategoryDetailPage: React.FC = () => {
           </Box>
         </Box>
       </Box>
+      )}
 
       {/* ── Main Content ─────────────────────────────────────────────────── */}
-      <Box sx={{ flex: 1, px: { xs: 2, md: 4, lg: 6 }, pt: 3, pb: 6, maxWidth: 1160, mx: 'auto', width: '100%' }}>
+      <Box sx={{ flex: 1, px: { xs: 2, md: 4, lg: 6 }, pt: land ? { xs: 6, md: 10 } : 3, pb: land ? 10 : 6, maxWidth: land ? 1280 : 1160, mx: 'auto', width: '100%' }}>
         {categorySlug && OVERVIEW_SLUGS.includes(categorySlug) && (
-          <CategoryOverview slug={categorySlug} isDarkMode={isDarkMode} />
+          <CategoryOverview slug={categorySlug} tc={tc} />
         )}
-        {categorySlug === 'location-1-11' && ccode && (
-          <ResearchForms gnCode={ccode} gnName={gnDisplayName} isDarkMode={isDarkMode} />
+        {land && ccode && <ResearchForms gnCode={ccode} gnName={gnDisplayName} tc={tc} />}
+        {land && (
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 3 }}>
+            <Box>
+              <Typography component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' }, fontWeight: 600, lineHeight: 1.3, letterSpacing: lang === 'en' ? '-0.02em' : 0, color: tc.text }}>{RECORDS[lang].heading}</Typography>
+              {allSectionsReported && totalItems > 0 && <Typography sx={{ mt: 0.5, fontSize: '1rem', color: tc.muted }}>{RECORDS[lang].count(totalItems)}</Typography>}
+            </Box>
+            {totalItems > 0 && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1.75, height: 48, width: { xs: '100%', sm: 340 }, bgcolor: tc.card, border: `1px solid ${tc.faint}`, '&:focus-within': { outline: `2px solid ${tc.accent}`, outlineOffset: -1 } }}>
+                <SearchIcon sx={{ color: tc.muted, fontSize: '1.3rem' }} />
+                <InputBase placeholder={RECORDS[lang].search} inputProps={{ 'aria-label': RECORDS[lang].search }} value={localSearchQuery} onChange={(e) => setLocalSearchQuery(e.target.value)} sx={{ flex: 1, color: tc.text, fontSize: '1rem', '& input::placeholder': { color: tc.muted, opacity: 1 } }} />
+              </Box>
+            )}
+          </Box>
         )}
 
         {/* Main category data — always shown (captures user-submitted approved data) */}
@@ -730,6 +758,7 @@ const CategoryDetailPage: React.FC = () => {
           searchQuery={localSearchQuery}
           autoOpenId={dataItemId}
           isDarkMode={isDarkMode}
+          tc={tc}
           isSuperAdmin={isSuperAdmin}
           onLoaded={handleSectionLoaded}
         />
@@ -745,6 +774,7 @@ const CategoryDetailPage: React.FC = () => {
             searchQuery={localSearchQuery}
             autoOpenId={dataItemId}
             isDarkMode={isDarkMode}
+            tc={tc}
             isSuperAdmin={isSuperAdmin}
             onLoaded={handleSectionLoaded}
           />
@@ -768,11 +798,11 @@ const CategoryDetailPage: React.FC = () => {
                   key={s.id}
                   onClick={() => navigate(`/business/${encodeURIComponent(s.reg_number)}`)}
                   sx={{
-                    p: 2.5, borderRadius: '16px', cursor: 'pointer',
+                    p: 2.5, borderRadius: tc.round('16px'), cursor: 'pointer',
                     bgcolor: tc.card, border: `1px solid ${tc.border}`,
                     transition: 'all 0.25s ease',
                     '&:hover': {
-                      bgcolor: tc.tint, borderColor: ACCENT,
+                      bgcolor: tc.tint, borderColor: tc.accent,
                       transform: 'translateY(-3px)',
                       boxShadow: isDarkMode ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.08)',
                     },
@@ -780,7 +810,7 @@ const CategoryDetailPage: React.FC = () => {
                 >
                   {s.b_photo && (
                     <Box sx={{
-                      width: '100%', height: 120, borderRadius: '12px', overflow: 'hidden',
+                      width: '100%', height: 120, borderRadius: tc.round('12px'), overflow: 'hidden',
                       mb: 1.5, bgcolor: isDarkMode ? 'rgba(255,255,255,0.04)' : '#f1f5f9',
                     }}>
                       <Box
@@ -803,9 +833,9 @@ const CategoryDetailPage: React.FC = () => {
                   <Box sx={{
                     display: 'inline-flex', alignItems: 'center', gap: 0.5,
                     bgcolor: isDarkMode ? 'rgba(99,102,241,0.12)' : 'rgba(37,99,235,0.08)',
-                    borderRadius: '8px', px: 1, py: 0.3,
+                    borderRadius: tc.round('8px'), px: 1, py: 0.3,
                   }}>
-                    <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: ACCENT, letterSpacing: '0.02em' }}>
+                    <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: tc.accent, letterSpacing: '0.02em' }}>
                       {s.reg_number}
                     </Typography>
                   </Box>
@@ -821,18 +851,24 @@ const CategoryDetailPage: React.FC = () => {
         )}
         {categorySlug === 'location-1-4' && surveysLoading && (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-            <CircularProgress size={28} sx={{ color: ACCENT }} />
+            <CircularProgress size={28} sx={{ color: tc.accent }} />
           </Box>
         )}
 
         {/* Empty state — shown only once every section has reported in and none has data */}
-        {showEmptyState && (
+        {showEmptyState && land && (
+          <Box sx={{ borderTop: `1px solid ${tc.border}`, borderBottom: `1px solid ${tc.border}`, py: 4 }}>
+            <Typography sx={{ fontSize: '1.1rem', fontWeight: 600, color: tc.text }}>{RECORDS[lang].none}</Typography>
+            <Typography sx={{ mt: 0.75, fontSize: '1rem', lineHeight: 1.65, color: tc.muted, maxWidth: '60ch' }}>{RECORDS[lang].later}</Typography>
+          </Box>
+        )}
+        {showEmptyState && !land && (
           <Box sx={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
             py: 9, px: 3, textAlign: 'center',
-            border: `1px dashed ${tc.border}`, borderRadius: '18px', bgcolor: tc.card,
+            border: `1px dashed ${tc.border}`, borderRadius: tc.round('18px'), bgcolor: tc.card,
           }}>
-            <Box sx={{ width: 60, height: 60, borderRadius: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: tc.tint, color: ACCENT }}>
+            <Box sx={{ width: 60, height: 60, borderRadius: tc.round('18px'), display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: tc.tint, color: tc.accent }}>
               <InboxOutlinedIcon sx={{ fontSize: '1.7rem' }} />
             </Box>
             <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', color: tc.text }}>
@@ -847,6 +883,26 @@ const CategoryDetailPage: React.FC = () => {
         )}
 
         {/* Navigate to other categories */}
+        {land ? (
+          <Box component="nav" aria-labelledby="browse-heading" sx={{ mt: { xs: 8, md: 12 } }}>
+            <Typography id="browse-heading" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' }, fontWeight: 600, lineHeight: 1.3, letterSpacing: lang === 'en' ? '-0.02em' : 0, color: tc.text, mb: 3 }}>{RECORDS[lang].browse}</Typography>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(5, 1fr)' }, gap: '1px', bgcolor: tc.border, border: `1px solid ${tc.border}` }}>
+              {CATEGORIES.filter((cat) => cat.slug !== categorySlug).map((cat) => {
+                const known = MOBILE_CATEGORIES.find((m) => m.slug === cat.slug);
+                return (
+                  <Box key={cat.slug} component={RouterLink} to={`/gnpage/${gnName}/${ccode}/${cat.slug}`} sx={{
+                    display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 3, minHeight: 124, p: 2, bgcolor: tc.card, color: tc.text, textDecoration: 'none',
+                    transition: 'background-color .2s, color .2s', '& .MuiSvgIcon-root': { fontSize: '1.6rem', color: tc.accent, transition: 'color .2s' },
+                    '&:hover': { bgcolor: tc.accentBg, color: '#ffffff', '& .MuiSvgIcon-root': { color: '#ffffff' } }, '&:focus-visible': { outline: `3px solid ${tc.accent}`, outlineOffset: -3 },
+                  }}>
+                    {iconForSlug(cat.slug)}
+                    <Typography component="span" sx={{ fontSize: '0.98rem', fontWeight: 500, lineHeight: 1.4, color: 'inherit' }}>{known ? catLabel(known, lang) : cat.name}</Typography>
+                  </Box>
+                );
+              })}
+            </Box>
+          </Box>
+        ) : (
         <Box sx={{ mt: 7 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
             <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: tc.muted, textTransform: 'uppercase', letterSpacing: '0.6px', whiteSpace: 'nowrap' }}>
@@ -869,15 +925,15 @@ const CategoryDetailPage: React.FC = () => {
                 }}
                 sx={{
                   display: 'flex', alignItems: 'center', gap: 0.9,
-                  px: 1.6, py: 1, borderRadius: '12px',
+                  px: 1.6, py: 1, borderRadius: tc.round('12px'),
                   bgcolor: tc.card,
                   border: `1px solid ${tc.border}`,
                   cursor: 'pointer',
                   color: tc.muted,
                   transition: 'background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease, color 0.2s ease',
                   '& .MuiSvgIcon-root': { fontSize: '1.1rem', transition: 'color 0.2s ease' },
-                  '&:focus-visible': { outline: `2px solid ${ACCENT}`, outlineOffset: '2px' },
-                  '&:hover': { bgcolor: tc.tint, borderColor: ACCENT, transform: 'translateY(-1px)', color: ACCENT, '& .rec-label': { color: tc.text } },
+                  '&:focus-visible': { outline: `2px solid ${tc.accent}`, outlineOffset: '2px' },
+                  '&:hover': { bgcolor: tc.tint, borderColor: tc.accent, transform: 'translateY(-1px)', color: tc.accent, '& .rec-label': { color: tc.text } },
                 }}
               >
                 <Box sx={{ display: 'flex', color: 'inherit' }}>{iconForSlug(cat.slug)}</Box>
@@ -886,6 +942,7 @@ const CategoryDetailPage: React.FC = () => {
             ))}
           </Box>
         </Box>
+        )}
       </Box>
 
       {/* ── Footer ────────────────────────────────────────────────────────── */}

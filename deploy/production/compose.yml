@@ -19,13 +19,17 @@ services:
     restart: unless-stopped
     networks: [app]
   frontend:
-    image: ${FRONTEND_IMAGE:?Set the tested frontend image built for the hosted HTTPS origins}
+    image: ${FRONTEND_IMAGE:?Set the tested frontend image}
+    environment:
+      KEYCLOAK_PUBLIC_URL: https://${AUTH_DOMAIN}
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID}
     restart: unless-stopped
     networks: [app]
   backend:
     image: ${BACKEND_IMAGE:?Set the tested backend image containing the Location API changes}
     restart: unless-stopped
-    environment:
+    environment: &app_env
       APP_NAME: Ceylonica
       APP_ENV: production
       APP_DEBUG: "false"
@@ -50,6 +54,16 @@ services:
       KEYCLOAK_PUBLIC_URL: https://${AUTH_DOMAIN}
       KEYCLOAK_REALM: ${KEYCLOAK_REALM:?Use the existing hosted realm}
       KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:?Use the existing frontend client}
+      KEYCLOAK_API_AUDIENCE: ${KEYCLOAK_API_AUDIENCE:-ceylonica-api}
+      KEYCLOAK_INTEGRATION_CLIENTS: ${KEYCLOAK_INTEGRATION_CLIENTS:-}
+      # The gateway's Docker network. Without it every visitor counts as one address for rate limits.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:?Set the Docker network of the gateway, for example 172.16.0.0/12}
+      NDI_DATA_KEY: ${NDI_DATA_KEY:?Create with php artisan ndi:data-key and keep a copy off the server}
+      NDI_DATA_PREVIOUS_KEYS: ${NDI_DATA_PREVIOUS_KEYS:-}
+      NDI_BACKUP_PATH: /backups
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      FORM_BUILDER_API_URL: ${FORM_BUILDER_API_URL:-}
+      FORM_BUILDER_API_KEY: ${FORM_BUILDER_API_KEY:-}
       KEYCLOAK_ADMIN_CLIENT_ID: ${KEYCLOAK_ADMIN_CLIENT_ID:?Use a dedicated least-privilege service client}
       KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:?Load the service client secret privately}
       TEXTWARE_USERNAME: ${TEXTWARE_USERNAME:-}
@@ -60,8 +74,23 @@ services:
       - uploads:/var/www/public/uploads
       - storage:/var/www/storage
     networks: [app, data]
+  # Nightly backups, restore tests and data checks (docs/ndi-operations-guide.md). Run one copy only.
+  scheduler:
+    image: ${SCHEDULER_IMAGE:?Build backend/Dockerfile with --target scheduler}
+    restart: unless-stopped
+    environment:
+      <<: *app_env
+      KC_DB_DATABASE: ${KC_DB_DATABASE}
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - uploads:/var/www/public/uploads
+      - storage:/var/www/storage
+      - ${BACKUP_DIR:?Set a folder on another disk for the backups}:/backups
+    networks: [app, data]
   db:
-    image: ${POSTGRES_IMAGE:?Pin the compatible PostgreSQL major and tested image}
+    # NDI needs the PostGIS extension: postgis/postgis:16-3.6-alpine reads an existing PostgreSQL 16 Alpine data folder.
+    image: ${POSTGIS_IMAGE:?Pin the PostGIS build of the existing PostgreSQL major}
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_DATABASE}
@@ -70,7 +99,7 @@ services:
     volumes: ["app_db:/var/lib/postgresql/data"]
     networks: [data]
   keycloak-db:
-    image: ${POSTGRES_IMAGE}
+    image: ${POSTGRES_IMAGE:?Pin the compatible PostgreSQL major and tested image}
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${KC_DB_DATABASE:?Use the existing Keycloak database}

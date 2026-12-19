@@ -1,9 +1,9 @@
 import React from 'react';
 import { useQuery } from '@apollo/client';
-import { Box, Chip, Skeleton, Typography } from '@mui/material';
+import { Box, Skeleton, Typography } from '@mui/material';
 import { GET_CATEGORY_TREE_BY_SLUG } from '../../graphql/queries';
 import { useLanguage } from '../../context/LanguageContext';
-import { CategoryIcon } from './categoryVisuals';
+import type { PageColors } from './pageColors';
 
 type Lang = 'en' | 'si' | 'ta';
 interface Named { nameEn?: string | null; nameSi?: string | null; nameTa?: string | null }
@@ -23,75 +23,41 @@ const TEXT = {
   ta: { covers: 'இந்தப் பிரிவில் அடங்குபவை', items: 'துணைப் பிரிவுகள்' },
 };
 
-/** Names in the chosen language first, then the other two smaller, so every item reads in
- *  English, Sinhala and Tamil. */
-const Names: React.FC<{ item: Named; lang: Lang; size: number; color: string; muted: string; weight?: number }> = ({ item, lang, size, color, muted, weight = 700 }) => {
-  const [first, ...rest] = ORDER[lang];
-  const others = rest.map((l) => nameIn(item, l)).filter((n) => n && n !== nameIn(item, first));
-  return (
-    <Box sx={{ minWidth: 0 }}>
-      <Typography sx={{ fontSize: size, fontWeight: weight, color, lineHeight: 1.3 }}>{nameIn(item, first) || item.nameEn}</Typography>
-      {others.length > 0 && (
-        <Typography sx={{ fontSize: size * 0.82, color: muted, lineHeight: 1.4, mt: 0.3 }}>{others.join(' · ')}</Typography>
-      )}
-    </Box>
-  );
-};
-
-/** Overview of a category's groups and sub-categories (for example Resources & Research):
- *  one card per group with its sub-categories, in all three languages. */
-const CategoryOverview: React.FC<{ slug: string; isDarkMode: boolean }> = ({ slug, isDarkMode }) => {
+/** The categories of this page as a ruled index: each group with its sub-categories, in the chosen language first and then in the other two. */
+const CategoryOverview: React.FC<{ slug: string; tc: PageColors }> = ({ slug, tc }) => {
   const { language } = useLanguage();
   const lang: Lang = language === 'si' || language === 'ta' ? language : 'en';
   const { data, loading } = useQuery(GET_CATEGORY_TREE_BY_SLUG, { variables: { slug } });
-
-  const c = {
-    card: isDarkMode ? '#111827' : '#ffffff',
-    text: isDarkMode ? '#f1f5f9' : '#0f172a',
-    muted: isDarkMode ? '#94a3b8' : '#64748b',
-    border: isDarkMode ? 'rgba(255,255,255,0.08)' : '#e6eaf0',
-    tile: isDarkMode ? 'rgba(255,255,255,0.04)' : '#f8fafc',
-    accent: '#2563eb',
-    tint: isDarkMode ? 'rgba(37,99,235,0.16)' : 'rgba(37,99,235,0.08)',
-  };
+  const main = (n: Named) => nameIn(n, lang) || n.nameEn;
+  const others = (n: Named) => ORDER[lang].slice(1).map((l) => nameIn(n, l)).filter((x) => x && x !== main(n));
 
   const groups: Group[] = [...(data?.categoryBySlug?.children ?? [])].sort(bySort);
-  if (loading) return <Skeleton variant="rounded" height={220} sx={{ borderRadius: '20px', mb: 4 }} />;
+  if (loading) return <Skeleton variant="rectangular" height={420} sx={{ mb: 10 }} />;
   if (groups.length === 0) return null;
 
   return (
-    <Box component="section" aria-label={TEXT[lang].covers} sx={{ mb: 5 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
-        <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: c.muted, textTransform: 'uppercase', letterSpacing: '0.6px', whiteSpace: 'nowrap' }}>
-          {TEXT[lang].covers}
-        </Typography>
-        <Box sx={{ flex: 1, height: '1px', bgcolor: c.border }} />
-      </Box>
-
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: groups.length > 1 ? '1fr 1fr' : '1fr' }, gap: 2.5 }}>
+    <Box component="section" aria-labelledby="covers-heading" sx={{ mb: { xs: 8, md: 12 } }}>
+      <Typography id="covers-heading" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' }, fontWeight: 600, lineHeight: 1.3, letterSpacing: lang === 'en' ? '-0.02em' : 0, color: tc.text, textWrap: 'balance' }}>{TEXT[lang].covers}</Typography>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: groups.length > 1 ? '1fr 1fr' : '1fr' }, columnGap: { md: 6, lg: 8 }, rowGap: 6, mt: { xs: 4, md: 5 } }}>
         {groups.map((g) => {
           const subs = [...(g.children ?? [])].sort(bySort);
           const description = lang === 'si' ? g.descriptionSi : lang === 'ta' ? g.descriptionTa : g.descriptionEn;
           return (
-            <Box key={g.id} sx={{ bgcolor: c.card, border: `1px solid ${c.border}`, borderRadius: '20px', p: { xs: 2.2, md: 2.8 } }}>
-              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5, mb: 1.2 }}>
-                <Box sx={{ width: 44, height: 44, borderRadius: '13px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: c.tint }}>
-                  <CategoryIcon category={{ slug: g.slug, nameEn: g.nameEn ?? '' }} size={22} />
+            <Box key={g.id} sx={{ borderTop: `2px solid ${tc.text}`, pt: 2.5, minWidth: 0, display: { md: 'grid' }, gridTemplateRows: { md: 'subgrid' }, gridRow: { md: 'span 2' }, rowGap: 0 }}>
+              <Box sx={{ pb: 3 }}>
+                <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2 }}>
+                  <Typography component="h3" sx={{ fontSize: '1.4rem', fontWeight: 600, lineHeight: 1.35, color: tc.text }}>{main(g)}</Typography>
+                  <Typography sx={{ fontSize: '0.88rem', color: tc.muted, flexShrink: 0 }}>{subs.length} {TEXT[lang].items}</Typography>
                 </Box>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Names item={g} lang={lang} size={18} color={c.text} muted={c.muted} weight={800} />
-                </Box>
-                <Chip size="small" label={`${subs.length} ${TEXT[lang].items}`} sx={{ height: 22, fontSize: '0.7rem', fontWeight: 700, bgcolor: c.tint, color: c.accent, flexShrink: 0 }} />
+                <Typography sx={{ fontSize: '0.95rem', lineHeight: 1.6, color: tc.muted }}>{others(g).join(' · ')}</Typography>
+                {description && <Typography sx={{ mt: 1.5, fontSize: '0.98rem', lineHeight: 1.65, color: tc.text, maxWidth: '60ch' }}>{description}</Typography>}
               </Box>
-              {description && <Typography sx={{ fontSize: '0.85rem', color: c.muted, mb: 2, lineHeight: 1.55 }}>{description}</Typography>}
-
-              <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1 }}>
+              <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
                 {subs.map((s) => (
-                  <Box component="li" key={s.id} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.1, p: 1.3, borderRadius: '12px', bgcolor: c.tile, border: `1px solid ${c.border}` }}>
-                    <Typography component="span" sx={{ fontSize: '0.68rem', fontWeight: 700, color: c.accent, fontVariantNumeric: 'tabular-nums', pt: 0.25, flexShrink: 0 }}>
-                      {s.number}
-                    </Typography>
-                    <Names item={s} lang={lang} size={13.5} color={c.text} muted={c.muted} weight={600} />
+                  <Box component="li" key={s.id} sx={{ display: 'grid', gridTemplateColumns: { xs: '64px 1fr', sm: '72px 1fr 1fr' }, columnGap: 1.5, alignItems: 'baseline', py: 1.5, borderTop: `1px solid ${tc.border}` }}>
+                    <Typography component="span" sx={{ fontSize: '0.85rem', fontWeight: 500, color: tc.accent, fontVariantNumeric: 'tabular-nums' }}>{s.number}</Typography>
+                    <Typography sx={{ fontSize: '1rem', fontWeight: 500, lineHeight: 1.45, color: tc.text }}>{main(s)}</Typography>
+                    <Typography sx={{ gridColumn: { xs: '2', sm: 'auto' }, fontSize: '0.85rem', lineHeight: 1.6, color: tc.muted }}>{others(s).map((n) => <Box key={n} component="span" sx={{ display: 'block' }}>{n}</Box>)}</Typography>
                   </Box>
                 ))}
               </Box>

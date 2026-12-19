@@ -9,9 +9,20 @@ services:
     container_name: celonica-web-frontend
     ports:
       - "127.0.0.1:3001:80"
+    environment:
+      # Given to the browser as /config.js. The same three settings drive Keycloak and the backend, so they cannot disagree.
+      # Not set: the values built into the image (frontend/.env.production).
+      KEYCLOAK_PUBLIC_URL: ${KC_HOSTNAME_URL:-}
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM:-}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-}
     depends_on:
       - backend
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/config.js"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     networks:
       - celonica_net
 
@@ -22,10 +33,19 @@ services:
     deploy:
       replicas: 3
     depends_on:
-      - db
-      - keycloak
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000, $$e, $$m, 3) ? 0 : 1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     environment:
       - APP_NAME=Celonica Admin
       - APP_ENV=${APP_ENV:-production}
@@ -48,6 +68,12 @@ services:
       - KEYCLOAK_REALM=${KEYCLOAK_REALM:-celonica-admin}
       - KEYCLOAK_CLIENT_ID=${KEYCLOAK_CLIENT_ID:-celonica-frontend}
       - KEYCLOAK_API_AUDIENCE=${KEYCLOAK_API_AUDIENCE:-ceylonica-api}
+      - KEYCLOAK_INTEGRATION_CLIENTS=${KEYCLOAK_INTEGRATION_CLIENTS:-}
+      # NDI evidence encryption at rest; uploads stay off until it is set (php artisan ndi:data-key).
+      - NDI_DATA_KEY=${NDI_DATA_KEY:-}
+      - NDI_DATA_PREVIOUS_KEYS=${NDI_DATA_PREVIOUS_KEYS:-}
+      - NDI_BACKUP_PATH=/backups
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - TRUSTED_PROXIES=${TRUSTED_PROXIES:-127.0.0.1,::1}
       - KEYCLOAK_ADMIN_CLIENT_ID=admin-cli
       - KEYCLOAK_ADMIN_CLIENT_SECRET=${KEYCLOAK_ADMIN_CLIENT_SECRET:?Set KEYCLOAK_ADMIN_CLIENT_SECRET in the private .env file}
@@ -67,23 +93,54 @@ services:
       - TEXTWARE_PASSWORD=${TEXTWARE_PASSWORD}
       - TEXTWARE_SENDER_ID=${TEXTWARE_SENDER_ID}
       - TEXTWARE_API_URL=${TEXTWARE_API_URL}
+      # Research forms on the Resources & Research page. Without both, the page leaves them out.
+      - FORM_BUILDER_API_URL=${FORM_BUILDER_API_URL:-}
+      - FORM_BUILDER_API_KEY=${FORM_BUILDER_API_KEY:-}
     volumes:
       - backend_uploads:/var/www/public/uploads
       - backend_storage:/var/www/storage
     networks:
       - celonica_net
 
+  # ─── Scheduled work: nightly backup, weekly restore test, data checks, availability ───
+  # Runs once, next to the three web replicas. BACKUP_DIR can be a folder on another disk; see docs/ndi-operations-guide.md.
+  scheduler:
+    extends:
+      service: backend
+    build:
+      context: ./backend
+      target: scheduler
+    container_name: celonica-web-scheduler
+    # It serves nothing; ndi:health and the jobs page watch it instead.
+    healthcheck:
+      disable: true
+    deploy:
+      replicas: 1
+    environment:
+      # So the sign-in accounts are backed up too. Only this container gets it.
+      - KC_DB_PASSWORD=${KC_DB_PASSWORD:?Set KC_DB_PASSWORD}
+      - KC_DB_DATABASE=${KC_DB_DATABASE:-keycloak_db}
+    volumes:
+      - ${BACKUP_DIR:-ndi_backups}:/backups
+
   # ─── Redis Caching ──────────────────────────────────────────
   redis:
     image: redis:alpine
     container_name: celonica-web-redis
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     networks:
       - celonica_net
 
   # ─── PostgreSQL for Laravel ─────────────────────────────────
   db:
-    image: postgres:16-alpine
+    # PostGIS build of the same PostgreSQL 16 on Alpine/musl: the existing data folder is reused as is
+    # (same major version, libc collation). NDI spatial features need the postgis extension.
+    image: postgis/postgis:16-3.6-alpine
     container_name: celonica-web-postgres
     restart: unless-stopped
     ports:
@@ -94,6 +151,11 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U celonica_user -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     networks:
       - celonica_net
 
@@ -143,6 +205,12 @@ services:
       - ./keycloak:/opt/keycloak/data/import
       - ./keycloak/themes/ceylonica:/opt/keycloak/themes/ceylonica
       - ./keycloak/providers:/opt/keycloak/providers
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /realms/master HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200 '"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
     depends_on:
       keycloak-db:
         condition: service_healthy
@@ -158,6 +226,8 @@ volumes:
     name: celonica-web-backend-uploads
   backend_storage:
     name: celonica-web-backend-storage
+  ndi_backups:
+    name: celonica-web-ndi-backups
 
 networks:
   celonica_net:

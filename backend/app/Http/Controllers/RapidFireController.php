@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Ndi\DataCards;
+use App\Services\Ndi\NdiAccess;
 use App\Services\RapidFire\RapidFireScoring;
 use App\Services\RapidFire\TopicCatalog;
+use App\Services\RapidFire\VillageAnswers;
 use App\Support\GnRecordScope;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
@@ -113,6 +116,9 @@ class RapidFireController extends Controller
         $topicIds = array_slice($remaining, 0, max(1, (int) config('rapid_fire.session_size')));
 
         $cards = array_values(array_filter(array_map(fn ($id) => $this->catalog->cardFor($id), $topicIds)));
+        $images = DataCards::mainImages(new NdiAccess(null, null, false), array_filter(array_column($cards, 'ceycode')));
+        foreach ($cards as &$card) $card['image'] = $images[$card['ceycode']] ?? null;
+        unset($card);
         $now = CarbonImmutable::now();
         $id = (string) Str::uuid();
 
@@ -226,7 +232,7 @@ class RapidFireController extends Controller
             $result = RapidFireScoring::score($data['answer'], $responseMs, $hasty, (int) $session->current_streak);
 
             if ($data['answer'] !== 'skip') {
-                $result['points'] = $this->recordAnswer($session, $sub, $topicId, $data['answer'], $responseMs, $hasty, $result['points'], $now);
+                $result['points'] = VillageAnswers::save($session->ccode, $topicId, $sub, $data['answer'], $result['points'], ['response_ms' => $responseMs, 'is_hasty' => $hasty, 'session_id' => $session->id], $now);
             }
 
             $resolved[] = $topicId;
@@ -273,6 +279,31 @@ class RapidFireController extends Controller
     }
 
 
+    /**
+     * POST /api/rapid-fire/items/{ceycode}/answer — the same question answered on a Data Card: no timer, no points.
+     * Every Location item with a category takes answers (the client's request); Rapid Fire deals the end-of-branch ones of them.
+     */
+    public function answerItem(Request $request, string $ceycode): JsonResponse
+    {
+        $sub = $this->sub($request);
+        $data = $request->validate(['ccode' => ['required', 'string', 'max:32'], 'answer' => ['required', 'string', 'in:yes,no,unsure']]);
+        $ccode = $this->validatedVillage($data['ccode']);
+        $topicId = $this->catalog->answerableOf($ceycode);
+        if ($topicId === null) {
+            return $this->fail('This item is not something a village can be asked about.', 422);
+        }
+
+        VillageAnswers::save($ccode, $topicId, $sub, $data['answer']);
+        try {
+            ContributionController::forgetVillageCache($ccode);
+            ContributionController::forgetMineCache($sub);
+        } catch (\Exception $e) {
+            // Non-fatal: stale cache will expire on its own.
+        }
+
+        return response()->json(['success' => true, 'data' => VillageAnswers::mine($ccode, $topicId, $sub)]);
+    }
+
     /** POST /api/rapid-fire/sessions/{id}/complete — close the round (idempotent). */
     public function complete(Request $request, string $id): JsonResponse
     {
@@ -315,6 +346,8 @@ class RapidFireController extends Controller
                 'no' => $answers->where('answer', 'no')->count(),
                 'unsure' => $answers->where('answer', 'unsure')->count(),
                 'hasty' => $answers->where('is_hasty', true)->count(),
+                // Opens the Data Card of a topic in this very village.
+                'gn_code' => DB::table('ndi.gn_units')->where('ccode', $session->ccode)->value('gn_code'),
                 'yes_topics' => $yesTopics,
             ],
         ]);
@@ -357,44 +390,6 @@ class RapidFireController extends Controller
         }
 
         return response()->json(['success' => true, 'data' => ['saved' => $saved]]);
-    }
-
-    /**
-     * Stores the answer, returning the points it actually earns: a topic that
-     * this person already answered for this village (in a concurrent round) is
-     * updated but earns nothing, so replays cannot farm points.
-     */
-    private function recordAnswer(object $session, string $sub, int $topicId, string $answer, ?int $responseMs, bool $hasty, int $points, CarbonImmutable $now): int
-    {
-        $existing = DB::table('village_topic_answers')
-            ->where('ccode', $session->ccode)
-            ->where('category_id', $topicId)
-            ->where('contributor_sub', $sub)
-            ->lockForUpdate()
-            ->first();
-
-        $values = [
-            'answer' => $answer,
-            'response_ms' => $responseMs,
-            'is_hasty' => $hasty,
-            'session_id' => $session->id,
-            'updated_at' => $now,
-        ];
-
-        if ($existing) {
-            DB::table('village_topic_answers')->where('id', $existing->id)->update($values + ['points' => 0]);
-            return 0;
-        }
-
-        DB::table('village_topic_answers')->insert($values + [
-            'ccode' => $session->ccode,
-            'category_id' => $topicId,
-            'contributor_sub' => $sub,
-            'points' => $points,
-            'created_at' => $now,
-        ]);
-
-        return $points;
     }
 
     private function rules(): array

@@ -1,0 +1,23 @@
+# Parents chosen by a person for Location items the master leaves without one, where the code alone does not decide:
+# the master uses some codes twice (1.4.4.2 is both "Mining and quarrying" and "Other service activities").
+# item|parent|why
+LPD001|LDD002|A Police Division lies in a DIG Division; the code skips one level
+LCO03R|LOS00T|Community organizations are a service activity, not mining
+LNG005|LOS00T|Non-governmental organizations are a service activity, not mining
+LCO03S|LCO03R|Community, with the community halls below it
+LCH01W|LCO03S|A community building
+LSB01B|LCO03S|A community building
+LSB01C|LCO03S|A community building
+LPB01H|LCO03S|A community building
+LCH01X|LCO03S|A community building
+LDA02F|LCO03S|A community building
+LMO00N|LMO00M|051 belongs to 05 in the industrial classification
+LMO00P|LMO00M|052 belongs to 05 in the industrial classification
+LMO00O|LMO00N|0510 belongs to 051 in the industrial classification
+LHO00P|LLG00O|Head offices of local government institutions, as in the category list
+LSO01H|LLG00O|Sub-offices of local government institutions, as in the category list
+LLI00P|LLG00O|Libraries of local government institutions, as in the category list
+LDE00Z|LPC03W|Departments of the Provincial Council
+LCO01R|LPC03W|Corporations of the Provincial Council
+LCO01S|LPC03W|Commission of the Provincial Council
+LPO01Q|LCO01O|As in the category list

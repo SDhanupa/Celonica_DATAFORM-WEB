@@ -18,6 +18,9 @@ return [
     'client_id' => env('KEYCLOAK_CLIENT_ID', 'ceylonica-frontend'),
     'audience' => env('KEYCLOAK_API_AUDIENCE', 'ceylonica-api'),
 
+    // Keycloak clients of other systems that may call /api/ndi with their own service account. Empty: none.
+    'integration_clients' => array_values(array_filter(array_map('trim', explode(',', (string) env('KEYCLOAK_INTEGRATION_CLIENTS', ''))))),
+
     // JWKS endpoint (uses internal URL for fetching)
     'jwks_url'  => env('KEYCLOAK_BASE_URL', 'http://localhost:8080')
         . '/realms/'

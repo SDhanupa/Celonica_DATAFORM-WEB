@@ -3,20 +3,26 @@ services:
   frontend:
     ports: !override
       - "127.0.0.1:3001:80"
+    environment:
+      KEYCLOAK_PUBLIC_URL: http://localhost:8081
+      KEYCLOAK_REALM: celonica-admin
+      KEYCLOAK_CLIENT_ID: celonica-frontend
   db:
     ports: !override
       - "127.0.0.1:5434:5432"
   backend:
     environment:
       APP_ENV: local
-      DB_DATABASE: ceylonica_live_20261102
-      CACHE_PREFIX: ceylonica_live_20261102_cache_
+      DB_DATABASE: ceylonica_db_20261214
+      CACHE_PREFIX: ceylonica_db_20261214_cache_
       APP_DEBUG: "false"
       APP_URL: http://localhost:5174
       FRONTEND_URL: http://localhost:5174
       KEYCLOAK_PUBLIC_URL: http://localhost:8081
       KEYCLOAK_REALM: celonica-admin
       KEYCLOAK_CLIENT_ID: celonica-frontend
+      # NDI AI mapping suggestions: set ANTHROPIC_API_KEY in the root .env (never commit it).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     command: ["sh", "/usr/local/bin/entrypoint-local.sh"]
     volumes:
       - ./backend/app:/var/www/app
@@ -28,6 +34,9 @@ services:
       - ./backend/bootstrap/app.php:/var/www/bootstrap/app.php:ro
       - ./backend/docker/opcache.local.ini:/usr/local/etc/php/conf.d/zzz-local.ini:ro
       - ./backend/docker/entrypoint.local.sh:/usr/local/bin/entrypoint-local.sh:ro
+  # Backups and nightly checks are for a server; locally run the commands by hand, or start it with --profile ops.
+  scheduler:
+    profiles: ["ops"]
   keycloak:
     ports: !override
       - "127.0.0.1:8081:8080"

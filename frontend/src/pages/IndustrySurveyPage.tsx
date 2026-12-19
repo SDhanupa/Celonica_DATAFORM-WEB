@@ -1032,7 +1032,7 @@ const IndustrySurveyPage: React.FC = () => {
       <Button
         variant="text"
         startIcon={<BookmarkAddOutlinedIcon />}
-        onClick={handleSaveDraft}
+        onClick={() => handleSaveDraft()}
         sx={{
           alignSelf: 'center', textTransform: 'none', fontWeight: 700,
           minHeight: 44, px: 2,

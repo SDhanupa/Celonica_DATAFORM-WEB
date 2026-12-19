@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, Button, CircularProgress, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, CircularProgress, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { keyframes } from '@mui/system';
-import CheckSharpIcon from '@mui/icons-material/CheckSharp';
 import CloseSharpIcon from '@mui/icons-material/CloseSharp';
-import HelpOutlineSharpIcon from '@mui/icons-material/HelpOutlineSharp';
+import AnswerButtons from '../dataCard/AnswerButtons';
+import CardFace, { CardPicture, creditText } from '../dataCard/CardFace';
 import { getCategoryVisual } from '../categories/categoryVisuals';
 import { fill, localName, useContributeCopy } from '../contribute/copy';
-import { DANGER, FOREST, FOREST_DEEP, LINE, SURFACE_HOVER, TEXT, TEXT_SOFT, UI_SCALE, WARNING } from './Backdrop';
+import { DANGER, FOREST, LINE, SURFACE_HOVER, TEXT, TEXT_SOFT, UI_SCALE, WARNING } from './Backdrop';
 import type { RapidFireAnswer, RapidFireCard, RapidFireRules } from './api';
 import type { Feedback, Outcome } from './gameReducer';
 import { useCardTimer } from './useCardTimer';
@@ -189,7 +189,7 @@ const PlayStage: React.FC<PlayStageProps> = ({ phase, cards, index, rules, outco
             </Box>
           )}
 
-          {leaving && <QuestionCard card={leaving.card} villageName={villageName} language={language} question={t.rfQuestion} exit={leaving.dir} />}
+          {leaving && <QuestionCard card={leaving.card} villageName={villageName} language={language} t={t} exit={leaving.dir} />}
 
           {card && (
             <Box
@@ -214,13 +214,11 @@ const PlayStage: React.FC<PlayStageProps> = ({ phase, cards, index, rules, outco
                 card={card}
                 villageName={villageName}
                 language={language}
-                question={t.rfQuestion}
+                t={t}
                 dragX={dragX}
                 swipeRatio={swipeRatio}
                 timerBar={<Box ref={barRef} sx={{ height: '100%', bgcolor: urgency(secondsLeft), transformOrigin: 'left center' }} />}
                 secondsLeft={secondsLeft}
-                yesLabel={t.rfYes}
-                noLabel={t.rfNo}
               />
             </Box>
           )}
@@ -254,19 +252,8 @@ const PlayStage: React.FC<PlayStageProps> = ({ phase, cards, index, rules, outco
 
       {/* Controls */}
       <Box sx={{ px: { xs: 2, sm: 3 }, pb: { xs: 'max(20px, env(safe-area-inset-bottom))', sm: 4 }, maxWidth: 560, width: '100%', mx: 'auto' }}>
-        <Stack direction="row" spacing={1}>
-          <AnswerButton solid={false} icon={<CloseSharpIcon />} label={t.rfNo} hint="←" disabled={!card} onClick={() => answer('no')} />
-          <AnswerButton solid icon={<CheckSharpIcon />} label={t.rfYes} hint="→" disabled={!card} onClick={() => answer('yes')} />
-        </Stack>
-        <Stack direction="row" sx={{ justifyContent: 'center', alignItems: 'center', mt: 1, minHeight: 44 }}>
-          <Button
-            onClick={() => answer('unsure')}
-            disabled={!card}
-            startIcon={<HelpOutlineSharpIcon />}
-            sx={{ minHeight: 44, color: TEXT_SOFT, '&:hover': { bgcolor: SURFACE_HOVER }, '&.Mui-disabled': { color: 'rgba(16,24,20,0.3)' } }}
-          >
-            {t.rfUnsure}
-          </Button>
+        <AnswerButtons keys labels={{ yes: t.rfYes, no: t.rfNo, unsure: t.rfUnsure }} groupLabel={fill(t.rfQuestion, { village: villageName })} accent={FOREST} disabled={!card} onAnswer={answer} />
+        <Stack direction="row" sx={{ justifyContent: 'center', alignItems: 'center', mt: 1, minHeight: 24 }}>
           {saving && (
             <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', ml: 1.5 }}>
               <CircularProgress size={12} />
@@ -285,19 +272,19 @@ const QuestionCard: React.FC<{
   card: RapidFireCard;
   villageName: string;
   language: 'en' | 'si' | 'ta';
-  question: string;
+  t: ReturnType<typeof useContributeCopy>['t'];
   exit?: 'left' | 'right' | 'down';
   dragX?: number;
   swipeRatio?: number;
   timerBar?: React.ReactNode;
   secondsLeft?: number;
-  yesLabel?: string;
-  noLabel?: string;
-}> = ({ card, villageName, language, question, exit, dragX = 0, swipeRatio = 0, timerBar, secondsLeft, yesLabel, noLabel }) => {
+}> = ({ card, villageName, language, t, exit, dragX = 0, swipeRatio = 0, timerBar, secondsLeft }) => {
   const name = localName(card, language);
   const context = language === 'si' ? card.context_si || card.context_en : language === 'ta' ? card.context_ta || card.context_en : card.context_en;
   const exitAnimation = exit === 'right' ? exitRight : exit === 'left' ? exitLeft : exitDown;
+  const deck = localName({ name_en: card.deck_name_en, name_si: card.deck_name_si, name_ta: card.deck_name_ta }, language);
   const { Icon } = getCategoryVisual({ slug: card.deck_slug, nameEn: card.deck_name_en });
+  const pictureNote = card.image && [card.image.of && fill(t.cardGroupPicture, { name: localName(card.image.of, language) }), creditText(card.image)].filter(Boolean).join(' · ');
 
   return (
     <Box
@@ -321,38 +308,31 @@ const QuestionCard: React.FC<{
       {/* Swipe stamps */}
       {!exit && (
         <>
-          <Stamp label={yesLabel || ''} side="left" opacity={Math.max(0, swipeRatio)} />
-          <Stamp label={noLabel || ''} side="right" opacity={Math.max(0, -swipeRatio)} />
+          <Stamp label={t.rfYes} side="left" opacity={Math.max(0, swipeRatio)} />
+          <Stamp label={t.rfNo} side="right" opacity={Math.max(0, -swipeRatio)} />
         </>
       )}
 
-      <Box sx={{ p: { xs: 2.5, sm: 4 }, minHeight: { xs: 290, sm: 320 }, display: 'flex', flexDirection: 'column', ...shortScreen({ minHeight: 200, p: 2 }) }}>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1.5, mb: 3 }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0, color: TEXT_SOFT }}>
-            <Icon sx={{ fontSize: 18 }} />
-            <Typography sx={{ color: 'inherit', fontSize: '0.8125rem', fontWeight: 600 }} noWrap>
-              {card.deck_name_en}
+      <CardFace
+        title={name}
+        titleSx={{ fontWeight: 700, fontSize: { xs: '1.75rem', sm: '2rem' }, letterSpacing: language === 'en' ? '-0.02em' : 0, lineHeight: language === 'en' ? 1.15 : 1.3, ...shortScreen({ fontSize: '1.5rem' }) }}
+        picture={<><CardPicture image={card.image} icon={<Icon />} emptyText={t.cardNoPicture} sx={{ maxHeight: card.image ? '34dvh' : '18dvh', ...shortScreen({ maxHeight: card.image ? '22dvh' : 0 }) }} />{card.image && pictureNote && <Typography noWrap title={pictureNote} sx={{ px: { xs: 2.5, sm: 3 }, pt: 0.75, fontSize: '0.75rem', color: TEXT_SOFT }}>{pictureNote}</Typography>}</>}
+        sx={{ p: { xs: 2.5, sm: 3 }, ...shortScreen({ p: 1.5 }) }}
+        above={
+          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1.5, mb: 1.5 }}>
+            <Typography sx={{ color: TEXT_SOFT, fontSize: '0.8125rem', fontWeight: 600, minWidth: 0 }} noWrap>
+              {[deck, context].filter(Boolean).join(' › ')}
             </Typography>
+            {secondsLeft !== undefined && (
+              <Typography aria-hidden sx={{ flexShrink: 0, fontWeight: 700, fontSize: '1.25rem', lineHeight: 1, color: secondsLeft <= 5 ? urgency(secondsLeft) : TEXT, fontVariantNumeric: 'tabular-nums' }}>
+                {secondsLeft}
+              </Typography>
+            )}
           </Stack>
-          {secondsLeft !== undefined && (
-            <Typography aria-hidden sx={{ flexShrink: 0, fontWeight: 700, fontSize: '1.25rem', lineHeight: 1, color: secondsLeft <= 5 ? urgency(secondsLeft) : TEXT, fontVariantNumeric: 'tabular-nums' }}>
-              {secondsLeft}
-            </Typography>
-          )}
-        </Stack>
-
-        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          {context && (
-            <Typography sx={{ color: TEXT_SOFT, fontWeight: 500, fontSize: '0.875rem', mb: 1 }} noWrap>
-              {context}
-            </Typography>
-          )}
-          <Typography component="h2" sx={{ color: TEXT, fontWeight: 700, fontSize: { xs: '1.875rem', sm: '2.25rem' }, letterSpacing: language === 'en' ? '-0.02em' : 0, lineHeight: language === 'en' ? 1.15 : 1.3, wordBreak: 'break-word' }}>
-            {name}
-          </Typography>
-          <Typography sx={{ mt: 2, fontWeight: 500, fontSize: '1rem', color: TEXT_SOFT }}>{fill(question, { village: villageName })}</Typography>
-        </Box>
-      </Box>
+        }
+      >
+        <Typography sx={{ mt: 1.5, fontWeight: 500, fontSize: '1rem', color: TEXT_SOFT }}>{fill(t.rfQuestion, { village: villageName })}</Typography>
+      </CardFace>
     </Box>
   );
 };
@@ -378,32 +358,6 @@ const Stamp: React.FC<{ label: string; side: 'left' | 'right'; opacity: number }
   >
     {label}
   </Box>
-);
-
-const AnswerButton: React.FC<{ solid: boolean; icon: React.ReactNode; label: string; hint: string; disabled: boolean; onClick: () => void }> = ({ solid, icon, label, hint, disabled, onClick }) => (
-  <Button
-    onClick={onClick}
-    disabled={disabled}
-    startIcon={icon}
-    fullWidth
-    sx={{
-      minHeight: 64,
-      fontSize: '1.125rem',
-      fontWeight: 700,
-      color: solid ? '#fff' : TEXT,
-      bgcolor: solid ? FOREST : '#fff',
-      border: `1px solid ${solid ? FOREST : TEXT}`,
-      '& .MuiButton-startIcon svg': { fontSize: 24 },
-      '&:hover': { bgcolor: solid ? FOREST_DEEP : '#fff', borderColor: solid ? FOREST_DEEP : TEXT },
-      '&.Mui-disabled': { bgcolor: 'rgba(16,24,20,0.06)', color: 'rgba(16,24,20,0.45)', border: `1px solid ${LINE}` },
-      '&:focus-visible': { outline: `2px solid ${TEXT}`, outlineOffset: 2 },
-    }}
-  >
-    {label}
-    <Box component="kbd" sx={{ ml: 1, display: { xs: 'none', md: 'inline' }, fontFamily: 'inherit', fontSize: '0.8125rem', fontWeight: 400 }}>
-      {hint}
-    </Box>
-  </Button>
 );
 
 const Countdown: React.FC<{ onDone: () => void; goLabel: string }> = ({ onDone, goLabel }) => {

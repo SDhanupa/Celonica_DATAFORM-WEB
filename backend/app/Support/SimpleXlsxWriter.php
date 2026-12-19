@@ -35,6 +35,12 @@ class SimpleXlsxWriter
         $this->write($titles, true);
     }
 
+    /** A bold row further down, for a sheet that holds more than one table. */
+    public function heading(array $titles): void
+    {
+        $this->write(array_values($titles), true);
+    }
+
     public function row(array $values): void
     {
         foreach (array_values($values) as $i => $value) {

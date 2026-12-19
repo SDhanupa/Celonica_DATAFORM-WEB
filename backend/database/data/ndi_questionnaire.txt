@@ -1,0 +1,331 @@
+# Village-Level Resource Profile: one line per question, only what "Village resource profile questions EN.docx" names.
+# type: n = count or amount (summed), m = typical distance, depth or height (median), y = yes/no, c = one option, t = short text, r = percentage (numerator/denominator in the options column)
+# direction: + higher is better, - lower is better, empty = neutral.  access: empty = public, I = internal, R = restricted (personal, health or welfare data)
+# required: 1 = must be answered or given a reason.  show_if: CODE=yes or CODE>0.  link: Section:exact name in the Administration master, proposed for review, never approved here
+# A unit the source does not state is left to the data owner, except plain counts and the metric units the source uses (ha, km).
+# code|category|type|unit|direction|access|required|show_if|options|link|name_en|name_si|name_ta
+RP_NAT_LAND_AREA|NAT_LAND|n|ha|||1||||Total land area|මුළු භූමි ප්‍රමාණය|மொத்த நிலப்பரப்பு
+RP_NAT_PADDY_AREA|NAT_LAND|n|ha|||||||Paddy land area|කුඹුරු ඉඩම් ප්‍රමාණය|நெல் வயல் பரப்பு
+RP_NAT_UPLAND_AREA|NAT_LAND|n|ha|||||||Upland cultivation area|උස්බිම් වගා ප්‍රමාණය|மேட்டுநிலப் பயிர்ச்செய்கைப் பரப்பு
+RP_NAT_PLANTATION_AREA|NAT_LAND|n|ha|||||||Plantation and perennial crop area|වතු හා බහු වාර්ෂික බෝග ප්‍රමාණය|பெருந்தோட்ட மற்றும் பல்லாண்டுப் பயிர்ப் பரப்பு
+RP_NAT_HOMEGARDEN_AREA|NAT_LAND|n|ha|||||||Home garden area|ගෙවතු බිම් ප්‍රමාණය|வீட்டுத்தோட்டப் பரப்பு
+RP_NAT_GRASSLAND_AREA|NAT_LAND|n|ha|||||||Grassland area|පතන් බිම් ප්‍රමාණය|புல்நிலப் பரப்பு
+RP_NAT_WETLAND_AREA|NAT_LAND|n|ha|||||||Wetland area|වගුරු හා තෙත්බිම් ප්‍රමාණය|சதுப்பு நிலப் பரப்பு
+RP_NAT_ABANDONED_AREA|NAT_LAND|n|ha|-||||||Abandoned arable land|අතහැර දැමූ වගා කළ හැකි ඉඩම්|கைவிடப்பட்ட பயிர்ச்செய்கை நிலம்
+RP_NAT_LAND_PRIVATE|NAT_LAND|n|ha|||||||Private land|පෞද්ගලික ඉඩම්|தனியார் நிலம்
+RP_NAT_LAND_STATE|NAT_LAND|n|ha|||||||State land|රජයේ ඉඩම්|அரச நிலம்
+RP_NAT_LAND_TEMPLE|NAT_LAND|n|ha|||||||Temple and devala land|විහාර හා දේවාල ඉඩම්|விகாரை மற்றும் தேவாலய நிலம்
+RP_NAT_LAND_OWNERSHIP|NAT_LAND|t||||||||Land ownership pattern|ඉඩම් අයිතිය පිළිබඳ ස්වභාවය|நில உரிமை முறை
+RP_NAT_TOPOGRAPHY|NAT_LAND|t||||||||Topography|භූවිෂමතාව|நிலவமைப்பு
+RP_NAT_ELEVATION|NAT_LAND|m|m|||||||Elevation above sea level|මුහුදු මට්ටමේ සිට උස|கடல் மட்டத்திலிருந்து உயரம்
+RP_NAT_SOIL|NAT_LAND|t||||||||Soil types|පස් වර්ග|மண் வகைகள்
+RP_NAT_SOIL_FERTILITY|NAT_LAND|c||||||condition||Soil fertility|පසේ සරු බව|மண் வளம்
+RP_NAT_SOIL_SALINITY|NAT_LAND|c||||||level||Soil salinity|පසේ ලවණතාව|மண் உவர்த்தன்மை
+RP_NAT_SOIL_EROSION|NAT_LAND|c||||||level||Soil erosion risk|පාංශු ඛාදන අවදානම|மண் அரிப்பு அபாயம்
+RP_NAT_NATURAL_HERITAGE|NAT_LAND|y||||||||Natural heritage|ස්වභාවික උරුම|இயற்கை மரபுரிமை
+RP_NAT_TANKS|NAT_WATER|n|tanks|+||||||Number of tanks|වැව් සංඛ්‍යාව|குளங்களின் எண்ணிக்கை
+RP_NAT_TANK_CASCADE|NAT_WATER|y|||||RP_NAT_TANKS>0|||Part of a tank cascade system|එල්ලංගා පද්ධතියක කොටසක්|குளத்தொகுதி அமைப்பின் ஒரு பகுதி
+RP_NAT_TANK_CAPACITY|NAT_WATER|n|||||RP_NAT_TANKS>0|||Total tank storage capacity|වැව්වල මුළු ජල ධාරිතාව|குளங்களின் மொத்த நீர்க் கொள்ளளவு
+RP_NAT_TANK_BUND|NAT_WATER|c|||||RP_NAT_TANKS>0|condition||Condition of the tank bunds|වැව් බැමිවල තත්ත්වය|குளக்கட்டுகளின் நிலை
+RP_NAT_TANK_SLUICE|NAT_WATER|c|||||RP_NAT_TANKS>0|working||Status of the sluice gates|සොරොව් දොරටුවල තත්ත්වය|மதகுக் கதவுகளின் நிலை
+RP_NAT_CANALS|NAT_WATER|n|km|||||||Length of canals|ඇළ මාර්ගවල දිග|கால்வாய்களின் நீளம்
+RP_NAT_CANALS_LINED|NAT_WATER|n|km||||RP_NAT_CANALS>0|||Length of lined canals|ආස්තරණය කළ ඇළ මාර්ගවල දිග|உள்வரி இடப்பட்ட கால்வாய்களின் நீளம்
+RP_NAT_CANALS_CONDITION|NAT_WATER|c|||||RP_NAT_CANALS>0|condition||Maintenance condition of the canals|ඇළ මාර්ග නඩත්තු තත්ත්වය|கால்வாய்ப் பராமரிப்பு நிலை
+RP_NAT_RIVERS_SPRINGS|NAT_WATER|y||||||||Rivers or springs in the GN division|වසමේ ගංගා හෝ උල්පත්|பிரிவில் ஆறுகள் அல்லது நீரூற்றுகள்
+RP_NAT_WATERFALLS|NAT_WATER|y||||||||Waterfalls|දිය ඇලි|நீர்வீழ்ச்சிகள்
+RP_NAT_WELLS|NAT_WATER|n|wells|||||||Number of wells|ළිං සංඛ්‍යාව|கிணறுகளின் எண்ணிக்கை
+RP_NAT_AGRO_WELLS|NAT_WATER|n|wells||||RP_NAT_WELLS>0|||Agro-wells|කෘෂි ළිං|விவசாயக் கிணறுகள்
+RP_NAT_DRINKING_WELLS|NAT_WATER|n|wells||||RP_NAT_WELLS>0|||Domestic drinking water wells|ගෘහස්ථ පානීය ජල ළිං|வீட்டுக் குடிநீர்க் கிணறுகள்
+RP_NAT_WELL_DEPTH|NAT_WATER|m|m||||RP_NAT_WELLS>0|||Usual depth of the wells|ළිංවල සාමාන්‍ය ගැඹුර|கிணறுகளின் வழமையான ஆழம்
+RP_NAT_WATER_TABLE_CHANGE|NAT_WATER|m|m||||RP_NAT_WELLS>0|||Seasonal change in the water table|ජල මට්ටමේ සෘතුමය වෙනස|நிலத்தடி நீர்மட்டத்தின் பருவகால மாற்றம்
+RP_NAT_RAINWATER_UNITS|NAT_WATER|n|units|+||||||Rainwater harvesting units|වැසි ජල රැස්කිරීමේ ඒකක|மழைநீர் சேகரிப்பு அலகுகள்
+RP_NAT_GROUNDWATER|NAT_WATER|t||||||||Groundwater conditions|භූගත ජල තත්ත්වය|நிலத்தடி நீர் நிலைமை
+RP_NAT_GROUNDWATER_RISK|NAT_WATER|c||||||level||Groundwater contamination risk|භූගත ජලය දූෂණය වීමේ අවදානම|நிலத்தடி நீர் மாசடையும் அபாயம்
+RP_NAT_LAGOON|NAT_WATER|y||||||||Lagoon or estuary|කලපුවක් හෝ මෝයක්|களப்பு அல்லது முகத்துவாரம்
+RP_NAT_FOREST_AREA|NAT_FOREST|n|ha|+||||||Forest area|වනාන්තර ප්‍රමාණය|வனப் பரப்பு
+RP_NAT_FOREST_RESERVED|NAT_FOREST|n|ha||||RP_NAT_FOREST_AREA>0|||Department-reserved forest|දෙපාර්තමේන්තු රක්ෂිත වනාන්තර|திணைக்கள ஒதுக்கக் காடுகள்
+RP_NAT_FOREST_CONSERVATION|NAT_FOREST|n|ha||||RP_NAT_FOREST_AREA>0|||Conservation forest|සංරක්ෂණ වනාන්තර|பாதுகாப்புக் காடுகள்
+RP_NAT_FOREST_VILLAGE|NAT_FOREST|n|ha||||RP_NAT_FOREST_AREA>0|||Village forest|ගම්බද වනාන්තර|கிராமக் காடுகள்
+RP_NAT_TIMBER_AREA|NAT_FOREST|n|ha|||||||Commercial timber stands|වාණිජ දැව වගා|வணிக மரத் தோப்புகள்
+RP_NAT_COMMUNITY_PLANTING|NAT_FOREST|n|ha|+||||||Community tree-planting reserves|ප්‍රජා රුක් රෝපණ රක්ෂිත|சமூக மர நடுகை ஒதுக்கங்கள்
+RP_NAT_MANGROVE_AREA|NAT_FOREST|n|ha|+||||||Mangroves and riverside buffer reserves|කඩොලාන හා ගං ඉවුරු රක්ෂිත|கண்டல் மற்றும் ஆற்றங்கரை ஒதுக்கங்கள்
+RP_NAT_PROTECTED_AREA|NAT_FOREST|y||||||||Protected area in the GN division|වසමේ ආරක්ෂිත ප්‍රදේශයක්|பிரிவில் பாதுகாக்கப்பட்ட பகுதி
+RP_NAT_BIODIVERSITY|NAT_BIODIVERSITY|y||||||||Biodiversity hotspot in the GN division|වසමේ ජෛව විවිධත්ව උණුසුම් කලාපයක්|பிரிவில் உயிர்ப் பன்மை மையம்
+RP_NAT_SENSITIVE_AREA|NAT_BIODIVERSITY|y||||||||Environmentally sensitive area|පාරිසරික වශයෙන් සංවේදී ප්‍රදේශයක්|சுற்றாடல் உணர்திறன் மிக்க பகுதி
+RP_NAT_CLAY|NAT_MINERALS|y|||||||Goods:Clays|Brick clay|ගඩොල් මැටි|செங்கல் களிமண்
+RP_NAT_SAND|NAT_MINERALS|y|||||||Goods:Natural sands|Sand deposits|වැලි නිධි|மணல் படிவுகள்
+RP_NAT_GEM|NAT_MINERALS|y|||||||Goods:Precious stones (including diamonds, but not industrial diamonds) and semi-precious stones, unworked or simply sawn or roughly shaped|Gem gravel|මැණික් ඉල්ලම්|இரத்தினக்கல் படிவு
+RP_NAT_QUARRY|NAT_MINERALS|y|||||||Goods:Granite, sandstone and other monumental or building stone|Quarry granite or stone|කළුගල් හෝ ගල් කොරි|கருங்கல் அல்லது கல் அகழ்வு
+RP_NAT_MINERALS|NAT_MINERALS|t||||||||Mineral and earth resources|ඛනිජ හා පෘථිවි සම්පත්|கனிம மற்றும் மண் வளங்கள்
+RP_NAT_LANDSCAPE|NAT_LANDSCAPE|t||||||||Landscape, tourism or park resources|භූදර්ශන, සංචාරක හෝ උද්‍යාන සම්පත්|நிலத்தோற்ற, சுற்றுலா அல்லது பூங்கா வளங்கள்
+RP_NAT_TOURISM_SITES|NAT_LANDSCAPE|n|sites|+||||||Tourism sites|සංචාරක ස්ථාන|சுற்றுலா இடங்கள்
+RP_NAT_PARKS|NAT_LANDSCAPE|n|sites|+||||||Botanical gardens and parks|උද්භිද උද්‍යාන හා උද්‍යාන|தாவரவியல் தோட்டங்களும் பூங்காக்களும்
+RP_PHY_ROADS|PHY_ROADS|n|km|+|||||Goods:Highways (except elevated highways), streets, roads, railways and airfield runways|Length of access roads|ප්‍රවේශ මාර්ගවල දිග|அணுகு வீதிகளின் நீளம்
+RP_PHY_ROADS_CARPETED|PHY_ROADS|n|km|+||||||Carpeted roads|කාපට් මාර්ග|காபட் வீதிகள்
+RP_PHY_ROADS_CONCRETE|PHY_ROADS|n|km|+||||||Concrete roads|කොන්ක්‍රීට් මාර්ග|கொங்கிரீட் வீதிகள்
+RP_PHY_ROADS_GRAVEL|PHY_ROADS|n|km|||||||Gravel roads|බොරළු මාර්ග|கிரவல் வீதிகள்
+RP_PHY_ROADS_AGRI|PHY_ROADS|n|km|+||||||Agricultural access roads|කෘෂි මාර්ග|விவசாய அணுகு வீதிகள்
+RP_PHY_BRIDGES|PHY_ROADS|n|structures||||||Goods:Bridges, elevated highways and tunnels|Bridges and culverts|පාලම් හා බෝක්කු|பாலங்களும் மதகுகளும்
+RP_PHY_BRIDGES_CONDITION|PHY_ROADS|c|||||RP_PHY_BRIDGES>0|condition||Condition of bridges, culverts and causeways|පාලම්, බෝක්කු හා සපත්තු පාලම්වල තත්ත්වය|பாலங்கள், மதகுகள், தாம்போதிகளின் நிலை
+RP_PHY_PUBLIC_TRANSPORT|PHY_TRANSPORT|y||+|||||Services:bus transport|Public transport serves the GN division|වසමට පොදු ප්‍රවාහන සේවා තිබීම|பிரிவுக்குப் பொதுப் போக்குவரத்துச் சேவை
+RP_PHY_BUS_TRIPS|PHY_TRANSPORT|n|trips/day|+|||RP_PHY_PUBLIC_TRANSPORT=yes|||Public bus trips a day|දිනකට පොදු බස් ගමන් වාර|நாளொன்றுக்கான பொதுப் பேருந்துப் பயணங்கள்
+RP_PHY_THREE_WHEELER_STANDS|PHY_TRANSPORT|n|stands|||||||Three-wheeler stands|ත්‍රීරෝද රථ නැවතුම්|முச்சக்கர வண்டித் தரிப்பிடங்கள்
+RP_PHY_CARGO_VEHICLES|PHY_TRANSPORT|n|vehicles|||||||Small cargo trucks and lorries|කුඩා බර වාහන හා ලොරි|சிறு சரக்கு வாகனங்களும் லொறிகளும்
+RP_PHY_AGRI_TRANSPORT|PHY_TRANSPORT|n|units|||||||Agricultural transport equipment|කෘෂි ප්‍රවාහන උපකරණ|விவசாயப் போக்குவரத்து உபகரணங்கள்
+RP_PHY_ELECTRICITY_HH|PHY_ENERGY|n|households|+||||||Households with electricity|විදුලිය ඇති ගෘහ ඒකක|மின்சாரம் உள்ள குடும்பங்கள்
+RP_PHY_ELECTRICITY_SHARE|PHY_ENERGY|r|%|+||||RP_PHY_ELECTRICITY_HH/RP_HUM_HOUSEHOLDS||Share of households connected to the grid|විදුලි ජාලයට සම්බන්ධ ගෘහ ඒකක ප්‍රතිශතය|மின்வலையமைப்புடன் இணைந்த குடும்பங்களின் வீதம்
+RP_PHY_SOLAR_HH|PHY_ENERGY|n|households|+|||||Goods:solar panels for the production of electricity|Household solar installations|ගෘහස්ථ සූර්ය බල පද්ධති|வீட்டுச் சூரிய மின் நிறுவல்கள்
+RP_PHY_BIOGAS|PHY_ENERGY|n|units|+||||||Community biogas units|ප්‍රජා ජීව වායු ඒකක|சமூக உயிர்வாயு அலகுகள்
+RP_PHY_MICRO_HYDRO|PHY_ENERGY|y||||||||Micro-hydro potential|ක්ෂුද්‍ර ජල විදුලි විභවය|சிறு நீர்மின் சாத்தியம்
+RP_PHY_PIPED_WATER_HH|PHY_WATER|n|households|+||||||Households with piped water supply|නළ ජලය ඇති ගෘහ ඒකක|குழாய் நீர் உள்ள குடும்பங்கள்
+RP_PHY_PIPED_WATER_SHARE|PHY_WATER|r|%|+||||RP_PHY_PIPED_WATER_HH/RP_HUM_HOUSEHOLDS||Share of households with piped water|නළ ජලය ඇති ගෘහ ඒකක ප්‍රතිශතය|குழாய் நீர் உள்ள குடும்பங்களின் வீதம்
+RP_PHY_COMMON_WELLS|PHY_WATER|n|wells|||||||Common wells|පොදු ළිං|பொதுக் கிணறுகள்
+RP_PHY_RAINWATER_TANKS|PHY_WATER|n|tanks|+||||||Rainwater tanks|වැසි ජල ටැංකි|மழைநீர்த் தாங்கிகள்
+RP_PHY_LATRINE_HH|PHY_WATER|n|households|+||||||Households with a sanitary latrine|සනීපාරක්ෂක වැසිකිළි ඇති ගෘහ ඒකක|சுகாதார மலசலகூடம் உள்ள குடும்பங்கள்
+RP_PHY_LATRINE_SHARE|PHY_WATER|r|%|+||||RP_PHY_LATRINE_HH/RP_HUM_HOUSEHOLDS||Share of households with a sanitary latrine|සනීපාරක්ෂක වැසිකිළි ඇති ගෘහ ඒකක ප්‍රතිශතය|சுகாதார மலசலகூடம் உள்ள குடும்பங்களின் வீதம்
+RP_PHY_WASTE|PHY_WATER|c||||||waste||Main way of disposing of solid waste|ඝන අපද්‍රව්‍ය බැහැර කරන ප්‍රධාන ක්‍රමය|திண்மக் கழிவகற்றும் பிரதான முறை
+RP_PHY_COMPOST_HH|PHY_WATER|n|households|+||||||Households that compost|කොම්පෝස්ට් සාදන ගෘහ ඒකක|உரம் தயாரிக்கும் குடும்பங்கள்
+RP_PHY_STORAGE|PHY_STORAGE|y||+||||||Post-harvest storage or cold-chain facility|අස්වනු පසු ගබඩා හෝ ශීත දාම පහසුකම්|அறுவடைக்குப் பிந்திய சேமிப்பு அல்லது குளிர்ச் சங்கிலி வசதி
+RP_PHY_GRAIN_STORES|PHY_STORAGE|n|facilities|+||||||Village storehouses and grain stores|ගමේ ගබඩා හා ධාන්‍ය ගබඩා|கிராமக் களஞ்சியங்களும் தானியக் களஞ்சியங்களும்
+RP_PHY_COLD_ROOMS|PHY_STORAGE|n|facilities|+||||||Cold rooms and refrigerated milk stores|ශීත කාමර හා කිරි ශීත ගබඩා|குளிர் அறைகளும் பால் குளிர் களஞ்சியங்களும்
+RP_PHY_COOLING_HUBS|PHY_STORAGE|n|facilities|+||||||Fruit and vegetable cooling hubs|පලතුරු හා එළවළු සිසිලන මධ්‍යස්ථාන|பழம் மற்றும் மரக்கறிக் குளிரூட்டல் மையங்கள்
+RP_PHY_SOLAR_DRYERS|PHY_STORAGE|n|units|+||||||Solar dryers|සූර්ය වියළන|சூரிய உலர்த்திகள்
+RP_PHY_DRYING_FLOORS|PHY_STORAGE|n|units|+||||||Drying floors|වේලීමේ පොළවල්|உலர்த்தும் தளங்கள்
+RP_PHY_AGRO_INPUT_STORES|PHY_STORAGE|n|stores|+||||||Agro-input stores|කෘෂි යෙදවුම් අලෙවිසැල්|விவசாய உள்ளீட்டுக் கடைகள்
+RP_PHY_DIGITAL|PHY_TELECOM|y||+||||||Mobile and internet coverage|ජංගම හා අන්තර්ජාල ආවරණය|கைபேசி மற்றும் இணையச் சேவைப் பரவல்
+RP_PHY_MOBILE_NETWORK|PHY_TELECOM|c|||||RP_PHY_DIGITAL=yes|network||Best mobile network available|ලබාගත හැකි හොඳම ජංගම ජාලය|கிடைக்கும் சிறந்த கைபேசி வலையமைப்பு
+RP_PHY_MOBILE_SIGNAL|PHY_TELECOM|c|||||RP_PHY_DIGITAL=yes|condition||Strength of the mobile signal|ජංගම සංඥා ශක්තිය|கைபேசிச் சமிக்ஞை வலிமை
+RP_PHY_FIBRE|PHY_TELECOM|y||+||||||Fibre internet available|ෆයිබර් අන්තර්ජාල පහසුකම් තිබීම|ஃபைபர் இணைய வசதி
+RP_PHY_TELECENTRES|PHY_TELECOM|n|centres|+||||||Village IT centres and telecentres|ගමේ පරිගණක හා සන්නිවේදන මධ්‍යස්ථාන|கிராமக் கணினி மற்றும் தொலைத்தொடர்பு மையங்கள்
+RP_PHY_SCHOOLS|PHY_EDUCATION|n|schools|||||||Schools|පාසල්|பாடசாலைகள்
+RP_PHY_HEALTH_FACILITIES|PHY_HEALTH|n|facilities|+||||||Health facilities|සෞඛ්‍ය පහසුකම්|சுகாதார வசதிகள்
+RP_PHY_IRRIGATION|PHY_IRRIGATION|n|structures||||||Goods:Harbours, waterways, dams, irrigation and other waterworks|Water and irrigation structures|ජල හා වාරි ව්‍යුහ|நீர் மற்றும் நீர்ப்பாசனக் கட்டமைப்புகள்
+RP_PHY_COMMUNITY_FACILITIES|PHY_COMMUNITY|n|facilities|+||||||Community and economic facilities|ප්‍රජා හා ආර්ථික පහසුකම්|சமூக மற்றும் பொருளாதார வசதிகள்
+RP_PHY_UNUSED|PHY_UNUSED|n|facilities|-||||||Unused infrastructure|භාවිතයට නොගන්නා යටිතල පහසුකම්|பயன்படுத்தப்படாத உட்கட்டமைப்பு
+RP_HUM_HOUSEHOLDS|HUM_POPULATION|n|households|||1||||Households|ගෘහ ඒකක|குடும்பங்கள்
+RP_HUM_MALE|HUM_POPULATION|n|persons|||1||||Men and boys|පිරිමි|ஆண்கள்
+RP_HUM_FEMALE|HUM_POPULATION|n|persons|||1||||Women and girls|ගැහැනු|பெண்கள்
+RP_HUM_CHILDREN|HUM_POPULATION|n|persons|||||||Children|ළමයින්|சிறுவர்கள்
+RP_HUM_YOUTH|HUM_POPULATION|n|persons|||||||Youth|තරුණ තරුණියන්|இளைஞர்கள்
+RP_HUM_WORKING_AGE|HUM_POPULATION|n|persons|||||||Working-age people|වැඩ කරන වයසේ පුද්ගලයන්|வேலை செய்யும் வயதினர்
+RP_HUM_ELDERLY|HUM_POPULATION|n|persons|||||||Older people|වැඩිහිටියන්|முதியோர்
+RP_HUM_LABOUR_FORCE|HUM_POPULATION|n|persons|||||||Labour force|ශ්‍රම බලකාය|தொழிலாளர் படை
+RP_HUM_DEPENDANTS|HUM_POPULATION|n|persons|||||||Dependent population|යැපෙන්නන්|தங்கிவாழ்வோர்
+RP_HUM_MIGRANT_INTL|HUM_POPULATION|n|persons|||||||International migrant workers|විදේශ සංක්‍රමණික සේවකයන්|வெளிநாட்டுப் புலம்பெயர் தொழிலாளர்கள்
+RP_HUM_MIGRANT_INTERNAL|HUM_POPULATION|n|persons|||||||Internal migrant workers|දේශීය සංක්‍රමණික සේවකයන්|உள்நாட்டுப் புலம்பெயர் தொழிலாளர்கள்
+RP_HUM_SKILLED|HUM_POPULATION|n|persons|+||||||Persons with vocational or technical skills|වෘත්තීය හෝ තාක්ෂණික නිපුණතා ඇති පුද්ගලයන්|தொழில் அல்லது தொழினுட்பத் திறன் உடையோர்
+RP_HUM_ARTISANS|HUM_POPULATION|n|persons|||||||Skilled artisans|පුහුණු ශිල්පීන්|திறமையான கைவினைஞர்கள்
+RP_HUM_MASONS|HUM_POPULATION|n|persons||||||Person:Bricklayers and Related Workers|Masons|පෙදරේරුවන්|மேசன்மார்
+RP_HUM_CARPENTERS|HUM_POPULATION|n|persons||||||Person:Carpenters and Joiners|Carpenters|වඩු කාර්මිකයන්|தச்சர்கள்
+RP_HUM_ELECTRICIANS|HUM_POPULATION|n|persons||||||Person:Building and Related Electricians|Electricians|විදුලි කාර්මිකයන්|மின்னியலாளர்கள்
+RP_HUM_PLUMBERS|HUM_POPULATION|n|persons||||||Person:Plumbers and Pipe Fitters|Plumbers|ජලනල කාර්මිකයන්|குழாய் பொருத்துநர்கள்
+RP_HUM_MECHANICS|HUM_POPULATION|n|persons||||||Person:Motor Vehicle Mechanics and Repairers|Automotive workers|මෝටර් රථ කාර්මිකයන්|வாகனத் திருத்துநர்கள்
+RP_HUM_PRESCHOOLS|HUM_EDUCATION|n|preschools|+||||||Preschools|පෙර පාසල්|முன்பள்ளிகள்
+RP_HUM_PRIMARY_SCHOOLS|HUM_EDUCATION|n|schools|+||||||Primary schools|ප්‍රාථමික පාසල්|ஆரம்பப் பாடசாலைகள்
+RP_HUM_SECONDARY_DISTANCE|HUM_EDUCATION|m|km|-||||||Distance to the nearest secondary school|ළඟම ද්විතීයික පාසලට දුර|அருகிலுள்ள இடைநிலைப் பாடசாலைக்கான தூரம்
+RP_HUM_TEACHERS|HUM_EDUCATION|n|persons|||||||Teachers in schools in the GN division|වසමේ පාසල්වල ගුරුවරුන්|பிரிவிலுள்ள பாடசாலைகளின் ஆசிரியர்கள்
+RP_HUM_STUDENTS|HUM_EDUCATION|n|persons|||||||Students in schools in the GN division|වසමේ පාසල්වල සිසුන්|பிரிவிலுள்ள பாடசாலைகளின் மாணவர்கள்
+RP_HUM_TEACHERS_PER_100_STUDENTS|HUM_EDUCATION|r|per 100|+||||RP_HUM_TEACHERS/RP_HUM_STUDENTS||Teachers per 100 students|සිසුන් 100කට ගුරුවරුන්|100 மாணவர்களுக்கான ஆசிரியர்கள்
+RP_HUM_DROPOUTS|HUM_EDUCATION|n|persons|-|I|||||School dropouts during the year|වසර තුළ පාසල් හැරගිය සිසුන්|ஆண்டில் பாடசாலை விட்டு விலகியோர்
+RP_HUM_LITERACY_BASE|HUM_EDUCATION|n|persons|||||||People covered by the literacy count|සාක්ෂරතා ගණනයට ඇතුළත් පුද්ගලයන්|எழுத்தறிவுக் கணக்கெடுப்பில் அடங்கியோர்
+RP_HUM_LITERATE|HUM_EDUCATION|n|persons|+|||RP_HUM_LITERACY_BASE>0|||People who can read and write|කියවීමට හා ලිවීමට හැකි පුද්ගලයන්|வாசிக்கவும் எழுதவும் தெரிந்தோர்
+RP_HUM_ENGLISH|HUM_EDUCATION|n|persons|+|||RP_HUM_LITERACY_BASE>0|||People fluent in English|ඉංග්‍රීසි චතුර පුද්ගලයන්|ஆங்கிலத்தில் சரளமானோர்
+RP_HUM_DIGITAL|HUM_EDUCATION|n|persons|+|||RP_HUM_LITERACY_BASE>0|||People with computer or digital literacy|පරිගණක හෝ ඩිජිටල් සාක්ෂරතාව ඇති පුද්ගලයන්|கணினி அல்லது டிஜிட்டல் அறிவுடையோர்
+RP_HUM_LITERACY_RATE|HUM_EDUCATION|r|%|+||||RP_HUM_LITERATE/RP_HUM_LITERACY_BASE||Literacy rate|සාක්ෂරතා අනුපාතය|எழுத்தறிவு வீதம்
+RP_HUM_ENGLISH_RATE|HUM_EDUCATION|r|%|+||||RP_HUM_ENGLISH/RP_HUM_LITERACY_BASE||English fluency rate|ඉංග්‍රීසි චතුරතා අනුපාතය|ஆங்கிலச் சரள வீதம்
+RP_HUM_DIGITAL_RATE|HUM_EDUCATION|r|%|+||||RP_HUM_DIGITAL/RP_HUM_LITERACY_BASE||Digital literacy rate|ඩිජිටල් සාක්ෂරතා අනුපාතය|டிஜிட்டல் அறிவு வீதம்
+RP_HUM_CLINICS|HUM_HEALTH|n|clinics|+||||||Primary health clinics|ප්‍රාථමික සෞඛ්‍ය සායන|ஆரம்ப சுகாதாரச் சிகிச்சை நிலையங்கள்
+RP_HUM_MATERNITY_CLINICS|HUM_HEALTH|n|clinics|+||||||Maternity clinics|මාතෘ සායන|மகப்பேற்றுச் சிகிச்சை நிலையங்கள்
+RP_HUM_DISPENSARIES|HUM_HEALTH|n|facilities|+||||||Rural dispensaries|ග්‍රාමීය බෙහෙත් ශාලා|கிராமிய மருந்தகங்கள்
+RP_HUM_HEALTH_DISTANCE|HUM_HEALTH|m|km|-||||||Distance to the nearest health service|ළඟම සෞඛ්‍ය සේවාවට දුර|அருகிலுள்ள சுகாதார சேவைக்கான தூரம்
+RP_HUM_HOSPITAL_DISTANCE|HUM_HEALTH|m|km|-||||||Distance to the nearest hospital|ළඟම රෝහලට දුර|அருகிலுள்ள வைத்தியசாலைக்கான தூரம்
+RP_HUM_GROWTH_MONITORING|HUM_HEALTH|y||+||||||Child growth monitoring carried out|ළමා වර්ධනය නිරීක්ෂණය කිරීම|சிறுவர் வளர்ச்சிக் கண்காணிப்பு நடைபெறல்
+RP_HUM_CHILDREN_MEASURED|HUM_HEALTH|n|persons||R|||||Children measured for nutrition|පෝෂණ තත්ත්වය මැනූ ළමයින්|போசாக்கு அளவிடப்பட்ட சிறுவர்கள்
+RP_HUM_STUNTED|HUM_HEALTH|n|persons|-|R||RP_HUM_CHILDREN_MEASURED>0|||Stunted children|මිටි ළමයින්|வயதுக்கேற்ற உயரம் குறைந்த சிறுவர்கள்
+RP_HUM_WASTED|HUM_HEALTH|n|persons|-|R||RP_HUM_CHILDREN_MEASURED>0|||Wasted children|කෘශ ළමයින්|உயரத்துக்கேற்ற எடை குறைந்த சிறுவர்கள்
+RP_HUM_UNDERWEIGHT|HUM_HEALTH|n|persons|-|R||RP_HUM_CHILDREN_MEASURED>0|||Underweight children|අඩු බර ළමයින්|எடை குறைந்த சிறுவர்கள்
+RP_HUM_STUNTING_RATE|HUM_HEALTH|r|%|-|R|||RP_HUM_STUNTED/RP_HUM_CHILDREN_MEASURED||Stunting rate|මිටි බවේ ප්‍රතිශතය|வளர்ச்சி குன்றல் வீதம்
+RP_HUM_WASTING_RATE|HUM_HEALTH|r|%|-|R|||RP_HUM_WASTED/RP_HUM_CHILDREN_MEASURED||Wasting rate|කෘශ බවේ ප්‍රතිශතය|மெலிவு வீதம்
+RP_HUM_UNDERWEIGHT_RATE|HUM_HEALTH|r|%|-|R|||RP_HUM_UNDERWEIGHT/RP_HUM_CHILDREN_MEASURED||Underweight rate|අඩු බර ප්‍රතිශතය|எடை குறைவு வீதம்
+RP_HUM_NCD|HUM_HEALTH|n|persons|-|R|||||Persons with non-communicable diseases|බෝ නොවන රෝග ඇති පුද්ගලයන්|தொற்றா நோய் உள்ளோர்
+RP_HUM_DIABETES|HUM_HEALTH|n|persons|-|R|||||People with diabetes|දියවැඩියාව ඇති පුද්ගලයන්|நீரிழிவு நோய் உள்ளோர்
+RP_HUM_HYPERTENSION|HUM_HEALTH|n|persons|-|R|||||People with hypertension|අධි රුධිර පීඩනය ඇති පුද්ගලයන්|உயர் இரத்த அழுத்தம் உள்ளோர்
+RP_HUM_CKDU|HUM_HEALTH|n|persons|-|R|||||People with chronic kidney disease (CKDu)|නිදන්ගත වකුගඩු රෝගය (CKDu) ඇති පුද්ගලයන්|நாட்பட்ட சிறுநீரக நோய் (CKDu) உள்ளோர்
+RP_HUM_TRAD_HEALERS|HUM_HEALTH|n|persons||||||Person:Traditional Medicine Practitioner|Indigenous medicine practitioners and traditional healers|දේශීය වෛද්‍ය හා සාම්ප්‍රදායික ප්‍රතිකාරකයන්|சுதேச மருத்துவர்களும் பாரம்பரிய வைத்தியர்களும்
+RP_HUM_ENTREPRENEURS|HUM_ENTREPRENEUR|n|persons|+||||||Entrepreneurs|ව්‍යවසායකයන්|தொழில்முனைவோர்
+RP_FIN_PADDY|FIN_CROPS|y|||||||Goods:Rice|Paddy cultivation|වී වගාව|நெற்செய்கை
+RP_FIN_PADDY_OUTPUT|FIN_CROPS|n|t/year|+|||RP_FIN_PADDY=yes||Goods:Rice|Paddy production|වී නිෂ්පාදනය|நெல் உற்பத்தி
+RP_FIN_MILLET|FIN_CROPS|y|||||||Goods:Millet|Finger millet cultivation|කුරක්කන් වගාව|குரக்கன் செய்கை
+RP_FIN_MILLET_OUTPUT|FIN_CROPS|n|t/year|+|||RP_FIN_MILLET=yes||Goods:Millet|Finger millet production|කුරක්කන් නිෂ්පාදනය|குரக்கன் உற்பத்தி
+RP_FIN_MAIZE|FIN_CROPS|y|||||||Goods:Maize (corn)|Maize cultivation|බඩඉරිඟු වගාව|சோளச் செய்கை
+RP_FIN_MAIZE_OUTPUT|FIN_CROPS|n|t/year|+|||RP_FIN_MAIZE=yes||Goods:Maize (corn)|Maize production|බඩඉරිඟු නිෂ්පාදනය|சோள உற்பத்தி
+RP_FIN_GRAIN_VEG_FRUIT|FIN_CROPS|y||||||||Grain, vegetable or fruit cultivation|ධාන්‍ය, එළවළු හෝ පලතුරු වගාව|தானியம், மரக்கறி அல்லது பழச் செய்கை
+RP_FIN_PULSES_OUTPUT|FIN_CROPS|n|t/year|+|||RP_FIN_GRAIN_VEG_FRUIT=yes||Goods:Pulses (dried leguminous vegetables)|Pulses production|මාෂ බෝග නිෂ්පාදනය|பருப்பு வகை உற்பத்தி
+RP_FIN_VEGETABLE_OUTPUT|FIN_CROPS|n|t/year|+|||RP_FIN_GRAIN_VEG_FRUIT=yes|||Highland vegetable production|උස්බිම් එළවළු නිෂ්පාදනය|மேட்டுநில மரக்கறி உற்பத்தி
+RP_FIN_FRUIT_OUTPUT|FIN_CROPS|n|t/year|+|||RP_FIN_GRAIN_VEG_FRUIT=yes|||Commercial fruit production|වාණිජ පලතුරු නිෂ්පාදනය|வணிகப் பழ உற்பத்தி
+RP_FIN_PLANTATION_CROPS|FIN_PLANTATION|y||||||||Tea, rubber, coconut, cinnamon or spice cultivation|තේ, රබර්, පොල්, කුරුඳු හෝ කුළුබඩු වගාව|தேயிலை, இறப்பர், தெங்கு, கறுவா அல்லது வாசனைப் பயிர்ச் செய்கை
+RP_FIN_COCONUT_OUTPUT|FIN_PLANTATION|n|nuts/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Coconuts, in shell|Coconut yield|පොල් අස්වැන්න|தேங்காய் விளைச்சல்
+RP_FIN_RUBBER_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Natural rubber in primary forms or in plates, sheets or strip|Rubber yield|රබර් අස්වැන්න|இறப்பர் விளைச்சல்
+RP_FIN_TEA_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Tea leaves|Tea yield (green leaf)|තේ අස්වැන්න (අමු දළු)|தேயிலை விளைச்சல் (பச்சைக் கொழுந்து)
+RP_FIN_CINNAMON_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Cinnamon|Cinnamon yield|කුරුඳු අස්වැන්න|கறுவா விளைச்சல்
+RP_FIN_PEPPER_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Pepper (round pepper)|Pepper yield|ගම්මිරිස් අස්වැන්න|மிளகு விளைச்சல்
+RP_FIN_CLOVE_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Cloves|Clove yield|කරාබුනැටි අස්වැන්න|கராம்பு விளைச்சல்
+RP_FIN_NUTMEG_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:Nutmeg|Nutmeg yield|සාදික්කා අස්වැන්න|சாதிக்காய் விளைச்சல்
+RP_FIN_GINGER_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:ginger|Ginger yield|ඉඟුරු අස්වැන්න|இஞ்சி விளைச்சல்
+RP_FIN_TURMERIC_OUTPUT|FIN_PLANTATION|n|kg/year|+|||RP_FIN_PLANTATION_CROPS=yes||Goods:turmeric|Turmeric yield|කහ අස්වැන්න|மஞ்சள் விளைச்சல்
+RP_FIN_LIVESTOCK|FIN_LIVESTOCK|y||||||||Livestock and dairy|පශු සම්පත් හා කිරි|கால்நடைகளும் பாலும்
+RP_FIN_DAIRY_CATTLE|FIN_LIVESTOCK|n|animals|+|||RP_FIN_LIVESTOCK=yes||Goods:Bovine animals, live|Dairy cattle|කිරි ගවයන්|பால் மாடுகள்
+RP_FIN_BUFFALO|FIN_LIVESTOCK|n|animals|+|||RP_FIN_LIVESTOCK=yes|||Buffalo|මී ගවයන්|எருமைகள்
+RP_FIN_MILK_YIELD|FIN_LIVESTOCK|n|litres/day|+|||RP_FIN_LIVESTOCK=yes||Goods:Raw milk from bovine animals|Daily milk yield|දෛනික කිරි නිෂ්පාදනය|நாளாந்தப் பால் உற்பத்தி
+RP_FIN_MILK_DELIVERED|FIN_LIVESTOCK|n|litres/day|+|||RP_FIN_LIVESTOCK=yes|||Milk delivered to chilling centres|කිරි ශීත මධ්‍යස්ථානවලට භාර දෙන කිරි|பால் குளிரூட்டல் நிலையங்களுக்கு வழங்கும் பால்
+RP_FIN_GOATS|FIN_LIVESTOCK|n|animals||||RP_FIN_LIVESTOCK=yes|||Goats|එළුවන්|ஆடுகள்
+RP_FIN_POULTRY|FIN_LIVESTOCK|n|animals||||RP_FIN_LIVESTOCK=yes||Goods:Poultry|Poultry|කුකුළන්|கோழிகள்
+RP_FIN_FISHERIES|FIN_FISHERIES|y||||||||Fisheries and aquaculture|ධීවර හා ජලජීවී වගාව|மீன்பிடியும் நீர்வாழ் உயிரின வளர்ப்பும்
+RP_FIN_CATCH_MARINE|FIN_FISHERIES|n|t/year|+|||RP_FIN_FISHERIES=yes|||Marine catch|මුහුදු මත්ස්‍ය අස්වැන්න|கடல் மீன் பிடி
+RP_FIN_CATCH_LAGOON|FIN_FISHERIES|n|t/year|+|||RP_FIN_FISHERIES=yes|||Lagoon catch|කලපු මත්ස්‍ය අස්වැන්න|களப்பு மீன் பிடி
+RP_FIN_CATCH_INLAND|FIN_FISHERIES|n|t/year|+|||RP_FIN_FISHERIES=yes|||Inland reservoir catch|මිරිදිය ජලාශ මත්ස්‍ය අස්වැන්න|உள்நாட்டு நீர்த்தேக்க மீன் பிடி
+RP_FIN_FINGERLINGS|FIN_FISHERIES|n|fingerlings|+|||RP_FIN_FISHERIES=yes|||Fingerlings stocked during the year|වසර තුළ මුදා හළ මත්ස්‍ය පැටවුන්|ஆண்டில் விடப்பட்ட மீன் குஞ்சுகள்
+RP_FIN_AQUA_PONDS|FIN_FISHERIES|n|ponds|+|||RP_FIN_FISHERIES=yes|||Aquaculture ponds|ජලජීවී වගා පොකුණු|நீர்வாழ் உயிரின வளர்ப்புக் குளங்கள்
+RP_FIN_MICRO_ENTERPRISES|FIN_MANUFACTURING|n|enterprises|+||||||Microenterprises and cottage industries|ක්ෂුද්‍ර ව්‍යාපාර හා ගෘහ කර්මාන්ත|நுண் தொழில்களும் குடிசைக் கைத்தொழில்களும்
+RP_FIN_RICE_MILLS|FIN_MANUFACTURING|n|enterprises|||||||Rice mills|සහල් මෝල්|அரிசி ஆலைகள்
+RP_FIN_OIL_MILLS|FIN_MANUFACTURING|n|enterprises|||||||Oil mills|තෙල් මෝල්|எண்ணெய் ஆலைகள்
+RP_FIN_BAKERIES|FIN_MANUFACTURING|n|enterprises|||||||Bakeries|බේකරි|பேக்கரிகள்
+RP_FIN_COIR_MILLS|FIN_MANUFACTURING|n|enterprises|||||||Coir fibre mills|කොහු මෝල්|தும்பு ஆலைகள்
+RP_FIN_POTTERY_KILNS|FIN_MANUFACTURING|n|enterprises||||||Goods:pottery|Pottery kilns|මැටි භාණ්ඩ පෝරණු|மட்பாண்டச் சூளைகள்
+RP_FIN_GARMENTS|FIN_MANUFACTURING|n|enterprises|||||||Garment and batik workshops|ඇඟලුම් හා බතික් වැඩපොළවල්|ஆடை மற்றும் பத்திக் பட்டறைகள்
+RP_FIN_WOODCRAFT|FIN_MANUFACTURING|n|enterprises|||||||Woodcraft workshops|දැව කර්මාන්ත වැඩපොළවල්|மரவேலைப் பட்டறைகள்
+RP_FIN_METALWORK|FIN_MANUFACTURING|n|enterprises|||||||Metalwork workshops|ලෝහ කර්මාන්ත වැඩපොළවල්|உலோக வேலைப் பட்டறைகள்
+RP_FIN_GROCERIES|FIN_RETAIL|n|shops|||||||Grocery stores|සිල්ලර කඩ|சில்லறைக் கடைகள்
+RP_FIN_COOP_SHOPS|FIN_RETAIL|n|shops|+||||||Fair-price cooperative shops|සමූපකාර සාධාරණ මිල වෙළඳසැල්|நியாய விலைக் கூட்டுறவுக் கடைகள்
+RP_FIN_TEA_KIOSKS|FIN_RETAIL|n|shops|||||||Tea kiosks|තේ කඩ|தேநீர்க் கடைகள்
+RP_FIN_HOMESTAYS|FIN_RETAIL|n|enterprises|+||||||Homestay and agro-tourism initiatives|හෝම්ස්ටේ හා කෘෂි සංචාරක ව්‍යාපෘති|வீட்டுத் தங்குமிட மற்றும் விவசாயச் சுற்றுலா முயற்சிகள்
+RP_FIN_INSTITUTIONS|FIN_SERVICES|n|institutions|+||||||Financial institutions|මූල්‍ය ආයතන|நிதி நிறுவனங்கள்
+RP_FIN_BANK_BRANCHES|FIN_SERVICES|n|branches|+|||||Services:banking|Rural bank branches|ග්‍රාමීය බැංකු ශාඛා|கிராமிய வங்கிக் கிளைகள்
+RP_FIN_SANASA|FIN_SERVICES|n|societies|+||||||Sanasa societies|සණස සමිති|சணச சங்கங்கள்
+RP_FIN_SAMURDHI_BANK|FIN_SERVICES|n|branches|+||||||Samurdhi bank branches|සමෘද්ධි බැංකු ශාඛා|சமுர்த்தி வங்கிக் கிளைகள்
+RP_FIN_ATMS|FIN_SERVICES|n|machines|+||||||Commercial bank ATMs|වාණිජ බැංකු ATM යන්ත්‍ර|வணிக வங்கி ATM இயந்திரங்கள்
+RP_FIN_MOBILE_MONEY|FIN_SERVICES|n|agents|+||||||Mobile money agents|ජංගම මුදල් නියෝජිතයන්|கைபேசிப் பண முகவர்கள்
+RP_FIN_CREDIT_SCHEMES|FIN_CREDIT|n|schemes|+||||||Credit and savings schemes|ණය හා ඉතිරිකිරීමේ ක්‍රම|கடன் மற்றும் சேமிப்புத் திட்டங்கள்
+RP_FIN_FORMAL_CREDIT|FIN_CREDIT|y||+||||||Formal agricultural or micro loans|විධිමත් කෘෂි හෝ ක්ෂුද්‍ර ණය|முறைசார் விவசாய அல்லது நுண்கடன்கள்
+RP_FIN_PAWNING|FIN_CREDIT|y||||||||Pawning facilities|උකස් පහසුකම්|அடகு வசதிகள்
+RP_FIN_INFORMAL_CREDIT|FIN_CREDIT|y||-||||||Informal credit in use|අවිධිමත් ණය භාවිතය|முறைசாராக் கடன் பயன்பாடு
+RP_FIN_SEETTU|FIN_CREDIT|y||||||||Rotational savings (seettu)|සීට්ටු ක්‍රමය|சீட்டு முறை
+RP_FIN_INSURANCE|FIN_RISK|y||+||||||Insurance or risk-financing schemes available|රක්ෂණ හෝ අවදානම් මූල්‍ය ක්‍රම තිබීම|காப்புறுதி அல்லது இடர் நிதித் திட்டங்கள்
+RP_FIN_BIODIVERSITY_FINANCE|FIN_RISK|y||+||||||Biodiversity finance|ජෛව විවිධත්ව මූල්‍යකරණය|உயிர்ப் பன்மை நிதியளிப்பு
+RP_FIN_MARKET_DISTANCE|FIN_MARKET|m|km|-||||||Distance to the nearest market|ළඟම වෙළඳපොළට දුර|அருகிலுள்ள சந்தைக்கான தூரம்
+RP_FIN_FAIR_DISTANCE|FIN_MARKET|m|km|-||||||Distance to the weekly fair|සති පොළට දුර|வாராந்தச் சந்தைக்கான தூரம்
+RP_FIN_FAIR_FREQUENCY|FIN_MARKET|c||||||frequency||How often the fair is held|පොළ පැවැත්වෙන වාර ගණන|சந்தை நடைபெறும் கால இடைவெளி
+RP_FIN_ASSEMBLY_MARKET|FIN_MARKET|y||+||||||Daily assembly market|දෛනික එකතු කිරීමේ වෙළඳපොළ|நாளாந்தச் சேகரிப்புச் சந்தை
+RP_FIN_BUYER_AGREEMENTS|FIN_MARKET|y||+||||||Supply agreements with wholesale buyers|තොග ගැනුම්කරුවන් සමඟ සැපයුම් ගිවිසුම්|மொத்தக் கொள்வனவாளர்களுடனான வழங்கல் ஒப்பந்தங்கள்
+RP_SOC_COLLECTIVE_WORK|SOC_MUTUAL|y||+||||||Collective work practised (kaiya, attam, shramadana)|සාමූහික වැඩ (කයිය, අත්තම්, ශ්‍රමදාන) ක්‍රියාත්මක වීම|கூட்டு வேலை (கைய, அத்தம், சிரமதானம்) நடைமுறை
+RP_SOC_KAIYA|SOC_MUTUAL|y||+|||RP_SOC_COLLECTIVE_WORK=yes|||Kaiya: shared labour|කයිය|கைய: கூட்டு உழைப்பு
+RP_SOC_ATTAM|SOC_MUTUAL|y||+|||RP_SOC_COLLECTIVE_WORK=yes|||Attam: labour exchange in farming|අත්තම් ක්‍රමය|அத்தம்: விவசாய உழைப்புப் பரிமாற்றம்
+RP_SOC_SHRAMADANA|SOC_MUTUAL|n|events/year|+|||RP_SOC_COLLECTIVE_WORK=yes|||Shramadana: voluntary community work|ශ්‍රමදාන|சிரமதானம்: தன்னார்வ சமூகப் பணி
+RP_SOC_FUNERAL_SOCIETIES|SOC_CBO|n|organisations|+|||||Services:Activities of Funeral Aid Societies|Funeral aid societies|මරණාධාර සමිති|மரண உதவிச் சங்கங்கள்
+RP_SOC_FARMER_ORGS|SOC_CBO|n|organisations|+||||||Farmer organisations|ගොවි සංවිධාන|விவசாயிகள் அமைப்புகள்
+RP_SOC_WATER_USER_ORGS|SOC_CBO|n|organisations|+||||||Water user organisations|ජල පරිශීලක සංවිධාන|நீர்ப் பாவனையாளர் அமைப்புகள்
+RP_SOC_WOMEN_ORGS|SOC_CBO|n|organisations|+||||||Women's organisations|කාන්තා සංවිධාන|பெண்கள் அமைப்புகள்
+RP_SOC_YOUTH_ORGS|SOC_CBO|n|organisations|+||||||Youth organisations|යෞවන සංවිධාන|இளைஞர் அமைப்புகள்
+RP_SOC_ELDER_ORGS|SOC_CBO|n|organisations|+||||||Elders' organisations|වැඩිහිටි සංවිධාන|முதியோர் அமைப்புகள்
+RP_SOC_MEDIATION|SOC_DISPUTE|y||+||||||Conflict resolution or mediation mechanism|ගැටුම් විසඳීමේ හෝ මැදිහත්වීමේ ක්‍රමවේදයක්|பிணக்குத் தீர்வு அல்லது மத்தியஸ்தப் பொறிமுறை
+RP_SOC_ELDER_ARBITRATION|SOC_DISPUTE|y||||||||Informal arbitration by elders or clergy|වැඩිහිටියන් හෝ පූජක පක්ෂය විසින් අවිධිමත් බේරුම් කිරීම|முதியோர் அல்லது மதகுருமாரின் முறைசாரா நடுவம்
+RP_SOC_GN_MEDIATION|SOC_DISPUTE|y||||||||Mediation by the Grama Niladhari|ග්‍රාම නිලධාරී මැදිහත්වීම|கிராம அலுவலரின் மத்தியஸ்தம்
+RP_SOC_DISPUTE_COMMITTEE|SOC_DISPUTE|y||+||||||Community dispute resolution committee|ප්‍රජා ගැටුම් විසඳීමේ කමිටුව|சமூகப் பிணக்குத் தீர்வுக் குழு
+RP_SOC_INTERFAITH|SOC_COHESION|y||+||||||Inter-religious or inter-ethnic collaboration|ආගමික හෝ ජනවාර්ගික සහයෝගීතාව|மதங்களுக்கு அல்லது இனங்களுக்கு இடையிலான ஒத்துழைப்பு
+RP_SOC_GENDER|SOC_COHESION|y||+||||||Gender equality initiatives|ස්ත්‍රී-පුරුෂ සමානාත්මතා වැඩසටහන්|பால்நிலைச் சமத்துவ முயற்சிகள்
+RP_SOC_YOUTH_PROGRAMMES|SOC_COHESION|y||+||||||Youth engagement programmes|තරුණ සහභාගීත්ව වැඩසටහන්|இளைஞர் ஈடுபாட்டு நிகழ்ச்சித்திட்டங்கள்
+RP_INS_CBOS|INS_NETWORKS|n|organisations|+||||||Community-based organisations|ප්‍රජා මූල සංවිධාන|சமூக அடிப்படை அமைப்புகள்
+RP_INS_WOMEN_NETWORK|INS_NETWORKS|y||+||||||Women's network|කාන්තා ජාලයක්|பெண்கள் வலையமைப்பு
+RP_INS_YOUTH_NETWORK|INS_NETWORKS|y||+||||||Youth network|යෞවන ජාලයක්|இளைஞர் வலையமைப்பு
+RP_INS_PRODUCER_NETWORK|INS_NETWORKS|y||+||||||Producer network|නිෂ්පාදක ජාලයක්|உற்பத்தியாளர் வலையமைப்பு
+RP_INS_COOPERATIVES|INS_NETWORKS|n|organisations|+||||||Cooperatives|සමූපකාර|கூட்டுறவுகள்
+RP_INS_VOLUNTEERS|INS_NETWORKS|y||+||||||Volunteer support group|ස්වේච්ඡා සහාය කණ්ඩායමක්|தன்னார்வ உதவிக் குழு
+RP_INS_PARTNERS|INS_NETWORKS|n|organisations|+||||||External partner organisations|බාහිර හවුල්කාර සංවිධාන|வெளிப் பங்காளர் அமைப்புகள்
+RP_INS_GOVT_INSTITUTIONS|INS_GOVERNMENT|n|institutions|+||||||Government institutions|රජයේ ආයතන|அரசாங்க நிறுவனங்கள்
+RP_INS_GN_OFFICE|INS_GOVERNMENT|y||+|||||Person:Grama Niladhari|GN office in the division|වසමේ ග්‍රාම නිලධාරී කාර්යාලය|பிரிவில் கிராம அலுவலர் அலுவலகம்
+RP_INS_EDO|INS_GOVERNMENT|y||+||||||Economic Development Officer assigned|ආර්ථික සංවර්ධන නිලධාරියෙකු පත් කර තිබීම|பொருளாதார அபிவிருத்தி உத்தியோகத்தர் நியமனம்
+RP_INS_ARPA|INS_GOVERNMENT|y||+|||||Person:Agriculture Research & Production Assistant|Agrarian Services Officer (ARPA) assigned|ගොවිජන සේවා නිලධාරියෙකු (ARPA) පත් කර තිබීම|கமநல சேவை உத்தியோகத்தர் (ARPA) நியமனம்
+RP_INS_SAMURDHI_OFFICER|INS_GOVERNMENT|y||+|||||Person:Samurdhi Development Officer|Samurdhi Officer assigned|සමෘද්ධි නිලධාරියෙකු පත් කර තිබීම|சமுர்த்தி உத்தியோகத்தர் நியமனம்
+RP_INS_CDC_FUNCTIONING|INS_STATUTORY|y||+||1||||Community Development Council functioning|ප්‍රජා සංවර්ධන සභාව ක්‍රියාත්මක වීම|சமூக அபிவிருத்திச் சபை இயங்குதல்
+RP_INS_VDC_FUNCTIONING|INS_STATUTORY|y||+||||||Village development committee functioning|ග්‍රාම සංවර්ධන කමිටුව ක්‍රියාත්මක වීම|கிராம அபிவிருத்திக் குழு இயங்குதல்
+RP_INS_DISASTER_TEAM|INS_STATUTORY|y||+||||||Disaster response team|ආපදා ප්‍රතිචාර කණ්ඩායම|அனர்த்தப் பதிலிறுப்புக் குழு
+RP_INS_CAP_PLANNING|INS_CAPACITY|c||||||condition||Planning capacity of local bodies|දේශීය ආයතනවල සැලසුම් ධාරිතාව|உள்ளூர் அமைப்புகளின் திட்டமிடல் திறன்
+RP_INS_CAP_PROJECTS|INS_CAPACITY|c||||||condition||Project management capacity|ව්‍යාපෘති කළමනාකරණ ධාරිතාව|கருத்திட்ட முகாமைத்துவத் திறன்
+RP_INS_CAP_FINANCE|INS_CAPACITY|c||||||condition||Financial record-keeping|මූල්‍ය වාර්තා තබා ගැනීම|நிதிப் பதிவேட்டுப் பராமரிப்பு
+RP_INS_CAP_TRANSPARENCY|INS_CAPACITY|c||||||condition||Transparency|විනිවිදභාවය|வெளிப்படைத்தன்மை
+RP_INS_CAP_MEETINGS|INS_CAPACITY|c||||||condition||Regularity of meetings|රැස්වීම් අඛණ්ඩව පැවැත්වීම|கூட்டங்களின் ஒழுங்குத்தன்மை
+RP_INS_PARTICIPATION|INS_COHESION|c||||||level||Community participation|ප්‍රජා සහභාගීත්වය|சமூகப் பங்கேற்பு
+RP_INS_COLLECTIVE_ACTION|INS_COHESION|c||||||level||Collective action|සාමූහික ක්‍රියාව|கூட்டுச் செயற்பாடு
+RP_INS_LAND_RIGHTS|INS_RIGHTS|n|households|-|R|||||Households without secure land rights|තහවුරු ඉඩම් අයිතියක් නොමැති ගෘහ ඒකක|உறுதியான காணி உரிமை இல்லாத குடும்பங்கள்
+RP_INS_NO_BIRTH_CERTIFICATE|INS_RIGHTS|n|persons|-|R|||||People without a birth certificate|උප්පැන්න සහතිකයක් නොමැති පුද්ගලයන්|பிறப்புச் சான்றிதழ் இல்லாதோர்
+RP_INS_NO_NIC|INS_RIGHTS|n|persons|-|R|||||People without a national identity card|ජාතික හැඳුනුම්පතක් නොමැති පුද්ගලයන්|தேசிய அடையாள அட்டை இல்லாதோர்
+RP_CUL_TANGIBLE|CUL_TANGIBLE|n|sites|+||||||Tangible heritage sites (temples, stupas, old irrigation works, ambalams, walawwas, caves, inscriptions)|ස්පර්ශනීය උරුම ස්ථාන (විහාර, ස්තූප, පැරණි වාරි ව්‍යුහ, අම්බලම්, වලව්, ලෙන්, ශිලා ලේඛන)|தொட்டுணரக்கூடிய மரபுரிமை இடங்கள் (விகாரைகள், தூபிகள், பழைய நீர்ப்பாசன அமைப்புகள், அம்பலங்கள், வளவுகள், குகைகள், கல்வெட்டுகள்)
+RP_CUL_TEMPLES|CUL_TANGIBLE|n|sites|||||||Ancient temples, stupas and sacred bo trees|පුරාණ විහාර, ස්තූප හා බෝධි|பழைமையான விகாரைகள், தூபிகள், புனித போதி மரங்கள்
+RP_CUL_OLD_STRUCTURES|CUL_TANGIBLE|n|sites|||||||Ancient irrigation works, bridges and ambalams|පැරණි වාරි ව්‍යුහ, පාලම් හා අම්බලම්|பழைய நீர்ப்பாசன அமைப்புகள், பாலங்கள், அம்பலங்கள்
+RP_CUL_WALAWWA|CUL_TANGIBLE|n|sites|||||||Ancestral houses (walawwa)|වලව්|வளவுகள்
+RP_CUL_CAVES|CUL_TANGIBLE|n|sites|||||||Rock caves and inscriptions|ලෙන් හා ශිලා ලේඛන|குகைகளும் கல்வெட்டுகளும்
+RP_CUL_AGRI_TOOLS|CUL_TANGIBLE|y||||||||Traditional agricultural implements kept|සාම්ප්‍රදායික කෘෂි උපකරණ සුරැකීම|பாரம்பரிய விவசாயக் கருவிகள் பேணல்
+RP_CUL_TRADITIONS|CUL_INTANGIBLE|t||||||||Traditions, festivals and rituals observed|පවත්වන සම්ප්‍රදාය, උත්සව හා චාරිත්‍ර|கடைப்பிடிக்கும் மரபுகள், விழாக்கள், சடங்குகள்
+RP_CUL_HARVEST_FESTIVALS|CUL_INTANGIBLE|y||||||||Harvest ceremonies (aluth sahal, wap magul)|අස්වනු මංගල්‍ය (අලුත් සහල්, වප් මඟුල්)|அறுவடை விழாக்கள் (அலுத் சஹல், வப் மகுல்)
+RP_CUL_RITUALS|CUL_INTANGIBLE|y||||||||Collective rituals (gammaduwa, devol maduwa, bali, thovil)|සාමූහික ශාන්තිකර්ම (ගම්මඩුව, දෙවොල් මඩුව, බලි, තොවිල්)|கூட்டுச் சடங்குகள் (கம்மடுவ, தெவொல் மடுவ, பலி, தொவில்)
+RP_CUL_FOLK_SONGS|CUL_INTANGIBLE|y||||||||Goyam kavi and pal kavi|ගොයම් කවි හා පැල් කවි|கொயம் கவி மற்றும் பெல் கவி
+RP_CUL_FOLK_GAMES|CUL_INTANGIBLE|y||||||||Folk games (ang keliya, olinda keliya, pancha keliya)|ජන ක්‍රීඩා (අං කෙළිය, ඔලිඳ කෙළිය, පංච කෙළිය)|நாட்டார் விளையாட்டுகள் (அங் கெலிய, ஒலிந்த கெலிய, பஞ்ச கெலிய)
+RP_CUL_INDIGENOUS_SEEDS|CUL_KNOWLEDGE|y||+||||||Indigenous seed varieties conserved|දේශීය බීජ වර්ග සංරක්ෂණය|பூர்வீக விதை வகைகள் பாதுகாப்பு
+RP_CUL_BIO_PEST|CUL_KNOWLEDGE|y||+||||||Biological pest control practised|ජෛව පළිබෝධ පාලනය|உயிரியல் பீடைக் கட்டுப்பாடு நடைமுறை
+RP_CUL_TRAD_INDUSTRIES|CUL_KNOWLEDGE|t||||||||Traditional industries (handloom, pottery, reed and rattan, kithul)|සාම්ප්‍රදායික කර්මාන්ත (අත්යන්ත්‍ර, මැටි භාණ්ඩ, පන් හා වේවැල්, කිතුල්)|பாரம்பரியத் தொழில்கள் (கைத்தறி, மட்பாண்டம், பன் மற்றும் பிரம்பு, கித்துள்)
+RP_CUL_REED_WEAVING|CUL_KNOWLEDGE|y||||||||Cane, rush and reed weaving|පන් හා වේවැල් වියමන|பிரம்பு மற்றும் பன் நெசவு
+RP_CUL_HANDLOOM|CUL_KNOWLEDGE|y|||||||Person:Handloom Weaver|Handloom weaving|අත්යන්ත්‍ර රෙදිපිළි|கைத்தறி நெசவு
+RP_CUL_POTTERY|CUL_KNOWLEDGE|y|||||||Goods:pottery|Pottery|මැටි භාණ්ඩ|மட்பாண்டம்
+RP_CUL_KITHUL|CUL_KNOWLEDGE|y|||||||Goods:kithul|Kithul tapping and treacle making|කිතුල් මැදීම හා පැණි සෑදීම|கித்துள் பதனீர் இறக்கலும் பாணி தயாரித்தலும்
+RP_CUL_HEIRLOOM_FOODS|CUL_KNOWLEDGE|y||+||||||Heirloom yams, pulses and greens preserved|සාම්ප්‍රදායික අල, මාෂ බෝග හා පලා සංරක්ෂණය|பாரம்பரிய கிழங்கு, பருப்பு, கீரை வகைகள் பேணல்
+RP_CUL_GI_PRODUCTS|CUL_OTHER|t||||||||Products with a GI tag|GI ලේබලය සහිත නිෂ්පාදන|GI அடையாளம் பெற்ற பொருட்கள்
+RP_CUL_RELIGIOUS_HERITAGE|CUL_OTHER|t||||||||Religious heritage|ආගමික උරුම|சமய மரபுரிமை
+RP_CUL_ARCHAEOLOGICAL|CUL_OTHER|n|sites|+||||||UNESCO or archaeological heritage sites|UNESCO හෝ පුරාවිද්‍යාත්මක උරුම ස්ථාන|UNESCO அல்லது தொல்பொருள் மரபுரிமை இடங்கள்
+RP_CUL_PERFORMING_ARTS|CUL_OTHER|t||||||||Performing arts|රංග කලා|நிகழ்த்து கலைகள்
+RP_CUL_EVENTS|CUL_OTHER|t||||||||Cultural events and festivals|සංස්කෘතික උත්සව|கலாசார நிகழ்வுகளும் விழாக்களும்
+RP_CUL_TOURISM|CUL_OTHER|y||||||||Cultural tourism activity|සංස්කෘතික සංචාරක කටයුතු|கலாசாரச் சுற்றுலாச் செயற்பாடு
+RP_CUL_KNOWLEDGE|CUL_OTHER|t||||||||Knowledge and information resources|දැනුම් හා තොරතුරු සම්පත්|அறிவு மற்றும் தகவல் வளங்கள்
+RP_CUL_RESEARCH_LINKS|CUL_OTHER|t||||||||Research links with universities and public partners|විශ්වවිද්‍යාල හා රාජ්‍ය හවුල්කරුවන් සමඟ පර්යේෂණ සම්බන්ධතා|பல்கலைக்கழகங்கள் மற்றும் அரச பங்காளர்களுடனான ஆய்வுத் தொடர்புகள்
+RP_CUL_DIGITAL|CUL_OTHER|t||||||||Digital cultural resources|ඩිජිටල් සංස්කෘතික සම්පත්|டிஜிட்டல் கலாசார வளங்கள்
+RP_CUL_BUSINESS|CUL_OTHER|t||||||||Culture-based businesses|සංස්කෘතිය පදනම් කරගත් ව්‍යාපාර|கலாசாரம் சார்ந்த வணிகங்கள்
+RP_CUL_MENTORING|CUL_OTHER|t||||||||Mentoring and advice|උපදේශනය|வழிகாட்டலும் ஆலோசனையும்
+RP_CUL_KNOWLEDGE_TRANSFER|CUL_OTHER|t||||||||Knowledge transfer|දැනුම හුවමාරුව|அறிவுப் பரிமாற்றம்
+RP_FS_AVAILABILITY|FS_PILLARS|c||||||security||Food availability (production and stores)|ආහාර ලබාගත හැකි බව (නිෂ්පාදනය හා ගබඩා)|உணவு கிடைக்கும் தன்மை (உற்பத்தியும் இருப்பும்)
+RP_FS_ACCESS|FS_PILLARS|c||||||security||Physical and economic access to food|ආහාර සඳහා භෞතික හා ආර්ථික ප්‍රවේශය|உணவுக்கான பௌதிக மற்றும் பொருளாதார அணுகல்
+RP_FS_UTILISATION|FS_PILLARS|c||||||security||Food utilisation and nutrition|ආහාර භාවිතය හා පෝෂණය|உணவுப் பயன்பாடும் போசாக்கும்
+RP_FS_STABILITY|FS_PILLARS|c||||||security||Climate stability of the food supply|ආහාර සැපයුමේ දේශගුණික ස්ථාවරත්වය|உணவு வழங்கலின் காலநிலை நிலைத்தன்மை
+RP_FS_SEED_BANK|FS_RESERVES|y||+||||||Seed or grain bank|බීජ හෝ ධාන්‍ය බැංකුව|விதை அல்லது தானிய வங்கி
+RP_FS_FOOD_RESERVE|FS_RESERVES|y||+||||||Community food reserve|ප්‍රජා ආහාර සංචිතය|சமூக உணவு இருப்பு
+RP_FS_DAY_CARE|FS_CHILDREN|n|centres|+|||||Services:Child day-care services|Child day-care centres|ළමා දිවා සුරැකුම් මධ්‍යස්ථාන|சிறுவர் பகற்பராமரிப்பு நிலையங்கள்
+RP_FS_SCHOOL_MEALS|FS_CHILDREN|y||+||||||School meal programme operating|පාසල් ආහාර වැඩසටහන ක්‍රියාත්මක වීම|பாடசாலை உணவுத் திட்டம் இயங்குதல்
+RP_FS_PRESCHOOL_NUTRITION|FS_CHILDREN|y||+||||||Preschool nutrition monitored|පෙර පාසල් පෝෂණය නිරීක්ෂණය කිරීම|முன்பள்ளிப் போசாக்குக் கண்காணிப்பு
+RP_FS_HOME_CARE|FS_ELDERS|n|persons|+|R|||||People receiving home-care support|නිවාස-පාදක රැකවරණ සහාය ලබන පුද්ගලයන්|வீட்டுப் பராமரிப்பு உதவி பெறுவோர்
+RP_FS_ASSISTIVE_DEVICES|FS_ELDERS|n|persons|+|R|||||People with mobility or assistive devices|චලන හෝ සහායක උපකරණ ඇති පුද්ගලයන්|நடமாட்ட அல்லது துணைச் சாதனம் உள்ளோர்
+RP_FS_ELDER_ALLOWANCE|FS_ELDERS|n|persons||R|||||Older persons receiving an allowance|දීමනා ලබන වැඩිහිටියන්|கொடுப்பனவு பெறும் முதியோர்
+RP_FS_DISABILITY_ALLOWANCE|FS_ELDERS|n|persons||R|||||Persons with disabilities receiving an allowance|දීමනා ලබන ආබාධ සහිත පුද්ගලයන්|கொடுப்பனவு பெறும் மாற்றுத்திறனாளிகள்
+RP_FS_MATERNAL_CLINIC|FS_WOMEN|y||+||||||Maternal health clinic available|මාතෘ සෞඛ්‍ය සායනයක් තිබීම|தாய் சேய் சுகாதாரச் சிகிச்சை நிலையம் உண்டு
+RP_FS_VIOLENCE_SUPPORT|FS_WOMEN|y||+||||||Anti-domestic-violence support group|ගෘහස්ථ හිංසනයට එරෙහි සහාය කණ්ඩායමක්|குடும்ப வன்முறைக்கு எதிரான உதவிக் குழு
+RP_FS_ASWESUMA_HH|FS_SAFETY_NET|n|households||R|||||Households receiving Aswesuma or Samurdhi benefits|අස්වැසුම හෝ සමෘද්ධි ප්‍රතිලාභ ලබන ගෘහ ඒකක|அஸ்வெசும அல்லது சமுர்த்தி நன்மை பெறும் குடும்பங்கள்
+RP_FS_EMERGENCY_FUND|FS_SAFETY_NET|y||+||||||Emergency relief fund|හදිසි සහන අරමුදල|அவசர நிவாரண நிதியம்
+RP_FS_SCHOOL_SUPPLIES|FS_SAFETY_NET|n|persons|+|R|||||Students receiving school supplies|පාසල් උපකරණ ආධාර ලබන සිසුන්|பாடசாலை உபகரண உதவி பெறும் மாணவர்கள்
+RP_RISK_DROUGHT|RISK_DROUGHT|y||-||1||||Affected by drought|නියඟයෙන් බලපෑමට ලක් වීම|வறட்சியால் பாதிப்பு
+RP_RISK_TANK_DESILTING|RISK_DROUGHT|y||+|||RP_RISK_DROUGHT=yes|||Tank desilting carried out|වැව් රොන්මඩ ඉවත් කිරීම|குளங்களைத் தூர்வாருதல்
+RP_RISK_DEEP_WELLS|RISK_DROUGHT|n|wells|+|||RP_RISK_DROUGHT=yes|||Deep agro-wells for drought|නියඟය සඳහා ගැඹුරු කෘෂි ළිං|வறட்சிக்கான ஆழ் விவசாயக் கிணறுகள்
+RP_RISK_RAINWATER|RISK_DROUGHT|y||+|||RP_RISK_DROUGHT=yes|||Rainwater systems in use|වැසි ජල පද්ධති භාවිතය|மழைநீர் அமைப்புகள் பயன்பாடு
+RP_RISK_BETHMA|RISK_DROUGHT|y||+|||RP_RISK_DROUGHT=yes|||Water shared by rotation (bethma)|බෙත්ම ක්‍රමයට ජලය බෙදා ගැනීම|பெத்ம முறையில் நீர்ப் பங்கீடு
+RP_RISK_TOLERANT_CROPS|RISK_DROUGHT|y||+|||RP_RISK_DROUGHT=yes|||Drought-tolerant crops grown|නියඟයට ඔරොත්තු දෙන බෝග වගාව|வறட்சியைத் தாங்கும் பயிர்ச் செய்கை
+RP_RISK_FLOOD|RISK_FLOOD|y||-||1||||Affected by floods|ගංවතුරෙන් බලපෑමට ලක් වීම|வெள்ளத்தால் பாதிப்பு
+RP_RISK_FLOOD_BUNDS|RISK_FLOOD|y||+|||RP_RISK_FLOOD=yes|||Flood bunds maintained|ගංවතුර බැමි නඩත්තුව|வெள்ளத் தடுப்பு அணைகள் பராமரிப்பு
+RP_RISK_DRAINAGE|RISK_FLOOD|y||+|||RP_RISK_FLOOD=yes|||Drainage cleared|කාණු පිරිසිදු කිරීම|வடிகால் சுத்திகரிப்பு
+RP_RISK_EARLY_WARNING|RISK_FLOOD|y||+||||||Early-warning group|පෙර අනතුරු ඇඟවීමේ කණ්ඩායම|முன்னெச்சரிக்கைக் குழு
+RP_RISK_SAFE_CENTRES|RISK_FLOOD|n|centres|+||||||Safe centres|ආරක්ෂිත මධ්‍යස්ථාන|பாதுகாப்பு நிலையங்கள்
+RP_RISK_WILDLIFE|RISK_WILDLIFE|y||-||1||||Affected by human–elephant or wildlife conflict|මිනිස්-අලි හෝ වනජීවී ගැටුම්වලින් බලපෑමට ලක් වීම|மனித-யானை அல்லது வனவிலங்கு மோதலால் பாதிப்பு
+RP_RISK_ELECTRIC_FENCE|RISK_WILDLIFE|n|km|+||||||Length of electric fence|විදුලි වැටේ දිග|மின்வேலியின் நீளம்
+RP_RISK_WATCH_TOWERS|RISK_WILDLIFE|n|towers|+|||RP_RISK_WILDLIFE=yes|||Community watch towers|ප්‍රජා නිරීක්ෂණ කුලුනු|சமூகக் கண்காணிப்புக் கோபுரங்கள்
+RP_RISK_RESPONSE_GROUP|RISK_WILDLIFE|y||+|||RP_RISK_WILDLIFE=yes|||Rapid response group|ඉක්මන් ප්‍රතිචාර කණ්ඩායම|விரைவுப் பதிலிறுப்புக் குழு
+RP_RISK_SOLAR_LIGHTS|RISK_WILDLIFE|y||+|||RP_RISK_WILDLIFE=yes|||Emergency solar lights|හදිසි සූර්ය විදුලි පහන්|அவசர சூரிய விளக்குகள்
+RP_RISK_PRICE|RISK_PRICE|y||-||1||||Livelihoods affected by price or input fluctuations|මිල හෝ යෙදවුම් උච්චාවචනයෙන් ජීවනෝපාය බලපෑමට ලක් වීම|விலை அல்லது உள்ளீட்டு ஏற்ற இறக்கத்தால் வாழ்வாதாரப் பாதிப்பு
+RP_RISK_STORAGE|RISK_PRICE|y||+|||RP_RISK_PRICE=yes|||Storage used to hold produce|අස්වැන්න රඳවා ගැනීමට ගබඩා භාවිතය|விளைபொருட்களைச் சேமிக்கக் களஞ்சியப் பயன்பாடு
+RP_RISK_COLLECTIVE_INPUTS|RISK_PRICE|y||+|||RP_RISK_PRICE=yes|||Inputs bought collectively|යෙදවුම් සාමූහිකව මිලදී ගැනීම|உள்ளீடுகளைக் கூட்டாகக் கொள்வனவு செய்தல்
+RP_RISK_PRODUCER_COOPS|RISK_PRICE|y||+|||RP_RISK_PRICE=yes|||Producer cooperatives|නිෂ්පාදක සමූපකාර|உற்பத்தியாளர் கூட்டுறவுகள்
+RP_RISK_DIRECT_MARKETING|RISK_PRICE|y||+|||RP_RISK_PRICE=yes|||Direct marketing groups|සෘජු අලෙවි කණ්ඩායම්|நேரடிச் சந்தைப்படுத்தல் குழுக்கள்

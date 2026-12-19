@@ -17,6 +17,7 @@ export const toolGroups: ToolGroup[] = ['Administration', 'Review', 'Content', '
 // Placeholder pages stay routed, but are deliberately not advertised as tools.
 export const adminTools: AdminTool[] = [
   { id: 'location-api', title: 'Location API', path: '/admins?view=api', group: 'Locations', icon: 'data', roles: superAdmin, tags: ['API', 'Keys', 'GN', 'Integration'], description: 'Share GN codes and location hierarchy with other projects using expiring, read-only API keys.' },
+  { id: 'ndi', title: 'Development intelligence', path: '/ndi', group: 'Explore', icon: 'data', tags: ['NDI', 'Indicators', 'SDG', 'Capitals', 'Pillars', 'Projects', 'CDC'], description: 'Indicators by area, Administration factor links, resource profiles, verification, projects and CDCs.' },
   { id: 'map', title: 'Village map', path: '/gnpage', group: 'Explore', icon: 'map', tags: ['Map', 'Census'], description: 'Explore GN boundaries, population, housing and available village data.' },
   { id: 'category-review', title: 'Category approvals', path: '/approvals', group: 'Review', icon: 'review', roles: managers, tags: ['Review', 'Responses'], description: 'Inspect category submissions and approve or reject responses.' },
   { id: 'places-review', title: 'Place submissions', path: '/user-submissions', group: 'Review', icon: 'review', roles: superAdmin, tags: ['Review', 'Places'], description: 'Review new places and proposed updates to imported records.' },

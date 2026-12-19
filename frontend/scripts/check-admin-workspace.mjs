@@ -10,7 +10,8 @@ const paths = new Set([...routes.matchAll(/path="([^"]+)"/g)].map(match => match
 assert.equal(new Set(adminTools.map(tool => tool.id)).size, adminTools.length, 'Tool identifiers must be unique');
 assert.equal(new Set(adminTools.map(tool => tool.path)).size, adminTools.length, 'Do not duplicate working tools');
 for (const tool of adminTools) {
-  assert(paths.has(tool.path.split('?')[0]), `Unrouted tool: ${tool.title}`);
+  const path = tool.path.split('?')[0];
+  assert(paths.has(path) || paths.has(`${path}/*`), `Unrouted tool: ${tool.title}`);
   assert(!['/users', '/reports', '/survey'].includes(tool.path), 'Do not advertise placeholders or missing routes');
 }
 const regular = visibleAdminTools(['admin']).map(tool => tool.id);

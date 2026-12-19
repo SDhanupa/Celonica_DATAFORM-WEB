@@ -32,8 +32,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'keycloak.admin' => \App\Http\Middleware\KeycloakAuthGuard::class,
             'keycloak.optional' => \App\Http\Middleware\OptionalKeycloakAuth::class,
             'super_admin' => \App\Http\Middleware\SuperAdminMiddleware::class,
+            'ndi.db-scope' => \App\Http\Middleware\NdiDatabaseScope::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Programs call /api/ndi without an Accept header too; a refusal must never be a web page.
+        $exceptions->shouldRenderJsonWhen(fn ($request) => $request->is('api/ndi', 'api/ndi/*') || $request->expectsJson());
     })->create();

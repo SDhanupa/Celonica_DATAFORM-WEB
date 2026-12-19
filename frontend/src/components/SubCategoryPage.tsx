@@ -565,8 +565,8 @@ const SubCategoryPage: React.FC<SubCategoryPageProps> = ({ slug, backUrl }) => {
           <CategoryDataList 
             slug={slug || ''} 
             categoryName={parentCategory?.nameEn || parentCategory?.nameSi || parentCategory?.nameTa || 'Category Data'}
-            districtId={selectedLocation?.district_id}
-            dsDivisionCode={selectedLocation?.ds_division_code}
+            districtId={selectedLocation?.district_id as string | undefined}
+            dsDivisionCode={selectedLocation?.ds_division_code as string | undefined}
             gnId={selectedLocation?.CCODE || selectedLocation?.ccode || selectedLocation?.code}
           />
         )}

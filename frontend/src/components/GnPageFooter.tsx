@@ -133,7 +133,7 @@ const GnPageFooter: React.FC<GnPageFooterProps> = () => {
           
           {/* Links / Info */}
           <Grid item xs={12} md={8}>
-            <Grid container spacing={4} sx={{ textAlign: { xs: 'center', md: 'left' }, justifyContent: { xs: 'center', md: 'space-between' } }}>
+            <Grid container spacing={4} sx={{ textAlign: { xs: 'center', md: 'left' }, justifyContent: { xs: 'center', md: 'space-between' }, overflowWrap: 'anywhere' }}>
               
               {/* Quick Links */}
               <Grid item xs={6} sm={3}>

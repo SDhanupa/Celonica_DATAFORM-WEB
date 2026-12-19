@@ -1,0 +1,76 @@
+# Village-Level Resource Profile: the headings of "Village resource profile questions EN.docx" (proposal Appendix 4).
+# status: defined = the source says what to record; blank = the source gives only the heading (A4.2, A4.9), so no question may be invented.
+# pillar: only where it differs from the section. Sinhala follows the Sinhala proposal where it has the term; Sinhala and Tamil need a native review.
+# code|section|status|pillar|name_en|name_si|name_ta
+NAT_LAND|natural|defined||Land resources and land use|භූමි සම්පත් හා භූමි භාවිතය|நில வளங்களும் நிலப் பயன்பாடும்
+NAT_WATER|natural|defined||Water resources and irrigation|ජල සම්පත් හා වාරිමාර්ග|நீர் வளங்களும் நீர்ப்பாசனமும்
+NAT_FOREST|natural|defined||Forestry|වන සම්පත්|வன வளங்கள்
+NAT_COASTAL|natural|blank||Coastal resources|වෙරළ සම්පත්|கடலோர வளங்கள்
+NAT_BIODIVERSITY|natural|defined||Biodiversity hotspots|ජෛව විවිධත්ව උණුසුම් කලාප|உயிர்ப் பன்மை மையங்கள்
+NAT_MINERALS|natural|defined||Minerals and earth resources|ඛනිජ හා පෘථිවි සම්පත්|கனிம மற்றும் மண் வளங்கள்
+NAT_RENEWABLE|natural|blank||Renewable energy potential|පුනර්ජනනීය බලශක්ති විභවය|புதுப்பிக்கத்தக்க ஆற்றல் வளம்
+NAT_LANDSCAPE|natural|defined||Landscape resources|භූදර්ශන සම්පත්|நிலத்தோற்ற வளங்கள்
+PHY_ROADS|physical|defined||Access and road networks|ප්‍රවේශ මාර්ග හා මාර්ග ජාල|அணுகல் மற்றும் வீதி வலையமைப்பு
+PHY_TRANSPORT|physical|defined||Public transport and mobility|පොදු ප්‍රවාහනය හා ගමනාගමනය|பொதுப் போக்குவரத்தும் நடமாட்டமும்
+PHY_ENERGY|physical|defined||Energy and power supply|විදුලිබලය හා බලශක්තිය|மின்சாரமும் ஆற்றலும்
+PHY_WATER|physical|defined||Water supply and sanitation|ජල සැපයුම හා සනීපාරක්ෂාව|நீர் வழங்கலும் சுகாதாரமும்
+PHY_STORAGE|physical|defined|SUPPLY_CHAIN|Post-harvest, storage and cold chain|අස්වනු පසු ගබඩා හා ශීත දාම පහසුකම්|அறுவடைக்குப் பிந்திய சேமிப்பும் குளிர்ச் சங்கிலியும்
+PHY_TELECOM|physical|defined||Telecommunications and digital infrastructure|සන්නිවේදන හා ඩිජිටල් යටිතල පහසුකම්|தொலைத்தொடர்பும் டிஜிட்டல் உட்கட்டமைப்பும்
+PHY_EDUCATION|physical|blank||Education facilities|අධ්‍යාපන පහසුකම්|கல்வி வசதிகள்
+PHY_HEALTH|physical|blank||Healthcare facilities|සෞඛ්‍ය පහසුකම්|சுகாதார வசதிகள்
+PHY_WATER_INFRA|physical|blank||Water infrastructure|ජල යටිතල පහසුකම්|நீர் உட்கட்டமைப்பு
+PHY_IRRIGATION|physical|blank||Irrigation|වාරි යටිතල පහසුකම්|நீர்ப்பாசன உட்கட்டமைப்பு
+PHY_COMMUNITY|physical|blank||Community facilities|ප්‍රජා පහසුකම්|சமூக வசதிகள்
+PHY_ECONOMIC|physical|blank||Economic infrastructure|ආර්ථික යටිතල පහසුකම්|பொருளாதார உட்கட்டமைப்பு
+PHY_DIGITAL_INFRA|physical|blank||Digital infrastructure|ඩිජිටල් යටිතල පහසුකම්|டிஜிட்டல் உட்கட்டமைப்பு
+PHY_UNUSED|physical|blank||Underutilized infrastructure|භාවිතයට නොගන්නා යටිතල පහසුකම්|பயன்படுத்தப்படாத உட்கட்டமைப்பு
+HUM_POPULATION|human|defined||Demographics and labour force|ජනගහනය හා ශ්‍රම බලකාය|மக்கள்தொகையும் தொழிலாளர் படையும்
+HUM_EDUCATION|human|defined||Education and literacy|අධ්‍යාපනය හා සාක්ෂරතාව|கல்வியும் எழுத்தறிவும்
+HUM_HEALTH|human|defined||Health, nutrition and well-being|සෞඛ්‍යය, පෝෂණය හා යහපැවැත්ම|சுகாதாரம், போசாக்கு, நல்வாழ்வு
+HUM_PROFESSIONAL|human|blank||Professional resources|වෘත්තීය සම්පත්|தொழில்சார் வளங்கள்
+HUM_VOCATIONAL|human|blank||Vocational skills|වෘත්තීය පුහුණු කුසලතා|தொழிற்பயிற்சித் திறன்கள்
+HUM_PRODUCTIVE|human|blank||Productive skills|නිෂ්පාදන කුසලතා|உற்பத்தித் திறன்கள்
+HUM_LABOUR|human|blank||Labour availability|ශ්‍රම ලබාගත හැකි බව|தொழிலாளர் கிடைக்கும் தன்மை
+HUM_ENTREPRENEUR|human|blank||Entrepreneurial capacity|ව්‍යවසායකත්ව ධාරිතාව|தொழில்முனைவுத் திறன்
+HUM_EXTERNAL|human|blank||External human resources|බාහිර මානව සම්පත්|வெளி மனித வளங்கள்
+FIN_CROPS|financial|defined||Field crops and horticulture|ක්ෂේත්‍ර බෝග හා උද්‍යාන බෝග|வயற்பயிர்களும் தோட்டப்பயிர்களும்
+FIN_PLANTATION|financial|defined||Commercial plantations and spices|වාණිජ වතු බෝග හා කුළුබඩු|வணிகப் பெருந்தோட்டங்களும் வாசனைப் பயிர்களும்
+FIN_LIVESTOCK|financial|defined||Livestock and dairy|පශු සම්පත් හා කිරි|கால்நடைகளும் பாலும்
+FIN_FISHERIES|financial|defined||Fisheries and aquaculture|ධීවර හා ජලජීවී වගාව|மீன்பிடியும் நீர்வாழ் உயிரின வளர்ப்பும்
+FIN_MANUFACTURING|financial|defined||Small manufacturing|කුඩා පරිමාණ නිෂ්පාදනය|சிறு உற்பத்தித் தொழில்கள்
+FIN_RETAIL|financial|defined||Village retail and hospitality|ගමේ සිල්ලර වෙළඳාම හා ආගන්තුක සත්කාර|கிராமச் சில்லறை வணிகமும் விருந்தோம்பலும்
+FIN_SERVICES|financial|defined||Financial services|මූල්‍ය සේවා|நிதிச் சேவைகள்
+FIN_CREDIT|financial|defined||Credit and debt|ණය හා ණය බැඳීම්|கடனும் கடன் பொறுப்புகளும்
+FIN_RISK|financial|defined||Risk financing|අවදානම් මූල්‍යකරණය|இடர் நிதியளிப்பு
+FIN_MARKET|financial|defined|SUPPLY_CHAIN|Market access|වෙළඳපොළ ප්‍රවේශය|சந்தை அணுகல்
+FIN_COMMUNITY|financial|blank||Community financial resources|ප්‍රජා මූල්‍ය සම්පත්|சமூக நிதி வளங்கள்
+FIN_HOUSEHOLD|financial|blank||Household financial capacity|ගෘහස්ථ මූල්‍ය ධාරිතාව|குடும்ப நிதித் திறன்
+FIN_INVESTMENT|financial|blank||External investment|බාහිර ආයෝජන|வெளி முதலீடு
+SOC_MUTUAL|social|defined||Traditional mutual aid|සාම්ප්‍රදායික අන්‍යෝන්‍ය සහයෝගීතාව|பாரம்பரிய பரஸ்பர உதவி
+SOC_CBO|social|defined||Community-based organisations|ප්‍රජා මූල සංවිධාන|சமூக அடிப்படை அமைப்புகள்
+SOC_DISPUTE|social|defined||Dispute resolution and mediation|ගැටුම් විසඳීම හා මැදිහත්වීම|பிணக்குத் தீர்வும் மத்தியஸ்தமும்
+SOC_COHESION|social|defined||Community cohesion and inclusivity|ප්‍රජා සහජීවනය හා ඇතුළත් බව|சமூக ஒற்றுமையும் உள்வாங்கலும்
+INS_NETWORKS|institutional|defined||Community networks and partnerships|ප්‍රජා ජාල හා හවුල්කාරිත්ව|சமூக வலையமைப்புகளும் கூட்டாண்மைகளும்
+INS_GOVERNMENT|institutional|defined||Government administrative services|රජයේ පරිපාලන සේවා|அரசாங்க நிர்வாக சேவைகள்
+INS_STATUTORY|institutional|defined||Statutory community institutions|ව්‍යවස්ථාපිත ප්‍රජා ආයතන|சட்டபூர்வ சமூக நிறுவனங்கள்
+INS_CAPACITY|institutional|defined||Institutional capacities|ආයතනික ධාරිතාව|நிறுவனத் திறன்கள்
+INS_COHESION|institutional|defined||Participation and collective action|ප්‍රජා සහභාගීත්වය හා සාමූහික ක්‍රියාව|சமூகப் பங்கேற்பும் கூட்டுச் செயற்பாடும்
+INS_RIGHTS|institutional|defined||Rights and entitlements|අයිතිවාසිකම් හා හිමිකම්|உரிமைகளும் உரித்துகளும்
+INS_FIELD|institutional|blank||Field capacity|ක්ෂේත්‍ර ධාරිතාව|களத் திறன்
+INS_LINKAGE|institutional|blank||Horizontal institutional linkage|තිරස් ආයතනික සම්බන්ධතා|கிடைமட்ட நிறுவன இணைப்பு
+INS_SERVICE|institutional|blank||Institutional service capacity|ආයතනික සේවා ධාරිතාව|நிறுவன சேவைத் திறன்
+INS_COORDINATION|institutional|blank||Coordination capacity|සම්බන්ධීකරණ ධාරිතාව|ஒருங்கிணைப்புத் திறன்
+CUL_TANGIBLE|cultural|defined||Tangible heritage|ස්පර්ශනීය උරුම|தொட்டுணரக்கூடிய மரபுரிமை
+CUL_INTANGIBLE|cultural|defined||Intangible traditions and rituals|අස්පර්ශනීය සම්ප්‍රදායන්|தொட்டுணர முடியாத மரபுகளும் சடங்குகளும்
+CUL_KNOWLEDGE|cultural|defined||Indigenous knowledge and traditional crafts|දේශීය දැනුම හා සාම්ප්‍රදායික කර්මාන්ත|பூர்வீக அறிவும் பாரம்பரிய கைவினைகளும்
+CUL_OTHER|cultural|defined||Heritage status, arts and knowledge exchange|උරුම තත්ත්වය, කලා හා දැනුම හුවමාරුව|மரபுரிமை நிலை, கலைகள், அறிவுப் பரிமாற்றம்
+FS_PILLARS|food_security|defined||Household food security|ගෘහස්ථ ආහාර සුරක්ෂිතතාව|குடும்ப உணவுப் பாதுகாப்பு
+FS_RESERVES|food_security|defined||Community food safety valves|ප්‍රජා ආහාර සංචිත|சமூக உணவு இருப்புகள்
+FS_CHILDREN|food_security|defined|CARE|Children|ළමයින්|சிறுவர்கள்
+FS_ELDERS|food_security|defined|CARE|Older people and people with disabilities|වැඩිහිටියන් හා ආබාධ සහිත පුද්ගලයන්|முதியோரும் மாற்றுத்திறனாளிகளும்
+FS_WOMEN|food_security|defined|CARE|Women's protection|කාන්තා ආරක්ෂණය|பெண்கள் பாதுகாப்பு
+FS_SAFETY_NET|food_security|defined|CARE|Social safety nets|සමාජ ආරක්ෂණ දැල්|சமூகப் பாதுகாப்பு வலைகள்
+RISK_DROUGHT|risk|defined||Drought|නියඟය|வறட்சி
+RISK_FLOOD|risk|defined||Floods|ගංවතුර|வெள்ளம்
+RISK_WILDLIFE|risk|defined||Human-elephant and wildlife conflict|මිනිස්-අලි හා වනජීවී ගැටුම්|மனித-யானை மற்றும் வனவிலங்கு மோதல்
+RISK_PRICE|risk|defined||Price and input fluctuations|මිල හා යෙදවුම් උච්චාවචනය|விலை மற்றும் உள்ளீட்டு ஏற்ற இறக்கம்

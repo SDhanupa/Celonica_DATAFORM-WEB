@@ -52,6 +52,26 @@ class SecurityRegressionTest extends TestCase
                 $this->assertNotEmpty($error->getMessage());
             }
         }
+        // Another system's own token: accepted only when its client is listed, with every other rule unchanged.
+        $system = array_replace($claims, ['azp' => 'partner']);
+        $this->assertSame('fixture-user', $verifier->verify(JWT::encode($system, $private, 'RS256', 'fixture'), ['partner'])->sub);
+        foreach ([[$system, ['someone-else']], [array_replace($system, ['aud' => 'other']), ['partner']], [array_replace($system, ['azp' => '']), ['partner']]] as [$token, $allowed]) {
+            try {
+                $verifier->verify(JWT::encode($token, $private, 'RS256', 'fixture'), $allowed);
+                $this->fail('A token of an unlisted system was accepted.');
+            } catch (\RuntimeException $error) {
+                $this->assertNotEmpty($error->getMessage());
+            }
+        }
+        // The guard passes the list on for the NDI API only.
+        config(['keycloak.integration_clients' => ['partner']]);
+        $guard = new \App\Http\Middleware\KeycloakAuthGuard($verifier);
+        foreach (['/api/ndi/indicators' => 401, '/api/admins' => 401, '/api/ndi/me' => 0] as $path => $refused) {
+            $request = Request::create($path);
+            $request->headers->set('Authorization', 'Bearer ' . JWT::encode($refused === 401 && str_contains($path, 'ndi') ? array_replace($system, ['azp' => 'unlisted']) : $system, $private, 'RS256', 'fixture'));
+            $status = $guard->handle($request, fn () => response('allowed'))->getStatusCode();
+            $refused ? $this->assertSame(401, $status, $path) : $this->assertNotSame(401, $status, $path);
+        }
         $other = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
         openssl_pkey_export($other, $wrongPrivate);
         $this->expectException(\UnexpectedValueException::class);
@@ -74,6 +94,25 @@ class SecurityRegressionTest extends TestCase
         $otp->storeOtp('expired', '12345678');
         $this->travel(6)->minutes();
         $this->assertFalse($otp->validateOtp('expired', '12345678'));
+    }
+
+    public function test_ndi_errors_are_json_without_an_accept_header(): void
+    {
+        $response = $this->get('/api/ndi/no-such-address');
+        $response->assertStatus(404);
+        $this->assertStringStartsWith('application/json', (string) $response->headers->get('Content-Type'));
+    }
+
+    public function test_ndi_health_fails_while_a_migration_is_pending(): void
+    {
+        \Illuminate\Support\Facades\Schema::dropIfExists('migrations');
+        \Illuminate\Support\Facades\Schema::create('migrations', function ($table) { $table->id(); $table->string('migration'); $table->integer('batch'); });
+        $files = array_map(fn ($file) => ['migration' => basename($file, '.php'), 'batch' => 1], glob(database_path('migrations/*_ndi_*.php')));
+        $this->assertNotEmpty($files);
+        \Illuminate\Support\Facades\DB::table('migrations')->insert(array_slice($files, 1));
+        $this->get('/api/ndi/health')->assertStatus(503)->assertJson(['database' => true, 'updates' => false]);
+        \Illuminate\Support\Facades\DB::table('migrations')->insert($files[0]);
+        $this->get('/api/ndi/health')->assertJson(['database' => true, 'updates' => true]);
     }
 
     public function test_sms_cooldown_cannot_be_bypassed_by_phone_format_or_login_flow(): void

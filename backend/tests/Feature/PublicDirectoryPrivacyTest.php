@@ -72,6 +72,7 @@ class PublicDirectoryPrivacyTest extends TestCase
                 'form_data'=>json_encode(['formValues'=>['b_name'=>'Public shop', 'b_nic'=>'PRIVATE', 'b_owner_name'=>'PRIVATE', 'b_address'=>'PRIVATE', 'q_new_answer'=>'PRIVATE']]),
             ]);
         }
+        Schema::create('grama_niladharis', function (Blueprint $table) { $table->string('CCODE'); });
         $controller = new PublicBusinessController;
         $this->assertSame(404, $controller->show('submitted')->getStatusCode());
         $profile = $controller->show('approved')->getData(true);

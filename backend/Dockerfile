@@ -1,10 +1,11 @@
-FROM php:8.2-fpm
+FROM php:8.2-fpm AS app
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
     curl \
     libpng-dev \
+    libjpeg62-turbo-dev \
     libonig-dev \
     libxml2-dev \
     zip \
@@ -17,6 +18,7 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions (including pgsql for PostgreSQL, opcache for throughput)
+RUN docker-php-ext-configure gd --with-jpeg
 RUN docker-php-ext-install pdo pdo_mysql pdo_pgsql mbstring exif pcntl bcmath gd zip opcache
 
 # Redis client extension — cache, rate limiting and JWKS all use it, shared
@@ -54,3 +56,11 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 9000
 CMD ["/usr/local/bin/entrypoint.sh"]
+
+# The scheduler container (docker compose: scheduler): the same application plus pg_dump and psql for backups.
+FROM app AS scheduler
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/*
+CMD ["sh", "-c", "php artisan config:cache && exec php artisan schedule:work"]
+
+# Last, so a plain `docker build` still gives the web image.
+FROM app

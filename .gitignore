@@ -41,6 +41,8 @@ Thumbs.db
 # ─── Large raw Excel / CSV source files ──────────────────
 *.xlsx
 *.csv
+# The official UN list of SDG targets and indicators, which ndi:import-sdg loads on a new server.
+!backend/database/data/sdg_un_targets_indicators.csv
 Gemini_Generated_Image*
 නිර්මානය.png
 

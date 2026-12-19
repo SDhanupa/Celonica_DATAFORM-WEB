@@ -1,0 +1,64 @@
+# Photos for groups of places and activities, chosen by looking at each one (guideline section 7).
+# CEYCODE|file on Wikimedia Commons|what the picture shows
+# php artisan ndi:pictures --groups
+LPS03I|Flag flying high, unity even higher.jpg|Palm trees and the national flag at Galle Face Green, Colombo
+LSS02Q|SCC Ground Colombo.jpg|Cricket match at the SCC ground in Colombo
+LEA016|Viharamahadevi Park, Colombo - panoramio.jpg|Viharamahadevi Park in Colombo
+LBS018|Family Vegetble Shop.jpg|Vegetable shop
+LCU00R|04 Colombo (42) Gledališče Nelum Pokuna Mahinda Rajapaksa.jpg|Nelum Pokuna theatre in Colombo
+LTS01B|Sigiriya Rock fortress.jpg|Sigiriya rock fortress
+LGL00H|Sinharaja Forest Sri Lanka.jpg|Tall trees in Sinharaja forest
+LPO01R|DKoehl colombo department of national archives.JPG|Department of National Archives in Colombo
+LLG00O|Kurunduwatta, Colombo, Sri Lanka - panoramio (8).jpg|Colombo Town Hall
+LED00H|Classroom in defence servies college.png|Children working in a classroom in Sri Lanka
+LTR00V|Baddegama Bustand.jpg|Bus stand in Baddegama
+LPO01U|Badulla Municipal Council.jpg|Badulla Municipal Council
+A|Woman in ricefield Sri Lanka.jpg|Woman working in a paddy field
+1|SriLanka - Moisson du riz.JPG|Rice harvest
+LFA00O|Indian Elephant used for work.JPG|Elephant moving a log onto a lorry
+LFA00P|Traditional Fishing Boat, Sri Lanka - 53165219366.jpg|Traditional fishing boat
+LMO00R|Harvard Museum of Natural History. Graphite. Colombo Mines, (Ceylon) Sri Lanka (DerHexer) 2012-07-20.jpg|Piece of graphite from Sri Lanka
+LCM02W|Tea factory in Sri Lanka Kandy.JPG|Worker in a tea factory in Kandy
+LMO00Y|Araliya Rice Mill.png|Rice mill
+LMO05H|Weaver of Sri Lanka.JPG|Woman weaving on a handloom
+LMO025|India - Sights & Culture - Rural Brick Making Kiln 02 (4040024973).jpg|Stacked bricks at a brick kiln
+LMO04Z|Carpentry workshop. Iran. Qom city کارگاه نجاری برادران حاج محمدی. ایران، قم 11.jpg|Carpenter's workshop
+LMO04O|Fishing craft on the Galle road (7567759062).jpg|Fishing boats by the Galle road
+LOM00L|Polonnäruvâ Centre artisanal de sculptures sur bois.jpg|Craftsman carving wood in Polonnaruwa
+LLF00I|Central Bank of Sri Lanka Building.jpg|Central Bank of Sri Lanka in Colombo
+LPP04P|New Sri Lankan Parliament in Kotte.jpg|Parliament of Sri Lanka in Kotte
+LSA03O|Kandyan Dance Kandy Sri Lanka 2.jpg|Kandyan dancers
+LGW009|Pineapple Man in Market - Pettah District - Colombo - Sri Lanka (14014409892).jpg|Pineapple seller at Pettah market, Colombo
+LHT010|Lanka Ashok Leyland bus on Colombo road.jpg|Bus on a road in Colombo
+LLT017|Austin Lorry.jpg|Old lorry between palm trees
+LWT00I|ColomboHarbour-SriLanka02.jpg|Containers in the port of Colombo
+LAT01W|Air India and SriLankan aircraft at colomobo airport terminal.jpg|Aircraft at Bandaranaike International Airport
+LPA046|Post Office - Nuwaraeliya, Sri Lanka.jpg|Post office in Nuwara Eliya
+LIA00T|Hotel room Sri Lanka Photo213.jpg|Hotel room
+LFA00X|Sri Lankan rice and curry.jpg|Plate of rice and curry
+LTO00J|Kandy - Jaffna Highway, Matale, Sri Lanka.jpg|Busy road in Matale
+LRA02O|Sri Lanka Railways 1.jpg|Train in the hill country
+LRS01U|Sri Lanka IMG 5705 (16660763095).jpg|Road sign that warns of elephants
+LRI00G|Mahaweli river from Hebarawa.jpg|Mahaweli river
+LRT00O|Dunhinda waterfall Sri Lanka 2018.jpg|Dunhinda waterfall
+LSE017|Goyambokka Beach, Tangalle, Sri Lanka.jpg|Sea at Goyambokka beach, Tangalle
+LLA01O|Parakrama Samudra Sri Lanka.jpg|Parakrama Samudra, a large tank in Polonnaruwa
+LRE00K|VictoriaDam-SriLanka-April2011-1.jpg|Victoria Dam and its reservoir
+LWE00C|Well in Karampon, Kayts.jpg|Well in Karampon, Kayts
+LIC00Y|Uda Walawe Irrigation Canal - panoramio (2).jpg|Irrigation canal at Uda Walawe
+LMO05O|BML Bamailong factory workers 1-016.jpg|Workers sewing in a garment factory
+LMO01Z|Drying rubber in Thailand.JPG|Sheets of natural rubber hung up to dry
+LKT002|Lattice cell tower-3.jpg|Telecommunication tower
+LMR00T|A view of Colombo's dramatic skyline at dusk.jpg|Colombo skyline at dusk
+LQE001|Muslim school children Peradeniya.jpg|School children in Peradeniya
+LDE015|Lakvijaya-December2012-3 - crop.jpg|Lakvijaya power station
+LEW00D|Rokku Water Purification Plant ac (2).jpg|Water purification plant
+LFC00Y|AltairConstruction-December2015-01.JPG|Cranes at a construction site in Colombo
+LLI00Z|Stalactites and stalagmites in Nikau Cave.jpg|Inside a limestone cave
+LJP00C|Newspaper 20250317 115353.jpg|Newspapers in a rack
+LNP00G|A group of scientists working in a laboratory Esculab.jpg|People working in a laboratory
+LOA00U|Paperless work desk with an iPad, iMac and a MacBook.jpg|Office desk with computers
+LWC00B|Kudat Sabah Garbage-Collection-Truck-01.jpg|Waste collection lorry
+LMO05Z|Cutting wood with a portable sawmill.jpg|Log cut on a sawmill
+LTO00I|Bicycle repair shop.jpg|Man repairing a bicycle by the road
+LVA00O|Flag-of-the-United-Nations.jpg|Flag of the United Nations

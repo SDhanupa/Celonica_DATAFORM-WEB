@@ -1,4 +1,5 @@
 import { ApiError } from '../../api/contributions';
+import type { CardImage } from '../dataCard/CardFace';
 
 /* Mirrors RapidFireController responses. */
 
@@ -49,6 +50,11 @@ export interface RapidFireCard {
   context_ta: string | null;
   deck_slug: string;
   deck_name_en: string;
+  deck_name_si: string | null;
+  deck_name_ta: string | null;
+  /** The Administration item this topic is; opens its Data Card. */
+  ceycode: string | null;
+  image: CardImage | null;
 }
 
 export interface StartResponse {
@@ -80,6 +86,7 @@ export interface CompleteResponse {
   no: number;
   unsure: number;
   hasty: number;
+  gn_code: string | null;
   yes_topics: RapidFireCard[];
 }
 
@@ -136,6 +143,9 @@ export const rapidFireApi = (getToken: TokenSource) => ({
       method: 'POST',
       body: JSON.stringify({ category_id: categoryId, answer, response_ms: responseMs }),
     }, undefined, 3000),
+  /** The same question answered on a Data Card, outside a round: no timer and no points. */
+  answerItem: (ceycode: string, ccode: string, answer: Exclude<RapidFireAnswer, 'skip'>) =>
+    request<{ answer: string; status: string }>(getToken, `/items/${encodeURIComponent(ceycode)}/answer`, { method: 'POST', body: JSON.stringify({ ccode, answer }) }),
   complete: (sessionId: string) => request<CompleteResponse>(getToken, `/sessions/${sessionId}/complete`, { method: 'POST' }),
   counts: (sessionId: string, counts: { category_id: number; count: number }[]) =>
     request<{ saved: number }>(getToken, `/sessions/${sessionId}/counts`, { method: 'POST', body: JSON.stringify({ counts }) }),

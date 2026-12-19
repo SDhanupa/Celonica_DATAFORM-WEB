@@ -4,6 +4,7 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
 import { useAuth } from '../../auth/AuthProvider';
 import { useLanguage } from '../../context/LanguageContext';
+import type { PageColors } from './pageColors';
 
 type Lang = 'en' | 'si' | 'ta';
 interface ResearchForm { id: string; title: string; description?: string; questions: number; published_at?: string }
@@ -17,7 +18,7 @@ const TEXT = {
 /** Research forms published from the CEYSTEM form builder, on a GN page's Resources & Research
  *  category. Anyone sees the list; signing in is needed to fill one, and the answers are saved in the
  *  form builder together with the user and this GN division. */
-const ResearchForms: React.FC<{ gnCode: string; gnName: string; isDarkMode: boolean }> = ({ gnCode, gnName, isDarkMode }) => {
+const ResearchForms: React.FC<{ gnCode: string; gnName: string; tc: PageColors }> = ({ gnCode, gnName, tc: c }) => {
   const { language } = useLanguage();
   const t = TEXT[(language === 'si' || language === 'ta' ? language : 'en') as Lang];
   const { isAuthenticated, login, getToken } = useAuth();
@@ -56,32 +57,27 @@ const ResearchForms: React.FC<{ gnCode: string; gnName: string; isDarkMode: bool
     }
   };
 
-  const c = {
-    card: isDarkMode ? '#111827' : '#ffffff', text: isDarkMode ? '#f1f5f9' : '#0f172a', muted: isDarkMode ? '#94a3b8' : '#64748b',
-    border: isDarkMode ? 'rgba(255,255,255,0.08)' : '#e6eaf0', accent: '#14b8a6',
-  };
-
-  if (forms === null) return <Skeleton variant="rounded" height={120} sx={{ borderRadius: '20px', mb: 4 }} />;
+  if (forms === null) return <Skeleton variant="rectangular" height={120} sx={{ mb: 10 }} />;
   if (forms.length === 0) return null;
 
   return (
-    <Box component="section" aria-labelledby="research-forms-heading" sx={{ bgcolor: c.card, border: `1px solid ${c.border}`, borderRadius: '20px', p: { xs: 2, md: 3 }, mb: 4 }}>
-      <Typography id="research-forms-heading" component="h2" sx={{ fontSize: '1.15rem', fontWeight: 800, color: c.text }}>{t.heading}</Typography>
-      <Typography sx={{ fontSize: '0.88rem', color: c.muted, mt: 0.5, mb: 2 }}>{t.help}</Typography>
-      <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+    <Box component="section" aria-labelledby="research-forms-heading" sx={{ mb: { xs: 8, md: 12 } }}>
+      <Typography id="research-forms-heading" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' }, fontWeight: 600, lineHeight: 1.3, color: c.text, textWrap: 'balance' }}>{t.heading}</Typography>
+      <Typography sx={{ fontSize: '1rem', lineHeight: 1.65, color: c.muted, mt: 1, mb: 4, maxWidth: '65ch' }}>{t.help}</Typography>
+      <Box sx={{ display: 'grid', columnGap: 8, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
         {forms.map((f) => (
-          <Box key={f.id} sx={{ border: `1px solid ${c.border}`, borderRadius: '14px', p: 2, display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Box key={f.id} sx={{ borderTop: `1px solid ${c.border}`, py: 3, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
             <Box sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start' }}>
               <AssignmentRoundedIcon sx={{ color: c.accent, mt: 0.25 }} />
               <Box sx={{ minWidth: 0 }}>
-                <Typography sx={{ fontWeight: 700, color: c.text, lineHeight: 1.3 }}>{f.title}</Typography>
-                {f.description && <Typography sx={{ fontSize: '0.85rem', color: c.muted, mt: 0.25 }}>{f.description}</Typography>}
-                <Typography sx={{ fontSize: '0.78rem', color: c.muted, mt: 0.5 }}>{f.questions} {t.questions}</Typography>
+                <Typography component="h3" sx={{ fontSize: '1.1rem', fontWeight: 600, color: c.text, lineHeight: 1.4 }}>{f.title}</Typography>
+                {f.description && <Typography sx={{ fontSize: '0.95rem', lineHeight: 1.6, color: c.muted, mt: 0.25 }}>{f.description}</Typography>}
+                <Typography sx={{ fontSize: '0.88rem', color: c.muted, mt: 0.5 }}>{f.questions} {t.questions}</Typography>
               </Box>
             </Box>
-            {notice?.id === f.id && <Alert severity={notice.severity} sx={{ py: 0 }}>{notice.text}</Alert>}
+            {notice?.id === f.id && <Alert severity={notice.severity} sx={{ py: 0, borderRadius: 0 }}>{notice.text}</Alert>}
             <Button variant="contained" onClick={() => fill(f)} disabled={opening === f.id}
-              sx={{ alignSelf: 'flex-start', bgcolor: c.accent, '&:hover': { bgcolor: '#0d9488' }, textTransform: 'none', fontWeight: 700, borderRadius: '10px' }}
+              sx={{ alignSelf: 'flex-start', minHeight: 44, px: 2.5, bgcolor: c.accentBg, color: '#fff', '&:hover': { bgcolor: c.accentHover, boxShadow: 'none', transform: 'none' }, textTransform: 'none', fontWeight: 600, borderRadius: 0, boxShadow: 'none' }}
               startIcon={opening === f.id ? <CircularProgress size={16} color="inherit" /> : undefined}>
               {isAuthenticated ? t.fill : t.signIn}
             </Button>
@@ -89,7 +85,7 @@ const ResearchForms: React.FC<{ gnCode: string; gnName: string; isDarkMode: bool
         ))}
       </Box>
 
-      <Dialog open={!!open} onClose={() => setOpen(null)} fullWidth maxWidth="md" fullScreen={typeof window !== 'undefined' && window.innerWidth < 700}>
+      <Dialog open={!!open} onClose={() => setOpen(null)} fullWidth maxWidth="md" PaperProps={{ sx: { borderRadius: 0 } }} fullScreen={typeof window !== 'undefined' && window.innerWidth < 700}>
         <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, pr: 1 }}>
           <Box sx={{ flex: 1, minWidth: 0, fontWeight: 700 }}>{open?.form.title}</Box>
           <IconButton onClick={() => setOpen(null)} aria-label={t.close}><CloseRoundedIcon /></IconButton>

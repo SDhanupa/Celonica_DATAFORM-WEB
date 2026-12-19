@@ -1,0 +1,47 @@
+# Work breakdown of the Community Development Councils and Village Development Plans, from the client's workbook CDC_VDP_Process_Activity_Action_Database.xlsx (Work_Hierarchy).
+# The Work_ID is an internal number proposed for this system; it is not a CEYCODE. The workbook has no Tamil names: the Tamil here is a working translation.
+# work id|type|parent|English|Sinhala|Tamil|functional area (Sinhala)|source document, empty when the workbook only suggests the step|pages|note (Sinhala). Loaded by ndi:work-breakdown.
+PRG-01|programme||Community Empowerment Programme|ප්‍රජා ශක්තිකරණ වැඩසටහන|சமூக வலுவூட்டல் நிகழ்ச்சித்திட்டம்|ප්‍රතිපත්ති හා මාර්ගෝපදේශ මට්ටම|PJSCircular-Sinhala.pdf|1–12|මූලාශ්‍රයේ අන්තර්ගතය අනුව ප්‍රධාන වැඩසටහන් කාණ්ඩය
+PRO-01|process|PRG-01|Community Participation and Empowerment|ප්‍රජා සහභාගීත්වය හා සවිබලගැන්වීම|சமூகப் பங்கேற்பும் வலுவூட்டலும்|ප්‍රජාව සහභාගී කරගැනීම|PJSCircular-Sinhala.pdf|2–3|ප්‍රතිපත්තිමය අරමුණු සහ ප්‍රවේශයන්ට අදාළ ක්‍රියාවලිය
+ACT-001|activity|PRO-01|Identify community needs|ප්‍රජා අවශ්‍යතා හඳුනාගැනීම|சமூகத் தேவைகளை அடையாளம் காணுதல்|අවශ්‍යතා හඳුනාගැනීම|PJSCircular-Sinhala.pdf|3|
+ACN-001|action|ACT-001|Conduct community discussions|ප්‍රජා සාකච්ඡා පැවැත්වීම|சமூகக் கலந்துரையாடல்களை நடத்துதல்|සහභාගීත්ව සාකච්ඡා|PJSCircular-Sinhala.pdf|3|
+TSK-001|task|ACN-001|Prepare participant list|සාකච්ඡා සහභාගීකරුවන්ගේ ලැයිස්තුව සකස් කිරීම|கலந்துரையாடலில் பங்கேற்போரின் பட்டியலைத் தயாரித்தல்|ලේඛනගත කිරීම|||Action එක ක්‍රියාත්මක කිරීමට යෝජිත උපකාර්යය
+ACT-002|activity|PRO-01|Document community issues and needs|ප්‍රජා ගැටලු හා අවශ්‍යතා ලේඛනගත කිරීම|சமூகப் பிரச்சினைகளையும் தேவைகளையும் ஆவணப்படுத்துதல்|දත්ත රැස් කිරීම|PJSCircular-Sinhala.pdf|3|
+ACN-002|action|ACT-002|Collect household and community information|ගෘහස්ථ හා ප්‍රජා තොරතුරු රැස් කිරීම|வீட்டு மற்றும் சமூகத் தகவல்களைச் சேகரித்தல்|තොරතුරු රැස් කිරීම|||
+PRO-02|process|PRG-01|Establish and operate CDC|ප්‍රජා සංවර්ධන කවුන්සිලය පිහිටුවීම හා පවත්වාගෙන යාම|சமூக அபிவிருத்திச் சபையை அமைத்து இயக்குதல்|CDC පාලනය හා සංවිධානය|Guidline Final - Sinhala (1).pdf|1–5|
+ACT-003|activity|PRO-02|Organise CDC membership|CDC සාමාජිකත්වය සංවිධානය කිරීම|சபையின் உறுப்புரிமையை ஒழுங்கமைத்தல்|CDC සංයුතිය|Guidline Final - Sinhala (1).pdf|1–3|
+ACN-003|action|ACT-003|Identify stakeholder representatives|අදාළ පාර්ශ්ව නියෝජිතයන් හඳුනාගැනීම|பங்காளர்களின் பிரதிநிதிகளை அடையாளம் காணுதல்|නියෝජිතයන් හඳුනාගැනීම|Guidline Final - Sinhala (1).pdf|1–3|
+TSK-002|task|ACN-003|Prepare membership register|සාමාජික නාමලේඛනය සකස් කිරීම|உறுப்பினர் பதிவேட்டைத் தயாரித்தல்|ලේඛන සකස් කිරීම|||
+ACT-004|activity|PRO-02|Conduct CDC meetings and record decisions|CDC රැස්වීම් පැවැත්වීම හා තීරණ සටහන් කිරීම|சபைக் கூட்டங்களை நடத்தித் தீர்மானங்களைப் பதிவு செய்தல்|රැස්වීම් හා තීරණ|Guidline Final - Sinhala (1).pdf|5–8|
+ACN-004|action|ACT-004|Prepare meeting agenda|රැස්වීම් න්‍යාය පත්‍රය සකස් කිරීම|கூட்ட நிகழ்ச்சி நிரலைத் தயாரித்தல்|රැස්වීම් සූදානම|||
+TSK-003|task|ACN-004|Update minutes and action log|රැස්වීම් වාර්තාව හා ක්‍රියාමාර්ග ලැයිස්තුව යාවත්කාලීන කිරීම|கூட்ட அறிக்கையையும் நடவடிக்கைப் பட்டியலையும் புதுப்பித்தல்|වාර්තාකරණය|||
+PRO-03|process|PRG-01|Prepare village/community development plan|ග්‍රාමීය/ප්‍රජා සංවර්ධන සැලසුම් සකස් කිරීම|கிராம/சமூக அபிவிருத்தித் திட்டத்தைத் தயாரித்தல்|VDP සැලසුම්කරණය|VDP (suggestions) (2)(2).pdf|1–10|
+ACT-005|activity|PRO-03|Participatory planning process|සහභාගීත්ව සැලසුම්කරණ ක්‍රියාවලිය|பங்கேற்புத் திட்டமிடல் செயன்முறை|සැලසුම්කරණ ක්‍රමවේදය|VDP (suggestions) (2)(2).pdf|2|
+ACN-005|action|ACT-005|Hold community meetings and focus groups|ප්‍රජා රැස්වීම් හා කණ්ඩායම් සාකච්ඡා පැවැත්වීම|சமூகக் கூட்டங்களையும் குழுக் கலந்துரையாடல்களையும் நடத்துதல்|උපදේශන ක්‍රම|VDP (suggestions) (2)(2).pdf|2|
+ACN-006|action|ACT-005|Prepare resource and social maps|සම්පත් සිතියම් හා සමාජ සිතියම් සකස් කිරීම|வள வரைபடங்களையும் சமூக வரைபடங்களையும் தயாரித்தல்|සිතියම්කරණය|VDP (suggestions) (2)(2).pdf|2|
+ACT-006|activity|PRO-03|Compile village baseline profile|ග්‍රාමීය පසුබිම් හා මූලික තොරතුරු සකස් කිරීම|கிராமத்தின் அடிப்படை விவரங்களைத் தொகுத்தல்|ග්‍රාමීය තොරතුරු|VDP (suggestions) (2)(2).pdf|2–4|
+ACN-007|action|ACT-006|Compile demographic, social and economic data|ජනගහන, සමාජ හා ආර්ථික දත්ත සකස් කිරීම|சனத்தொகை, சமூக, பொருளாதாரத் தரவுகளைத் தொகுத்தல்|මූලික දත්ත|VDP (suggestions) (2)(2).pdf|3|
+ACN-008|action|ACT-006|Record land use and natural resources|ඉඩම් භාවිතය හා ස්වභාවික සම්පත් තොරතුරු සටහන් කිරීම|காணிப் பயன்பாட்டையும் இயற்கை வளங்களையும் பதிவு செய்தல்|සම්පත් තොරතුරු|VDP (suggestions) (2)(2).pdf|3|
+ACT-007|activity|PRO-03|Conduct Eight-Capital assessment|අට ප්‍රාග්ධන තක්සේරුව සිදු කිරීම|எட்டு மூலதன மதிப்பீட்டை மேற்கொள்ளுதல்|ප්‍රාග්ධන තක්සේරුව|VDP (suggestions) (2)(2).pdf|4|
+ACN-009|action|ACT-007|Identify capital assets, gaps and opportunities|ප්‍රාග්ධන වත්කම්, හිඟතා හා අවස්ථා හඳුනාගැනීම|மூலதனச் சொத்துகள், இடைவெளிகள், வாய்ப்புகளை அடையாளம் காணுதல்|වත්කම් හා හිඟතා විශ්ලේෂණය|VDP (suggestions) (2)(2).pdf|4|
+ACT-008|activity|PRO-03|Prioritise problems, risks and opportunities|ගැටලු, අවදානම් හා සංවර්ධන අවස්ථා ප්‍රමුඛතාගත කිරීම|பிரச்சினைகள், இடர்கள், வாய்ப்புகளை முன்னுரிமைப்படுத்துதல்|ගැටලු විශ්ලේෂණය|VDP (suggestions) (2)(2).pdf|4|
+ACN-010|action|ACT-008|Identify root causes and affected groups|මූල හේතු සහ බලපෑමට ලක්වන කණ්ඩායම් හඳුනාගැනීම|மூல காரணங்களையும் பாதிக்கப்படும் குழுக்களையும் அடையாளம் காணுதல்|මූල හේතු විශ්ලේෂණය|VDP (suggestions) (2)(2).pdf|4|
+ACT-009|activity|PRO-03|Develop Vision 2031 and strategic objectives|2031 දැක්ම හා උපායමාර්ගික අරමුණු සකස් කිරීම|2031 தொலைநோக்கையும் மூலோபாய நோக்கங்களையும் உருவாக்குதல்|දැක්ම හා අරමුණු|VDP (suggestions) (2)(2).pdf|4–5|
+ACT-010|activity|PRO-03|Set priorities under Six Development Pillars|සංවර්ධන කුළුණු හය යටතේ ප්‍රමුඛතා සකස් කිරීම|ஆறு அபிவிருத்தித் தூண்களின் கீழ் முன்னுரிமைகளை வகுத்தல்|කුළුණු හය|VDP (suggestions) (2)(2).pdf|5|
+ACN-011|action|ACT-010|Link project proposals to pillars and capitals|ව්‍යාපෘති යෝජනා අදාළ කුළුණු හා ප්‍රාග්ධන සමඟ සම්බන්ධ කිරීම|கருத்திட்ட முன்மொழிவுகளைத் தூண்களுடனும் மூலதனங்களுடனும் இணைத்தல்|ඒකාබද්ධ සැලසුම්කරණය|VDP (suggestions) (2)(2).pdf|5–6|
+ACT-011|activity|PRO-03|Prepare integrated project design sheets|ඒකාබද්ධ ව්‍යාපෘති සැලසුම් පත්‍රිකා සකස් කිරීම|ஒருங்கிணைந்த கருத்திட்ட வடிவமைப்புத் தாள்களைத் தயாரித்தல்|ව්‍යාපෘති සැලසුම්|VDP (suggestions) (2)(2).pdf|6|
+ACN-012|action|ACT-011|Define outputs, outcomes and capital formation|ප්‍රතිදාන, ප්‍රතිඵල හා ප්‍රාග්ධන ගොඩනැගීම නිර්වචනය කිරීම|வெளியீடுகள், விளைவுகள், மூலதன உருவாக்கத்தை வரையறுத்தல்|ප්‍රතිඵල සැලසුම්|VDP (suggestions) (2)(2).pdf|6|
+PRO-04|process|PRG-01|Implement five-year investment and action plan|පස් අවුරුදු ආයෝජන හා ක්‍රියාකාරී සැලැස්ම ක්‍රියාත්මක කිරීම|ஐந்தாண்டு முதலீட்டு மற்றும் செயற்றிட்டத்தை நடைமுறைப்படுத்துதல்|ක්‍රියාත්මක කිරීම|VDP (suggestions) (2)(2).pdf|6|
+ACT-012|activity|PRO-04|Prepare annual work plan|වාර්ෂික වැඩ සැලැස්ම සකස් කිරීම|வருடாந்த வேலைத் திட்டத்தைத் தயாரித்தல்|වාර්ෂික සැලසුම්|VDP (suggestions) (2)(2).pdf|6|
+ACN-013|action|ACT-012|Phase work across 2027–2031|2027–2031 කාලසීමාවට වැඩ අදියරගත කිරීම|2027–2031 காலப்பகுதிக்கு வேலைகளைக் கட்டங்களாகப் பிரித்தல்|කාලසටහන්කරණය|VDP (suggestions) (2)(2).pdf|6|
+ACT-013|activity|PRO-04|Mobilise resources and partnerships|සම්පත් හා හවුල්කාරිත්වය සංවිධානය කිරීම|வளங்களையும் பங்காளித்துவங்களையும் திரட்டுதல்|සම්පත් සම්පාදනය|VDP (suggestions) (2)(2).pdf|6|
+ACN-014|action|ACT-013|Identify government, private, NGO and community contributions|රාජ්‍ය, පෞද්ගලික, රාජ්‍ය නොවන හා ප්‍රජා දායකත්වය හඳුනාගැනීම|அரச, தனியார், அரச சார்பற்ற, சமூகப் பங்களிப்புகளை அடையாளம் காணுதல்|හවුල්කාරිත්වය|VDP (suggestions) (2)(2).pdf|6|
+ACT-014|activity|PRO-04|Assign responsibilities and coordination|වගකීම් හා සම්බන්ධීකරණ ක්‍රමවේදය නියම කිරීම|பொறுப்புகளையும் ஒருங்கிணைப்பையும் ஒப்படைத்தல்|ආයතනික ක්‍රියාත්මක කිරීම|VDP (suggestions) (2)(2).pdf|6|
+ACN-015|action|ACT-014|Set lead agency, partners and reporting frequency|ප්‍රධාන ආයතනය, හවුල්කරුවන් හා වාර්තාකරණ වාර ගණන නියම කිරීම|முதன்மை நிறுவனம், பங்காளர்கள், அறிக்கையிடும் காலத்தைத் தீர்மானித்தல்|වගකීම් පැවරීම|VDP (suggestions) (2)(2).pdf|6|
+PRO-05|process|PRG-01|Monitoring, Evaluation and Learning|අධීක්ෂණය, ඇගයීම හා ඉගෙනීම|கண்காணிப்பு, மதிப்பீடு, கற்றல்|ප්‍රගති අධීක්ෂණය|VDP (suggestions) (2)(2).pdf|7|
+ACT-015|activity|PRO-05|Set indicators and baselines|දර්ශක හා මූලික අගයන් සකස් කිරීම|குறிகாட்டிகளையும் அடிப்படைப் பெறுமதிகளையும் நிர்ணயித்தல்|දර්ශක සැකසීම|VDP (suggestions) (2)(2).pdf|7|
+ACN-016|action|ACT-015|Record annual and 2031 targets|වාර්ෂික ඉලක්ක හා 2031 ඉලක්ක සටහන් කිරීම|வருடாந்த இலக்குகளையும் 2031 இலக்குகளையும் பதிவு செய்தல்|ඉලක්ක නියම කිරීම|VDP (suggestions) (2)(2).pdf|7|
+ACT-016|activity|PRO-05|Conduct annual review and update plan|වාර්ෂික ප්‍රගති සමාලෝචනය හා සැලැස්ම යාවත්කාලීන කිරීම|வருடாந்த மீளாய்வை நடத்தித் திட்டத்தைப் புதுப்பித்தல்|සමාලෝචනය|VDP (suggestions) (2)(2).pdf|7|
+ACN-017|action|ACT-016|Record achievements, missed targets and lessons|ලැබූ ජයග්‍රහණ, ඉලක්ක අසමත් වීම හා පාඩම් සටහන් කිරීම|சாதனைகள், தவறிய இலக்குகள், பாடங்களைப் பதிவு செய்தல்|ඉගෙනුම් වාර්තා|VDP (suggestions) (2)(2).pdf|7|
+ACT-017|activity|PRO-05|Assess risks and sustainability|අවදානම් හා තිරසාරභාවය තක්සේරු කිරීම|இடர்களையும் நிலைத்தன்மையையும் மதிப்பிடுதல்|අවදානම් කළමනාකරණය|VDP (suggestions) (2)(2).pdf|7|
+ACT-018|activity|PRO-05|Finalise prioritised strategic interventions|ප්‍රමුඛතාගත උපායමාර්ගික මැදිහත්වීම් අවසන් කිරීම|முன்னுரிமைப்படுத்திய மூலோபாயத் தலையீடுகளை இறுதி செய்தல்|අවසන් ප්‍රමුඛතා|VDP (suggestions) (2)(2).pdf|7|

@@ -47,7 +47,9 @@ class KeycloakAuthGuard
         }
 
         try {
-            $decoded = $this->verifier->verify($token);
+            // Other government systems sign in as themselves, and only to the NDI API (docs/ndi-integration-guide.md).
+            $systems = $request->is('api/ndi/*') ? (array) config('keycloak.integration_clients') : [];
+            $decoded = $this->verifier->verify($token, $systems);
         } catch (\Throwable $e) {
             error_log('[KeycloakAuthGuard] token rejected: ' . $e->getMessage());
             return response()->json(['error' => 'Unauthorized: Invalid or expired access token'], 401);
@@ -56,7 +58,7 @@ class KeycloakAuthGuard
         $sub = $decoded->sub;
         $claims = [
             'keycloak_sub' => $sub,
-            'keycloak_first_name' => $decoded->given_name ?? null,
+            'keycloak_first_name' => $decoded->given_name ?? (in_array($decoded->azp, $systems, true) ? $decoded->azp : null),
             'keycloak_last_name' => $decoded->family_name ?? null,
         ];
 

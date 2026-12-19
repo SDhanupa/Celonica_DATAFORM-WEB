@@ -28,9 +28,10 @@ class KeycloakTokenVerifier
     }
 
     /**
+     * @param  list<string>  $integrationClients  other systems whose own tokens this request may carry
      * @throws \Throwable when the signature, expiry or issuer is invalid
      */
-    public function verify(string $token): object
+    public function verify(string $token, array $integrationClients = []): object
     {
         $decoded = JWT::decode($token, JWK::parseKeySet($this->jwks()));
 
@@ -49,7 +50,7 @@ class KeycloakTokenVerifier
         // never authenticate to this API, even when signed by the same realm.
         $audiences = isset($decoded->aud) ? (array) $decoded->aud : [];
         if (!in_array(config('keycloak.audience'), $audiences, true)
-            || ($decoded->azp ?? '') !== config('keycloak.client_id')
+            || !in_array($decoded->azp ?? '', [config('keycloak.client_id'), ...$integrationClients], true)
             || ($decoded->typ ?? '') !== 'Bearer'
             || !isset($decoded->exp)) {
             throw new RuntimeException('Token is not an access token for this API');
