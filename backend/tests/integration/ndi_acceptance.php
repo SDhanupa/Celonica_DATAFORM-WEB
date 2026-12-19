@@ -397,7 +397,9 @@ try {
         $found = array_merge(...array_map(fn ($c) => $c->links, $grid->components));
         check($found && $found[0]->mapping_id === null && $found[0]->status === 'pending' && $grid->linked_components === 0, 'researched related items appear in the component grid but do not count as linked');
         check($call('GET', '/factors/W/quality', $STEWARD)->json->research->facts > 0 && $call('GET', '/factors/W/quality', 'acc-nobody')->json->research->facts === 0, 'the quality tab counts the research the reader may see');
-        check(count($call('GET', '/factors/WCCAD/knowledge', $STEWARD)->json->near) > 0, 'an item without web knowledge leads to the nearest one that has some');
+        // Any item without facts whose parent has some (WCCAD had none until the real workbooks were loaded).
+        $bare = DB::scalar("SELECT a.ceycode FROM public.administrations a WHERE a.parent_ceycode IN (SELECT ceycode FROM ndi.kb_records WHERE ceycode IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM ndi.kb_records r WHERE r.ceycode = a.ceycode) ORDER BY a.ceycode LIMIT 1") ?? 'WCCAD';
+        check(count($call('GET', "/factors/$bare/knowledge", $STEWARD)->json->near) > 0, 'an item without web knowledge leads to the nearest one that has some');
     }
 
     echo "\n# Scraper knowledge base: AI drafts reviewed by the steward, mappings proposed by a person\n";

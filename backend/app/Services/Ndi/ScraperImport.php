@@ -46,6 +46,9 @@ class ScraperImport
 
     private array $skipped = [];
     private array $byName = [];
+    // Every workbook numbers its topics, runs, sources and evidence from 000001, so one file's TOP-000515 is another
+    // file's different subject. Stored IDs carry their batch ("B7/TOP-000515") so a second file cannot overwrite the first.
+    private string $ns = '';
 
     /** @return array{batch_id:?int, counts:array, skipped:array, master_mismatches:int, dry_run:bool} */
     public function run(string $path, string $importedBy, bool $dryRun = false, bool $reload = false): array
@@ -64,6 +67,9 @@ class ScraperImport
         DB::beginTransaction();
         try {
             $batchId = $batch->id ?? DB::table('ndi.kb_batches')->insertGetId(['file_name' => mb_substr(basename($path), 0, 255), 'sha256' => $hash, 'imported_by' => $importedBy]);
+            // A file imported before IDs carried their batch keeps its plain IDs, so reloading it still updates in place.
+            $legacy = $batch && DB::table('ndi.kb_topics')->where('batch_id', $batchId)->where('topic_id', 'not like', 'B%/%')->exists();
+            $this->ns = $legacy ? '' : "B$batchId/";
             $counts = ['runs' => $this->runs($book, $batchId), 'sources' => $this->sources($book, $batchId)];
             $counts['evidence'] = $this->evidence($book, $batchId);
             $counts['topics'] = $this->topics($book, $batchId);
@@ -84,7 +90,7 @@ class ScraperImport
         $rows = [];
         foreach ($book->rows('30_Scraper_Run_Log') as $r) {
             if (!$this->id($r['Scraper_Run_ID'] ?? null, 'RUN')) continue;
-            $rows[] = ['run_id' => $r['Scraper_Run_ID'], 'batch_id' => $batch, 'topic_id' => $r['Topic_ID'], 'ran_at' => $r['Run_DateTime'], 'model' => $r['AI_Model_or_Version'],
+            $rows[] = ['run_id' => $this->k($r['Scraper_Run_ID']), 'batch_id' => $batch, 'topic_id' => $this->k($r['Topic_ID'] ?? null), 'ran_at' => $r['Run_DateTime'], 'model' => $r['AI_Model_or_Version'],
                 'prompt_version' => $r['Prompt_Template_Version'], 'search_query' => $r['Search_Query'], 'domains' => $r['Domains_Visited'],
                 'records' => is_numeric($r['Records_Extracted'] ?? null) ? (int) $r['Records_Extracted'] : null, 'gaps' => $r['Errors_or_Gaps'], 'status' => $r['Run_Status']];
         }
@@ -97,10 +103,10 @@ class ScraperImport
         foreach ($book->rows('28_Source_Register') as $n => $r) {
             if (!$this->id($r['Source_ID'] ?? null, 'SRC')) { $this->skip('source', $n, 'no Source_ID'); continue; }
             $url = $r['URL_or_DOI'] ?? null;
-            $rows[] = ['source_id' => $r['Source_ID'], 'batch_id' => $batch, 'source_type' => $r['Source_Type'], 'title' => $r['Source_Title'], 'publisher' => $r['Publisher_or_Author'],
+            $rows[] = ['source_id' => $this->k($r['Source_ID']), 'batch_id' => $batch, 'source_type' => $r['Source_Type'], 'title' => $r['Source_Title'], 'publisher' => $r['Publisher_or_Author'],
                 'published' => $r['Publication_Date'], 'accessed_on' => $this->date($r['Access_Date'] ?? null), 'official' => strtolower((string) ($r['Official_or_Primary_Source'] ?? '')) === 'yes',
                 'url' => $url && preg_match('#^https?://#i', $url) ? $url : null, 'language' => $r['Language'], 'jurisdiction' => $r['Jurisdiction'], 'licence' => $r['Licence_or_Access_Notes'],
-                'reliability' => $r['Source_Reliability'], 'scrape_method' => $r['Scrape_Method'], 'run_id' => $r['Scraper_Run_ID'],
+                'reliability' => $r['Source_Reliability'], 'scrape_method' => $r['Scrape_Method'], 'run_id' => $this->k($r['Scraper_Run_ID'] ?? null),
                 'notes' => trim(($r['Notes'] ?? '') . ($url && !preg_match('#^https?://#i', $url) ? " Reference: $url" : '')) ?: null];
         }
         return $this->upsert('ndi.kb_sources', $rows, 'source_id');
@@ -112,8 +118,8 @@ class ScraperImport
         $rows = [];
         foreach ($book->rows('29_Evidence_Register') as $n => $r) {
             if (!$this->id($r['Evidence_ID'] ?? null, 'EVD')) { $this->skip('evidence', $n, 'no Evidence_ID'); continue; }
-            $source = $r['Source_ID'] ?? null;
-            $rows[] = ['evidence_id' => $r['Evidence_ID'], 'batch_id' => $batch, 'source_id' => isset($sources[$source]) ? $source : null, 'evidence_type' => $r['Evidence_Type'],
+            $source = $this->k($r['Source_ID'] ?? null);
+            $rows[] = ['evidence_id' => $this->k($r['Evidence_ID']), 'batch_id' => $batch, 'source_id' => isset($sources[$source]) ? $source : null, 'evidence_type' => $r['Evidence_Type'],
                 'title' => $r['File_or_Page_Title'], 'locator' => $r['Page_or_Section'], 'quote' => $r['Quoted_Text_or_Extract'], 'summary' => $r['Evidence_Summary'],
                 'supports' => $r['Supports_Fact_ID_or_Map_ID'], 'captured_on' => $this->date($r['Capture_Date'] ?? null), 'access_class' => $r['Access_Class']];
             if ($source && !isset($sources[$source])) $this->skip('evidence_source', $n, "source $source is not in the register; evidence kept without it");
@@ -133,7 +139,7 @@ class ScraperImport
                 if ($item && (string) $item->code === (string) $r['Admin_Item_Code']) $ceycode = $item->ceycode;
                 else $this->skip('topic_link', $n, "{$r['Topic_ID']}: Id {$r['Admin_Item_ID']} and code {$r['Admin_Item_Code']} do not name the same master item; kept unlinked");
             }
-            $rows[] = ['topic_id' => $r['Topic_ID'], 'batch_id' => $batch, 'ceycode' => $ceycode, 'admin_id' => is_numeric($r['Admin_Item_ID'] ?? null) ? (int) $r['Admin_Item_ID'] : null,
+            $rows[] = ['topic_id' => $this->k($r['Topic_ID']), 'batch_id' => $batch, 'ceycode' => $ceycode, 'admin_id' => is_numeric($r['Admin_Item_ID'] ?? null) ? (int) $r['Admin_Item_ID'] : null,
                 'admin_code' => $r['Admin_Item_Code'], 'name_en' => $r['Topic_Name_EN'], 'name_si' => $r['Topic_Name_SI'], 'topic_type' => $r['Topic_Type'],
                 'component' => $r['Primary_Admin_Component'], 'geo_level' => $r['Geographic_Level'], 'scrape_status' => $r['Scrape_Status'], 'notes' => $r['Notes']];
         }
@@ -151,22 +157,22 @@ class ScraperImport
             $rows = [];
             $keys = [];
             foreach ($book->rows($sheet) as $n => $r) {
-                $topic = $r['Topic_ID'] ?? null;
-                if (!array_key_exists((string) $topic, $topics)) { $this->skip($category, $n, "unknown topic '$topic'"); continue; }
+                $topic = $this->k($r['Topic_ID'] ?? null);
+                if (!array_key_exists((string) $topic, $topics)) { $this->skip($category, $n, "unknown topic '" . ($r['Topic_ID'] ?? '') . "'"); continue; }
                 $title = $this->first($r, $titleCols);
                 $body = $this->first($r, $bodyCols);
-                $source = $srcCol ? ($r[$srcCol] ?? null) : null;
-                $ev = $evdCol ? ($r[$evdCol] ?? null) : null;
+                $source = $srcCol ? $this->k($r[$srcCol] ?? null) : null;
+                $ev = $evdCol ? $this->k($r[$evdCol] ?? null) : null;
                 if ($title === null && $body === null) { $this->skip($category, $n, 'empty row'); continue; }
                 $attrs = array_filter(array_diff_key($r, array_flip(array_filter([$idCol, 'Topic_ID', $srcCol, $evdCol, $confCol, $statusCol]))), fn ($v) => $v !== null);
                 // Kept, but flagged: the AI cited nothing, so the reviewer has nothing to check it against.
                 if ($srcCol && $source === null && $ev === null) $attrs['_unsourced'] = true;
-                if ($source !== null && !isset($sources[$source])) { $attrs['_missing_source'] = $source; $source = null; }
-                if ($ev !== null && !isset($evidence[$ev])) { $attrs['_missing_evidence'] = $ev; $ev = null; }
+                if ($source !== null && !isset($sources[$source])) { $attrs['_missing_source'] = $r[$srcCol]; $source = null; }
+                if ($ev !== null && !isset($evidence[$ev])) { $attrs['_missing_evidence'] = $r[$evdCol]; $ev = null; }
                 if (in_array($category, self::MAPPING_CATEGORIES, true)) $attrs['_target'] = $this->resolveTarget($category, $r, $topics[$topic], $targets);
 
                 $id = $idCol ? ($r[$idCol] ?? null) : null;
-                $key = $id && preg_match('/^[A-Z]{3}-\d{4,}$/', $id) ? $id : $category . '-' . substr(sha1($topic . '|' . json_encode($r, JSON_UNESCAPED_UNICODE)), 0, 20);
+                $key = $this->ns . ($id && preg_match('/^[A-Z]{3}-\d{4,}$/', $id) ? $id : $category . '-' . substr(sha1($topic . '|' . json_encode($r, JSON_UNESCAPED_UNICODE)), 0, 20));
                 if (isset($keys[$key])) { $this->skip($category, $n, "duplicate record $key"); continue; }
                 $keys[$key] = true;
                 $confidence = $confCol && is_numeric($r[$confCol] ?? null) && $r[$confCol] >= 0 && $r[$confCol] <= 1 ? round((float) $r[$confCol], 3) : null;
@@ -294,6 +300,12 @@ class ScraperImport
     {
         foreach ($cols as $c) if (($r[$c] ?? null) !== null && $r[$c] !== '') return $r[$c];
         return null;
+    }
+
+    /** A workbook ID as stored: with this batch's prefix. */
+    private function k(?string $id): ?string
+    {
+        return $id === null || $id === '' ? $id : $this->ns . $id;
     }
 
     private function id(?string $value, string $prefix): bool

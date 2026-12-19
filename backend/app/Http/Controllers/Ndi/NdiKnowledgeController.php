@@ -97,6 +97,57 @@ class NdiKnowledgeController extends Controller
         });
     }
 
+    /** The item's scraped profile: a short description and licensed photos. Same visibility as scraped facts. */
+    public function profile(Request $request, string $ceycode): JsonResponse
+    {
+        $access = NdiAccess::fromRequest($request);
+        if (!DB::table('public.administrations')->where('ceycode', $ceycode)->exists()) return response()->json(['message' => 'Not found.'], 404);
+        $visible = $access->steward ? ['pending', 'accepted', 'rejected'] : ($access->isMember() ? ['pending', 'accepted'] : ['accepted']);
+        $p = DB::table('ndi.item_profiles')->where('ceycode', $ceycode)->whereIn('review_status', $visible)->orderBy('admin_id')->first();
+        return response()->json(['profile' => $p ? $this->shapeProfile($p) : null, 'can_review' => $access->steward]);
+    }
+
+    /** The village home page (/gnpage) is public: visitors see a profile only once the steward has accepted it. */
+    public function publicProfile(string $ceycode): JsonResponse
+    {
+        if (!preg_match('/^[A-Za-z0-9]{1,6}$/', $ceycode)) return response()->json(['message' => 'Not found.'], 404);
+        $p = DB::table('ndi.item_profiles')->where('ceycode', $ceycode)->where('review_status', 'accepted')->orderBy('admin_id')->first();
+        return response()->json(['profile' => $p ? $this->shapeProfile($p) : null, 'can_review' => false])->header('Cache-Control', 'public, max-age=300');
+    }
+
+    private function shapeProfile(object $p): array
+    {
+        $flags = json_decode($p->flags, true) ?: [];
+        return [
+            'id' => $p->id, 'description' => $p->description, 'key_facts' => json_decode($p->key_facts, true) ?: [],
+            'images' => json_decode($p->images, true) ?: [],
+            'source' => ['title' => $p->source_title, 'url' => $p->source_url, 'name' => $p->source_name, 'retrieved_on' => $p->retrieved_on],
+            'confidence' => $p->ai_confidence !== null ? (float) $p->ai_confidence : null,
+            'shared_source' => $flags['shared_source'] ?? null,
+            'review' => ['status' => $p->review_status, 'note' => $p->review_note, 'by' => $p->reviewed_by_name, 'at' => $p->reviewed_at],
+        ];
+    }
+
+    public function reviewProfile(Request $request, int $id): JsonResponse
+    {
+        $access = NdiAccess::fromRequest($request);
+        if (!$access->steward) return response()->json(['message' => 'Only the national data steward reviews scraped profiles.'], 403);
+        $data = $request->validate(['status' => 'required|in:accepted,rejected', 'note' => 'nullable|string|max:2000']);
+        if ($data['status'] === 'rejected' && trim((string) ($data['note'] ?? '')) === '') {
+            return response()->json(['errors' => ['note' => ['Say why the profile is rejected.']]], 422);
+        }
+        return DB::transaction(function () use ($access, $data, $id) {
+            $p = DB::table('ndi.item_profiles')->where('id', $id)->lockForUpdate()->first();
+            if (!$p) return response()->json(['message' => 'Not found.'], 404);
+            if ($p->review_status !== 'pending') return response()->json(['message' => "Only profiles awaiting review can be reviewed; this one is $p->review_status."], 409);
+            $change = ['review_status' => $data['status'], 'review_note' => $data['note'] ?? null, 'reviewed_by_sub' => $access->sub,
+                'reviewed_by_name' => $access->name, 'reviewed_at' => now()];
+            DB::table('ndi.item_profiles')->where('id', $id)->update($change);
+            Audit::log($access, 'item_profiles', $id, 'review', ['review_status' => 'pending'], $change, $data['note'] ?? null);
+            return response()->json(['id' => $id] + $change);
+        });
+    }
+
     /** Readable names for resolved mapping targets, looked up once per response. */
     private function targetLabels($records): array
     {

@@ -2061,6 +2061,9 @@ const words: Record<string, string> = {
   "CEYSTEM has no question for this item, so an answer cannot be saved. Yes, No and Not sure are on places and facilities that have one.": "CEYSTEM හි මෙම අයිතමය සඳහා ප්‍රශ්නයක් නැති බැවින් පිළිතුරක් සුරැකිය නොහැක. ඔව්, නැත සහ විශ්වාස නැත ඇත්තේ ප්‍රශ්නයක් ඇති ස්ථාන සහ පහසුකම් සඳහා ය.",
   "See an example: Tourist spaces": "උදාහරණයක් බලන්න: සංචාරක අවකාශ",
   "Your answer is waiting to be checked. It counts here once a reviewer approves it.": "ඔබේ පිළිතුර පරීක්ෂා කිරීම සඳහා රැඳී සිටී. සමාලෝචකයෙකු අනුමත කළ පසු එය මෙහි ගණන් ගැනේ.",
-  "Check waiting answers": "රැඳී සිටින පිළිතුරු පරීක්ෂා කරන්න"
+  "Check waiting answers": "රැඳී සිටින පිළිතුරු පරීක්ෂා කරන්න",
+  "About this item": "මෙම අයිතමය ගැන",
+  "The same general page was used for {0} items, so this may describe a wider area or a related item rather than this one.": "එකම සාමාන්‍ය පිටුව අයිතම {0}කට භාවිත විය; එබැවින් මෙය මෙම අයිතමයට වඩා පුළුල් ප්‍රදේශයක් හෝ සම්බන්ධ අයිතමයක් විස්තර කරනවා විය හැක.",
+  "AI draft, awaiting the steward": "AI කෙටුම්පතකි, දත්ත භාරකරු බලාපොරොත්තුවෙන්"
 };
 export default words;

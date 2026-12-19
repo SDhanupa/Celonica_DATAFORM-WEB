@@ -2061,6 +2061,9 @@ const words: Record<string, string> = {
   "CEYSTEM has no question for this item, so an answer cannot be saved. Yes, No and Not sure are on places and facilities that have one.": "CEYSTEM இல் இந்த உருப்படிக்குக் கேள்வி இல்லாததால் பதிலைச் சேமிக்க முடியாது. ஆம், இல்லை, உறுதியில்லை என்பவை கேள்வி உள்ள இடங்களிலும் வசதிகளிலும் உள்ளன.",
   "See an example: Tourist spaces": "ஒரு எடுத்துக்காட்டைப் பார்க்கவும்: சுற்றுலா இடங்கள்",
   "Your answer is waiting to be checked. It counts here once a reviewer approves it.": "உங்கள் பதில் சரிபார்க்கக் காத்திருக்கிறது. மதிப்பாய்வாளர் அங்கீகரித்ததும் அது இங்கே கணக்கிடப்படும்.",
-  "Check waiting answers": "காத்திருக்கும் பதில்களைச் சரிபார்க்கவும்"
+  "Check waiting answers": "காத்திருக்கும் பதில்களைச் சரிபார்க்கவும்",
+  "About this item": "இந்த உருப்படி பற்றி",
+  "The same general page was used for {0} items, so this may describe a wider area or a related item rather than this one.": "ஒரே பொதுப் பக்கம் {0} உருப்படிகளுக்குப் பயன்படுத்தப்பட்டது; எனவே இது இந்த உருப்படியை விட பரந்த பகுதியை அல்லது தொடர்புடைய உருப்படியை விவரிக்கக்கூடும்.",
+  "AI draft, awaiting the steward": "AI வரைவு, தரவுப் பொறுப்பாளருக்காகக் காத்திருக்கிறது"
 };
 export default words;

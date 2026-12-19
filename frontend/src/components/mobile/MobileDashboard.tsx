@@ -20,6 +20,7 @@ import GnPageFooter from '../GnPageFooter';
 import DemographicCards from '../DemographicCards';
 import { VillageQuickStats } from '../VillageQuickStats';
 import { glassSx, glassTileSx } from '../glass';
+import VillageProfileCard from '../VillageProfileCard';
 import MobileLocationSheet from './MobileLocationSheet';
 import MobileBottomNav from './MobileBottomNav';
 import { MOBILE_CATEGORIES, catLabel } from './mobileCategories';
@@ -345,6 +346,9 @@ const MobileDashboard: React.FC<MobileDashboardProps> = (props) => {
               orientation="row"
             />
           </Box>
+
+          {/* Village description and photo, as on desktop under the name card */}
+          <VillageProfileCard ccode={displayCCODE || activeGn?.CCODE} language={language as 'en' | 'si' | 'ta'} isDarkMode={isDarkMode} />
 
           {contributeSlot}
 

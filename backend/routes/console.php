@@ -339,3 +339,21 @@ Artisan::command('ndi:import-scraper {file : CEYSTEM AI data scraper workbook (.
     $this->info($r['dry_run'] ? 'Dry run: nothing was saved.' : "Imported as batch #{$r['batch_id']}. Every record is an AI draft awaiting the steward's review.");
     return 0;
 })->purpose('Load a CEYSTEM AI scraper workbook into the NDI knowledge base, as drafts for review');
+
+Artisan::command('ndi:import-profiles {file : CEYSTEM component scraper workbook (CEYSTEM_Location_*.xlsx, CEYSTEM_Organisation_*.xlsx)} {--dry-run : Check and report without saving} {--reload : Load a file that was imported before, updating its rows in place}', function () {
+    $path = (string) $this->argument('file');
+    if (!is_file($path)) { $this->error("No file at $path."); return 1; }
+    try {
+        $r = app(\App\Services\Ndi\ProfileImport::class)->run($path, 'console', (bool) $this->option('dry-run'), (bool) $this->option('reload'));
+    } catch (\RuntimeException $e) {
+        $this->error($e->getMessage());
+        return 1;
+    }
+    $this->line("Profiles loaded: {$r['loaded']}, with {$r['images']} photos. Profiles sharing one source page with another item: {$r['shared_sources']}.");
+    foreach ($r['skipped'] as $what => $reasons) {
+        $this->line(sprintf('Held back %s: %d', $what, count($reasons)));
+        foreach (array_slice($reasons, 0, (int) ($this->getOutput()->isVerbose() ? 1000 : 5)) as $why) $this->line("  $why");
+    }
+    $this->info($r['dry_run'] ? 'Dry run: nothing was saved.' : "Imported as batch #{$r['batch_id']}. Every profile is an AI draft awaiting the steward's review.");
+    return 0;
+})->purpose('Load CEYSTEM item profiles (description and licensed photos) as drafts for review');

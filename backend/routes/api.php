@@ -69,6 +69,10 @@ Route::middleware(['throttle:180,1,rapid-fire', 'keycloak.admin'])->prefix('rapi
     Route::post('/sessions/{id}/complete', [\App\Http\Controllers\RapidFireController::class, 'complete']);
     Route::post('/sessions/{id}/counts', [\App\Http\Controllers\RapidFireController::class, 'counts']);
     Route::post('/items/{ceycode}/answer', [\App\Http\Controllers\RapidFireController::class, 'answerItem']);
+    // Yes / No / Not sure on the cards of a village category page (VillageTopicController)
+    Route::get('/topics/mine', [\App\Http\Controllers\VillageTopicController::class, 'mine']);
+    Route::get('/topics/cards/{ccode}/{slug}', [\App\Http\Controllers\VillageTopicController::class, 'cardsSignedIn']);
+    Route::post('/topics/{id}/answer', [\App\Http\Controllers\VillageTopicController::class, 'answer'])->whereNumber('id');
 });
 
 // Industry Survey submission — the page itself always requires a real Keycloak
@@ -251,6 +255,8 @@ Route::prefix('ndi')->middleware([\App\Http\Middleware\RecordNdiMetrics::class, 
     $kb = \App\Http\Controllers\Ndi\NdiKnowledgeController::class;
     Route::get('/factors/{ceycode}/knowledge', [$kb, 'factor']);
     Route::post('/kb/records/{id}/review', [$kb, 'review'])->whereNumber('id')->middleware('throttle:120,1,ndi-write');
+    Route::get('/factors/{ceycode}/profile', [$kb, 'profile']);
+    Route::post('/kb/profiles/{id}/review', [$kb, 'reviewProfile'])->whereNumber('id')->middleware('throttle:120,1,ndi-write');
     Route::get('/mappings', [$map, 'index']);
     Route::get('/mappings/suggest', [$map, 'suggest'])->middleware('throttle:60,1,ndi-suggest');
     Route::post('/mappings/suggest-ai', [$map, 'suggestAi'])->middleware('throttle:10,1,ndi-suggest-ai');
@@ -479,6 +485,10 @@ Route::middleware('throttle:120,1,public-business')->group(function () {
     Route::get('/public/business/{regNumber}', [PublicBusinessController::class, 'show'])
         ->where('regNumber', '.*');
     Route::get('/public/surveys-by-ccode/{ccode}', [PublicBusinessController::class, 'byCcode']);
+    // Village profile for the public /gnpage: steward-accepted only (NdiKnowledgeController::publicProfile).
+    Route::get('/public/village-names/{ccode}', [\App\Http\Controllers\VillageTopicController::class, 'names']);
+    Route::get('/public/village-topics/{ccode}/{slug}', [\App\Http\Controllers\VillageTopicController::class, 'index']);
+    Route::get('/public/item-profiles/{ceycode}', [\App\Http\Controllers\Ndi\NdiKnowledgeController::class, 'publicProfile']);
     Route::get('/public/business/{regNumber}/qr-image', [PublicBusinessController::class, 'qrImage'])
         ->where('regNumber', '.*');
 });

@@ -28,6 +28,7 @@ import { VillageMap } from '../components/VillageMap';
 const VillageMap3D = React.lazy(() => import('../components/VillageMap3D'));
 import { useOverlayInsets } from '../components/useOverlayInsets';
 import { glassSx, glassTileSx } from '../components/glass';
+import VillageProfileCard from '../components/VillageProfileCard';
 import { GnTopHeaderBar } from '../components/GnTopHeaderBar';
 import { DemographicCards } from '../components/DemographicCards';
 import VillageQuickStats from '../components/VillageQuickStats';
@@ -1324,6 +1325,9 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   orientation="column"
                 />
               </Box>
+
+              {/* Village description and photo, below the name card (steward-accepted for visitors; drafts for admins) */}
+              <VillageProfileCard ccode={displayCCODE || activeGn?.CCODE} language={language as 'en' | 'si' | 'ta'} isDarkMode={isDarkMode} />
 
               {!isLg && <Box sx={{ minHeight: 420, display: 'flex' }}>{charts}</Box>}
             </Box>

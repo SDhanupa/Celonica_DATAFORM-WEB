@@ -55,7 +55,8 @@ class SimpleXlsxReader
      * The rows of a sheet as arrays keyed by the header row's text; blank rows are skipped, blank cells are null.
      * @return \Generator<int, array<string, ?string>> keyed by the spreadsheet row number
      */
-    public function rows(string $sheet): \Generator
+    /** @param int $headerRow the sheet row that holds the column names; 0 = the first row with any value */
+    public function rows(string $sheet, int $headerRow = 0): \Generator
     {
         if (!isset($this->sheets[$sheet])) throw new RuntimeException("The workbook has no sheet '$sheet'.");
         $x = new XMLReader();
@@ -76,7 +77,7 @@ class SimpleXlsxReader
                 };
                 if ($value !== null && trim($value) !== '') $cells[$col] = trim($value);
             }
-            if (!$cells) continue;
+            if (!$cells || $number < $headerRow) continue;
             if ($header === null) { $header = $cells; continue; }
             $out = [];
             foreach ($header as $col => $name) $out[$name] = $cells[$col] ?? null;

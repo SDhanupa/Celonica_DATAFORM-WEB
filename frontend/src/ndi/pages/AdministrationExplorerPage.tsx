@@ -15,6 +15,7 @@ import { AreaIndicators, AreaQuality } from '../components/FactorAreaFigures';
 import FactorFigures, { LinkedIndicator } from '../components/FactorFigures';
 import FactorLinked from '../components/FactorLinked';
 import FactorTargets, { Related, TargetKind } from '../components/FactorTargets';
+import ItemProfile from '../components/ItemProfile';
 import KnowledgeBase from '../components/KnowledgeBase';
 import { Pick } from '../components/Pick';
 import { METHOD_LABEL, ProposeLink } from '../components/ProposeMapping';
@@ -201,6 +202,7 @@ const FactorProfile: React.FC<{ data: FactorResponse | null; error: string; relo
         { tab: 'overview', text: t('Below it'), n: data.children.length }, { tab: 'indicators', text: t('Indicators'), n: data.indicators.length },
         { tab: 'capitals', text: t('Links'), n: reach('capital') + reach('pillar') + reach('sdg_target') }, { tab: 'overview', text: t('Other names'), n: data.aliases.length },
       ]} />
+      <ItemProfile ceycode={f.ceycode} name={title} />
       <Tabs value={tab} onChange={(_, v) => openTab(v)} variant="scrollable" allowScrollButtonsMobile sx={{ my: 2, borderBottom: 1, borderColor: 'divider' }}>
         <Tab value="components" label={t('Components')} /><Tab value="overview" label={t('Overview')} /><Tab value="indicators" label={count(t('Indicators'), data.indicators.length)} />
         <Tab value="capitals" label={count(t('Capitals'), reach('capital'))} /><Tab value="pillars" label={count(t('Pillars'), reach('pillar'))} /><Tab value="sdgs" label={count(t('SDGs'), reach('sdg_target'))} />

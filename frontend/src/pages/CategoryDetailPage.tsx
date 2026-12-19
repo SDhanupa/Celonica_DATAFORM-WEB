@@ -30,6 +30,7 @@ import GlobalSearchBar from '../components/GlobalSearchBar';
 import { MOBILE_CATEGORIES, catLabel } from '../components/mobile/mobileCategories';
 import { useLanguage } from '../context/LanguageContext';
 import { pageColors, type PageColors } from '../components/categories/pageColors';
+import VillageTopicCards from '../components/categories/VillageTopicCards';
 import { useVillage, type Lang } from '../components/categories/useVillage';
 import VillageHero from '../components/categories/VillageHero';
 import CategoryOverview from '../components/categories/CategoryOverview';
@@ -456,7 +457,7 @@ const CategoryDetailPage: React.FC = () => {
   }, [categorySlug, ccode]);
 
   const gnPageUrl = `/gnpage/${gnName}/${ccode}`;
-  const gnDisplayName = decodeURIComponent(gnName ?? '').replace(/-/g, ' ');
+  const urlVillageName = decodeURIComponent(gnName ?? '').replace(/-/g, ' ');
 
   const [subCatTables, setSubCatTables] = useState<any[]>([]);
 
@@ -482,6 +483,22 @@ const CategoryDetailPage: React.FC = () => {
   });
   // Sub-categories such as Resources and Research are not in CATEGORIES; their names come from the database.
   const catName = category?.name ?? catData?.categoryBySlug?.nameEn ?? categorySlug ?? 'Category';
+  // The page title in the reader's language; the English name when the category has none in it.
+  const catTitle = (lang === 'si' ? catData?.categoryBySlug?.nameSi : lang === 'ta' ? catData?.categoryBySlug?.nameTa : '') || catName;
+  // How many kind-of-place cards the page shows: with any, "no records" is not the whole story and is not shown.
+  const [topicCount, setTopicCount] = useState(0);
+  const onTopicCount = React.useCallback((n: number) => setTopicCount(n), []);
+  React.useEffect(() => setTopicCount(0), [categorySlug, ccode]);
+  // The village in the reader's language: the web address carries only one name, so the others come from the master.
+  const [villageNames, setVillageNames] = useState<Record<Lang, string | null> | null>(null);
+  React.useEffect(() => {
+    setVillageNames(null);
+    if (!ccode) return;
+    let live = true;
+    fetch(`/api/public/village-names/${encodeURIComponent(ccode)}`).then(r => r.json()).then(b => { if (live && b?.success) setVillageNames(b.data); }).catch(() => {});
+    return () => { live = false; };
+  }, [ccode]);
+  const gnDisplayName = (villageNames && (villageNames[lang] || villageNames.en)) || urlVillageName;
 
   const handleSectionLoaded = (slug: string, count: number) => {
     setSectionCounts((prev) => (prev[slug] === count ? prev : { ...prev, [slug]: count }));
@@ -658,7 +675,7 @@ const CategoryDetailPage: React.FC = () => {
             {gnDisplayName || 'Village'}
           </Typography>
           <ChevronRightIcon sx={{ fontSize: '0.95rem', color: tc.faint }} />
-          <Typography sx={{ fontSize: '0.8rem', fontWeight: 700, color: tc.text }}>{catName}</Typography>
+          <Typography sx={{ fontSize: '0.8rem', fontWeight: 700, color: tc.text }}>{catTitle}</Typography>
         </Box>
 
         {/* hero card */}
@@ -694,19 +711,26 @@ const CategoryDetailPage: React.FC = () => {
 
           <Box sx={{ position: 'relative', zIndex: 1, flex: 1, minWidth: 0 }}>
             <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: tc.accent, textTransform: 'uppercase', letterSpacing: '0.8px', mb: 0.4 }}>
-              Location Data
+              {lang === 'si' ? 'ස්ථාන දත්ත' : lang === 'ta' ? 'இட தரவு' : 'Location data'}
             </Typography>
             <Typography sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: { xs: '1.7rem', md: '2.2rem' }, color: tc.text, lineHeight: 1.05 }}>
-              {catName}
+              {catTitle}
             </Typography>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mt: 1, flexWrap: 'wrap' }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: tc.muted }}>
                 <PlaceOutlinedIcon sx={{ fontSize: '0.95rem' }} />
                 <Typography sx={{ fontSize: '0.82rem', fontWeight: 600, color: tc.muted }}>{gnDisplayName || 'Village'}</Typography>
               </Box>
-              {allSectionsReported && (
+              {topicCount > 0 && (
                 <Chip
-                  label={`${totalItems} ${totalItems === 1 ? 'record' : 'records'}`}
+                  label={lang === 'si' ? `වර්ග ${topicCount}` : lang === 'ta' ? `${topicCount} வகைகள்` : `${topicCount} ${topicCount === 1 ? 'kind' : 'kinds'}`}
+                  size="small"
+                  sx={{ height: 22, fontWeight: 700, fontSize: '0.72rem', bgcolor: tc.tint, color: tc.accent }}
+                />
+              )}
+              {allSectionsReported && (totalItems > 0 || topicCount === 0) && (
+                <Chip
+                  label={lang === 'si' ? `වාර්තා ${totalItems}` : lang === 'ta' ? `${totalItems} பதிவுகள்` : `${totalItems} ${totalItems === 1 ? 'record' : 'records'}`}
                   size="small"
                   sx={{ height: 22, fontWeight: 700, fontSize: '0.72rem', bgcolor: tc.tint, color: tc.accent }}
                 />
@@ -726,7 +750,8 @@ const CategoryDetailPage: React.FC = () => {
           }}>
             <SearchIcon sx={{ color: tc.muted, fontSize: '1.2rem' }} />
             <InputBase
-              placeholder="Search this category..."
+              placeholder={lang === 'si' ? 'මෙම කාණ්ඩය තුළ සොයන්න...' : lang === 'ta' ? 'இந்த வகையில் தேடுங்கள்...' : 'Search this category...'}
+              inputProps={{ 'aria-label': 'Search this category' }}
               value={localSearchQuery}
               onChange={(e) => setLocalSearchQuery(e.target.value)}
               sx={{ flex: 1, color: tc.text, fontSize: '0.9rem' }}
@@ -755,6 +780,11 @@ const CategoryDetailPage: React.FC = () => {
               </Box>
             )}
           </Box>
+        )}
+
+        {/* The kinds of place under this category, each answered Yes / No / Not sure for this village, as on the NDI Data Card */}
+        {!land && categorySlug?.startsWith('location-') && ccode && (
+          <VillageTopicCards slug={categorySlug} ccode={ccode} gnName={gnName ?? ''} villageName={gnDisplayName || ccode} lang={lang} tc={tc} isDarkMode={isDarkMode} query={localSearchQuery} onCount={onTopicCount} />
         )}
 
         {/* Main category data — always shown (captures user-submitted approved data) */}
@@ -870,7 +900,7 @@ const CategoryDetailPage: React.FC = () => {
             <Typography sx={{ mt: 0.75, fontSize: '1rem', lineHeight: 1.65, color: tc.muted, maxWidth: '60ch' }}>{RECORDS[lang].later}</Typography>
           </Box>
         )}
-        {showEmptyState && !land && (
+        {showEmptyState && !land && topicCount === 0 && (
           <Box sx={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
             py: 9, px: 3, textAlign: 'center',

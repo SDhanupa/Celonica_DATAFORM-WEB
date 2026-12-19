@@ -16,8 +16,8 @@ class ResourceProfileCatalog
 {
     public const METHOD = 'questionnaire-v1';
 
-    // section => [capital code or null, pillar code or null]. Financial, food security and risk have no confirmed
-    // Capital: the appendix forbids assuming the crosswalk to the Eight Capitals master (A4.4).
+    // section => [capital code or null, pillar code or null]. Financial, food security and risk have no section Capital
+    // (A4.4 leaves that crosswalk open); ndi_indicator_links.txt gives each of their indicators one, and every SDG link.
     private const SECTIONS = [
         'natural' => ['NATURAL', null], 'physical' => ['PHYSICAL', null], 'human' => ['HUMAN', 'HRD'],
         'financial' => [null, 'PRODUCTION'], 'social' => ['SOCIAL', 'SOCIAL_ENV'], 'institutional' => ['INSTITUTIONAL', null],
@@ -67,6 +67,7 @@ class ResourceProfileCatalog
             $order = [];
             $links = [];
             $questions = self::rows('ndi_questionnaire.txt', 13);
+            $crosswalk = $this->crosswalk(array_column($questions, 0), $capitals, $report);
             // Ratios name their numerator and denominator by code, so those must exist first on a fresh database.
             usort($questions, fn ($a, $b) => ($a[2] === 'r') <=> ($b[2] === 'r'));
             foreach ($questions as [$code, $categoryCode, $type, $unit, $direction, $access, $required, $showIf, $options, $link, $en, $si, $ta]) {
@@ -80,7 +81,8 @@ class ResourceProfileCatalog
                     // Sensitive counts stay hidden publicly until enough GN divisions report (de-identified analysis, A4.5).
                     'min_public_sample' => $accessLevel === 'restricted' ? 5 : 1,
                     'profile_section' => $category->section, 'category_id' => $category->id, 'sort_order' => $order[$category->section], 'frequency' => 'annual',
-                    'capital_id' => $category->capital_id, 'pillar_id' => $category->pillar_id, 'required' => $required === '1',
+                    'capital_id' => $crosswalk[$code][0] ?? $category->capital_id, 'sdg_indicator_id' => $crosswalk[$code][1] ?? null,
+                    'pillar_id' => $category->pillar_id, 'required' => $required === '1',
                     'min_value' => in_array($type, ['n', 'm'], true) ? 0 : null,
                     'show_if' => $showIf ? json_encode(self::condition($showIf)) : null,
                     'options' => $type === 'c' ? json_encode(array_map(fn ($value, $l) => ['value' => (string) $value, 'label_en' => $l[0], 'label_si' => $l[1], 'label_ta' => $l[2]],
@@ -119,6 +121,30 @@ class ResourceProfileCatalog
             $report['questions'] = count($questions);
         });
         return $report;
+    }
+
+    /**
+     * code => [capital id or null, SDG indicator id or null] from ndi_indicator_links.txt. A misspelt code stops the
+     * seed; SDG links wait, with a note, until ndi:import-sdg has loaded the SDG indicators.
+     *
+     * @return array<string, array{0: ?int, 1: ?int}>
+     */
+    private function crosswalk(array $questionCodes, $capitals, array &$report): array
+    {
+        $known = array_flip($questionCodes);
+        $sdg = DB::table('ndi.sdg_indicators')->pluck('id', 'code');
+        $result = [];
+        $waiting = 0;
+        foreach (self::rows('ndi_indicator_links.txt', 3) as [$code, $capital, $sdgCode]) {
+            if (!isset($known[$code])) throw new RuntimeException("ndi_indicator_links.txt: $code is not a questionnaire indicator.");
+            if (isset($result[$code])) throw new RuntimeException("ndi_indicator_links.txt: $code is listed twice.");
+            if ($capital !== '' && !isset($capitals[$capital])) throw new RuntimeException("ndi_indicator_links.txt: $code names unknown Capital $capital.");
+            if ($sdgCode !== '' && $sdg->isNotEmpty() && !isset($sdg[$sdgCode])) throw new RuntimeException("ndi_indicator_links.txt: $code names unknown SDG indicator $sdgCode.");
+            if ($sdgCode !== '' && $sdg->isEmpty()) $waiting++;
+            $result[$code] = [$capital !== '' ? $capitals[$capital] : null, $sdgCode !== '' ? ($sdg[$sdgCode] ?? null) : null];
+        }
+        if ($waiting) $report['notes'][] = "$waiting SDG links wait for the SDG indicators: run ndi:import-sdg, then ndi:setup again.";
+        return $result;
     }
 
     /** Proposes the Administration item a question measures. The steward approves it; nothing is approved here. */
