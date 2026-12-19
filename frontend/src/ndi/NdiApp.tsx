@@ -117,7 +117,7 @@ const Shell: React.FC<{ me: Me }> = ({ me }) => {
   const { pathname } = useLocation();
   const { unit } = useScope();
   // Back to the village the reader came from, or is looking at now; from a wider area to the start of the main site.
-  const mainSite = unit?.ccode ? `/gnpage/${encodeURIComponent(unit.name_en.replace(/ /g, '-'))}/${encodeURIComponent(unit.ccode)}/location-1-11` : '/gnpage';
+  const mainSite = unit?.ccode ? `/gnpage/${encodeURIComponent(unit.name_en.replace(/ /g, '-'))}/${encodeURIComponent(unit.ccode)}/location-1-11-1` : '/gnpage';
   const mobile = useMediaQuery(adminTheme.breakpoints.down('md'));
   const [open, setOpen] = useState(false);
   // Whole parts of the address only: /ndi/admin must not light up on /ndi/administration.

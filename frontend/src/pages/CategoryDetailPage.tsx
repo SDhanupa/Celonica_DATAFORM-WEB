@@ -33,11 +33,16 @@ import { pageColors, type PageColors } from '../components/categories/pageColors
 import { useVillage, type Lang } from '../components/categories/useVillage';
 import VillageHero from '../components/categories/VillageHero';
 import CategoryOverview from '../components/categories/CategoryOverview';
+import CategoryIndex from '../components/categories/CategoryIndex';
 import ResearchForms from '../components/categories/ResearchForms';
 import DevelopmentIntelligence from '../components/categories/DevelopmentIntelligence';
 
-// Categories whose page opens with an overview of their groups and sub-categories (small trees only).
-const OVERVIEW_SLUGS = ['location-1-11'];
+// Pages that open with an overview of a small tree: Resources & Research shows both groups, each linking to its own page;
+// Resources and Research each show their own group.
+const RESOURCES_RESEARCH = 'location-1-11';
+const RESOURCES = 'location-1-11-1';
+const RESEARCH = 'location-1-11-2';
+const OVERVIEW_ONLY: Record<string, string | undefined> = { [RESOURCES_RESEARCH]: undefined, [RESOURCES]: RESOURCES, [RESEARCH]: RESEARCH };
 
 // ─── Category Config ─────────────────────────────────────────────────────────
 // Name/slug kept for compatibility with existing consumers (UserDashboard's
@@ -58,18 +63,20 @@ export const CATEGORIES = [
   { name: 'Lines', slug: 'location-1-9', color: '#f97316', dbId: '34750' },
   { name: 'Flora', slug: 'location-1-10', color: '#84cc16', dbId: '34759' },
   // Added 2026-12-10 by migration 2026_12_10_000001; its id differs per database, so none is fixed here.
-  { name: 'Resources & Research', slug: 'location-1-11', color: '#14b8a6', dbId: '' },
+  { name: 'Resources', slug: 'location-1-11-1', color: '#087f5b', dbId: '' },
+  { name: 'Research', slug: 'location-1-11-2', color: '#14b8a6', dbId: '' },
 ];
 
 const iconForSlug = (slug?: string): React.ReactNode => {
-  const match = MOBILE_CATEGORIES.find((c) => c.slug === slug);
+  // A sub-category such as Research (location-1-11-2) takes the icon of its category.
+  const match = MOBILE_CATEGORIES.find((c) => c.slug === slug || slug?.startsWith(`${c.slug}-`));
   return match?.icon ?? <PlaceIcon />;
 };
 
 const RECORDS = {
-  en: { heading: 'Records from this village', count: (n: number) => `${n} ${n === 1 ? 'record' : 'records'}`, search: 'Search these records', none: 'No records yet', later: 'Data submitted about the resources and research of this village appears here once it has been approved.', noMatch: 'No record matches your search.', browse: 'Other categories of this village' },
-  si: { heading: 'මෙම ගමේ වාර්තා', count: (n: number) => `වාර්තා ${n}`, search: 'මෙම වාර්තා සොයන්න', none: 'තවම වාර්තා නැත', later: 'මෙම ගමේ සම්පත් සහ පර්යේෂණ ගැන ඉදිරිපත් කරන දත්ත අනුමත කළ පසු මෙහි දිස්වේ.', noMatch: 'ඔබේ සෙවුමට ගැළපෙන වාර්තාවක් නැත.', browse: 'මෙම ගමේ අනෙක් කාණ්ඩ' },
-  ta: { heading: 'இந்தக் கிராமத்தின் பதிவுகள்', count: (n: number) => `${n} பதிவுகள்`, search: 'இந்தப் பதிவுகளில் தேடு', none: 'இன்னும் பதிவுகள் இல்லை', later: 'இந்தக் கிராமத்தின் வளங்கள், ஆராய்ச்சி பற்றிச் சமர்ப்பிக்கப்படும் தரவுகள் அங்கீகரிக்கப்பட்ட பின் இங்கே தோன்றும்.', noMatch: 'உங்கள் தேடலுக்குப் பொருந்தும் பதிவு இல்லை.', browse: 'இந்தக் கிராமத்தின் பிற பிரிவுகள்' },
+  en: { heading: 'Records from this village', count: (n: number) => `${n} ${n === 1 ? 'record' : 'records'}`, search: 'Search these records', none: 'No records yet', later: 'Data submitted about the resources of this village appears here once it has been approved.', noMatch: 'No record matches your search.', browse: 'Other categories of this village' },
+  si: { heading: 'මෙම ගමේ වාර්තා', count: (n: number) => `වාර්තා ${n}`, search: 'මෙම වාර්තා සොයන්න', none: 'තවම වාර්තා නැත', later: 'මෙම ගමේ සම්පත් ගැන ඉදිරිපත් කරන දත්ත අනුමත කළ පසු මෙහි දිස්වේ.', noMatch: 'ඔබේ සෙවුමට ගැළපෙන වාර්තාවක් නැත.', browse: 'මෙම ගමේ අනෙක් කාණ්ඩ' },
+  ta: { heading: 'இந்தக் கிராமத்தின் பதிவுகள்', count: (n: number) => `${n} பதிவுகள்`, search: 'இந்தப் பதிவுகளில் தேடு', none: 'இன்னும் பதிவுகள் இல்லை', later: 'இந்தக் கிராமத்தின் வளங்கள் பற்றிச் சமர்ப்பிக்கப்படும் தரவுகள் அங்கீகரிக்கப்பட்ட பின் இங்கே தோன்றும்.', noMatch: 'உங்கள் தேடலுக்குப் பொருந்தும் பதிவு இல்லை.', browse: 'இந்தக் கிராமத்தின் பிற பிரிவுகள்' },
 };
 
 // ─── Detail Card ────────────────────────────────────────────────────────────
@@ -423,8 +430,8 @@ const CategoryDetailPage: React.FC = () => {
   const [localSearchQuery, setLocalSearchQuery] = useState('');
   const [sectionCounts, setSectionCounts] = useState<Record<string, number>>({});
 
-  // Resources & Research opens on the village's own land and has its own look; the other categories share the card layout.
-  const land = categorySlug === 'location-1-11';
+  // Resources opens on the village's own land with its way into NDI, and has its own look; the other pages share the card layout.
+  const land = categorySlug === RESOURCES;
   const tc = pageColors(isDarkMode, land);
   const { language } = useLanguage();
   const lang: Lang = language === 'si' || language === 'ta' ? language : 'en';
@@ -433,7 +440,6 @@ const CategoryDetailPage: React.FC = () => {
   const dataItemId = new URLSearchParams(window.location.search).get('dataItemId');
 
   const category = CATEGORIES.find((c) => c.slug === categorySlug);
-  const catName = category?.name ?? categorySlug ?? 'Category';
   const catIcon = iconForSlug(categorySlug);
 
   /* ── Industry survey businesses for location-1-4 ── */
@@ -474,6 +480,8 @@ const CategoryDetailPage: React.FC = () => {
     variables: { slug: categorySlug },
     skip: !categorySlug,
   });
+  // Sub-categories such as Resources and Research are not in CATEGORIES; their names come from the database.
+  const catName = category?.name ?? catData?.categoryBySlug?.nameEn ?? categorySlug ?? 'Category';
 
   const handleSectionLoaded = (slug: string, count: number) => {
     setSectionCounts((prev) => (prev[slug] === count ? prev : { ...prev, [slug]: count }));
@@ -730,10 +738,10 @@ const CategoryDetailPage: React.FC = () => {
 
       {/* ── Main Content ─────────────────────────────────────────────────── */}
       <Box sx={{ flex: 1, px: { xs: 2, md: 4, lg: 6 }, pt: land ? { xs: 6, md: 10 } : 3, pb: land ? 10 : 6, maxWidth: land ? 1280 : 1160, mx: 'auto', width: '100%' }}>
-        {categorySlug && OVERVIEW_SLUGS.includes(categorySlug) && (
-          <CategoryOverview slug={categorySlug} tc={tc} />
-        )}
-        {land && ccode && <ResearchForms gnCode={ccode} gnName={gnDisplayName} tc={tc} />}
+        {categorySlug && categorySlug in OVERVIEW_ONLY && (land
+          ? <CategoryIndex slug={RESOURCES_RESEARCH} only={OVERVIEW_ONLY[categorySlug]} tc={tc} />
+          : <CategoryOverview slug={RESOURCES_RESEARCH} only={OVERVIEW_ONLY[categorySlug]} pageUrl={categorySlug === RESOURCES_RESEARCH ? gnPageUrl : undefined} isDarkMode={isDarkMode} />)}
+        {(categorySlug === RESOURCES_RESEARCH || categorySlug === RESEARCH) && ccode && <ResearchForms gnCode={ccode} gnName={gnDisplayName} isDarkMode={isDarkMode} />}
         {land && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 3 }}>
             <Box>

@@ -29,7 +29,7 @@ const TEXT = {
   },
 };
 
-/** The way from a village's Resources & Research page into National Development Intelligence (/ndi), already set to that village.
+/** The way from a village's Resources page into National Development Intelligence (/ndi), already set to that village.
  *  If NDI cannot be reached or does not know the village, the links still work and open the whole country. */
 const DevelopmentIntelligence: React.FC<{ village: VillageAnswer; lang: Lang }> = ({ village, lang }) => {
   const t = TEXT[lang];
