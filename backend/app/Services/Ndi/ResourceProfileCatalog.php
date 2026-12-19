@@ -67,6 +67,8 @@ class ResourceProfileCatalog
             $order = [];
             $links = [];
             $questions = self::rows('ndi_questionnaire.txt', 13);
+            // Ratios name their numerator and denominator by code, so those must exist first on a fresh database.
+            usort($questions, fn ($a, $b) => ($a[2] === 'r') <=> ($b[2] === 'r'));
             foreach ($questions as [$code, $categoryCode, $type, $unit, $direction, $access, $required, $showIf, $options, $link, $en, $si, $ta]) {
                 $category = $categories[$categoryCode] ?? throw new RuntimeException("$code: unknown category $categoryCode.");
                 [$valueType, $aggregation] = self::TYPES[$type];
