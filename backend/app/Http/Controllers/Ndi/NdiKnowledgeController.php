@@ -107,11 +107,17 @@ class NdiKnowledgeController extends Controller
         return response()->json(['profile' => $p ? $this->shapeProfile($p) : null, 'can_review' => $access->steward]);
     }
 
-    /** The village home page (/gnpage) is public: visitors see a profile only once the steward has accepted it. */
+    /**
+     * The village home page (/gnpage) is public: every visitor sees the village's profile, the accepted one if there is one,
+     * else, for a village, the draft awaiting review (the page marks it "Draft"). A rejected profile is never shown.
+     */
     public function publicProfile(string $ceycode): JsonResponse
     {
         if (!preg_match('/^[A-Za-z0-9]{1,6}$/', $ceycode)) return response()->json(['message' => 'Not found.'], 404);
-        $p = DB::table('ndi.item_profiles')->where('ceycode', $ceycode)->where('review_status', 'accepted')->orderBy('admin_id')->first();
+        // Drafts only for villages (GN divisions); any other item still waits for the steward.
+        $village = DB::table('public.administrations')->where('ceycode', $ceycode)->where('category', 'GN')->exists();
+        $p = DB::table('ndi.item_profiles')->where('ceycode', $ceycode)->whereIn('review_status', $village ? ['accepted', 'pending'] : ['accepted'])
+            ->orderByRaw("review_status = 'accepted' DESC")->orderBy('admin_id')->first();
         return response()->json(['profile' => $p ? $this->shapeProfile($p) : null, 'can_review' => false])->header('Cache-Control', 'public, max-age=300');
     }
 

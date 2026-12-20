@@ -20,7 +20,7 @@ const LandingPage: React.FC = () => {
   };
 
   const handleLogin = () => {
-    login(window.location.origin + '/user');
+    login(window.location.origin + '/gnpage');
   };
 
   const handleDashboardClick = () => {

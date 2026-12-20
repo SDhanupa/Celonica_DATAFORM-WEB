@@ -16,8 +16,8 @@ const L = (lang: Lang, en: string, si: string, ta: string) => (lang === 'si' ? s
 
 /**
  * The village's description and photo from the CEYSTEM profile scraper, under the village name card on /gnpage.
- * Visitors see it only after the data steward accepts it (/api/public/item-profiles); a signed-in admin also sees
- * the draft, marked as one (/api/ndi/factors/{code}/profile). Renders nothing when there is nothing to show.
+ * Every visitor sees it (/api/public/item-profiles): the accepted profile, or the draft awaiting review marked "Draft".
+ * A signed-in member asks /api/ndi/factors/{code}/profile first. Renders nothing when there is nothing to show.
  */
 const VillageProfileCard: React.FC<{ ccode?: string | null; language: Lang; isDarkMode: boolean }> = ({ ccode, language, isDarkMode }) => {
   const { isAuthenticated, getToken } = useAuth();
@@ -41,7 +41,7 @@ const VillageProfileCard: React.FC<{ ccode?: string | null; language: Lang; isDa
         const token = await getToken().catch(() => undefined);
         if (token) p = await get(`/api/ndi/factors/${code}/profile`, { Authorization: `Bearer ${token}` }).catch(() => undefined);
       }
-      if (p === undefined) p = await get(`/api/public/item-profiles/${code}`).catch(() => null);
+      if (!p) p = await get(`/api/public/item-profiles/${code}`).catch(() => null);
       if (live) setProfile(p && (p.description || p.images.length) ? p : null);
     };
     load();

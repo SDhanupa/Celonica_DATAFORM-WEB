@@ -1197,7 +1197,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user }) => {
                   </>
                 ) : !isLoading ? (
                   <>
-                    <Button onClick={() => login(`${window.location.origin}/mydashboard`)} disableRipple sx={{ ...navPillSx, color: inkSoft }}>
+                    <Button onClick={() => login(window.location.href)} disableRipple sx={{ ...navPillSx, color: inkSoft }}>
                       Login
                     </Button>
                     <Button
